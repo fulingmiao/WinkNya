@@ -56,9 +56,11 @@ class Canvas {
     ID2D1SolidColorBrush* brush(Color,float=1);
     void create();
     D2D1_COLOR_F color(Color c,float a=1.f) const {return D2D1::ColorF(dark?c.dark:c.light,a);}
-    Pt origin{};
+    Pt origin{},visual{};
+    bool transparent{};
 public:
-    Canvas();
+    explicit Canvas(bool alpha=false);
+    void motion(float x=0,float y=0);
     bool dark{};
     void translate(float x=0,float y=0);
     Box absolute(Box b) const {return b.offset(origin.x,origin.y);}

@@ -5,6 +5,8 @@ constexpr size_t maxCovers=32, maxShots=16384, maxCues=4'000'000;
 constexpr Tick minShot=200*ms;
 struct FocusFrame {
     Effects view;
+    NowPlaying song;
+    int songCorner{},songSize{1},songOffset{};
     Backdrop backdrop;
     Tick time{};
     Pointer halo,tip,click;
@@ -17,7 +19,7 @@ struct FocusFrame {
     static constexpr unsigned colors[]{0xffc62d,0x2ddab5,0x6bbbff,0xff7991};
     unsigned count{};
     std::array<std::array<float,4>,maxCovers> areas{};
-    bool active() const { return backdrop.style || count || halo.inside || tip.inside || click.inside || view.span<.99999f; }
+    bool active() const { return song || backdrop.style || count || halo.inside || tip.inside || click.inside || view.span<.99999f; }
 };
 void sampleCursor(Project&,Pointer,Tick,bool manual);
 void generateShots(Project&,Tick duration,int percent);

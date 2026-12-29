@@ -22,6 +22,7 @@ App::App(HINSTANCE module) :instance(module),opt(loadOptions()),defaultPointer(p
     allowMotion=SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION,0,&enabled,0) && enabled;
 }
 App::~App() {
+    if(soundPanel)DestroyWindow(soundPanel);
     if(reading)reading->cancel.request_stop();
     if(pageReader.joinable())pageReader.join();
     stopPreview=true;
@@ -37,6 +38,17 @@ void App::redraw() {
 void App::endMotion() {
     if(motionTimer)KillTimer(hwnd,7);
     motionTimer=moving=false;slides={};
+    pageSince=menuSince=toastSince=0;
+}
+float App::entrance(Tick since,int length){
+    if(!since || !paintTime || !allowMotion || paintTime-since>=length*ms)return 1;
+    float rest=1.f-std::clamp(float(paintTime-since)/float(length*ms),0.f,1.f);
+    moving=true;
+    return 1.f-rest*rest*rest;
+}
+float App::roll(float goal){
+    if(page==Page::Recording || page==Page::BoardDesk || wide(page) || hits.size()>=64)return goal;
+    return slide(32+unsigned(hits.size()),goal);
 }
 float App::slide(unsigned channel,float goal) {
     if(!allowMotion || !paintTime)return goal;
@@ -257,6 +269,7 @@ LRESULT App::message(UINT msg,WPARAM wp,LPARAM lp) {
         BOOL enabled{};
         allowMotion=SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION,0,&enabled,0) && enabled;
         if(!allowMotion){endMotion();redraw();}
+        if(page==Page::Pet)addonTimers(page);
         [[fallthrough]];
     }
     case WM_THEMECHANGED:
@@ -337,7 +350,7 @@ LRESULT App::message(UINT msg,WPARAM wp,LPARAM lp) {
         if (LOWORD(lp)==HTCLIENT) {
             auto shape=hover>=0?IDC_HAND:IDC_ARROW;
             if(pop.items.empty() && !rates.open){
-                if(dragStart || dragEnd || desk.drag==Drag::Start || desk.drag==Drag::End ||
+                if(mixDrag>=0 || dragStart || dragEnd || desk.drag==Drag::Start || desk.drag==Drag::End ||
                     (page==Page::Trim && trimRange.contains(cursor)) || (page==Page::Gif && gifRange.contains(cursor)))
                     shape=IDC_SIZEWE;
                 else if((page==Page::TipImage && draftPointer.art && pointerBounds.contains(cursor)) ||
@@ -357,12 +370,12 @@ LRESULT App::message(UINT msg,WPARAM wp,LPARAM lp) {
     case WM_LBUTTONUP:release(p);return 0;
     case WM_RBUTTONDOWN:if(rates.open)closeRates(false);else if(!pop.items.empty()) hideMenu();else if(page==Page::Recording)trayMenu();return 0;
     case WM_MOUSEWHEEL:wheel(GET_WHEEL_DELTA_WPARAM(wp)/WHEEL_DELTA);return 0;
-    case WM_CAPTURECHANGED:movingAnchor=false;decor.drag=-1;pressed=-1;dragStart=dragEnd=false;desk.drag=Drag::None;return 0;
+    case WM_CAPTURECHANGED:mixDrag=-1;movingAnchor=false;decor.drag=-1;pressed=-1;dragStart=dragEnd=false;desk.drag=Drag::None;return 0;
     case WM_ACTIVATE:
         if(LOWORD(wp)==WA_INACTIVE) {bubble=false;if(!pop.items.empty())hideMenu();}
         break;
     case WM_SYSKEYDOWN:
-        if(page!=Page::Keys || requestKey<0)break;
+        if((page!=Page::Keys && page!=Page::Pad) || requestKey<0)break;
         [[fallthrough]];
     case WM_KEYDOWN:
         if(!(lp&(1LL<<30)) || wp==VK_TAB || wp==VK_UP || wp==VK_DOWN || wp==VK_LEFT || wp==VK_RIGHT) onKey(int(wp));
@@ -371,6 +384,10 @@ LRESULT App::message(UINT msg,WPARAM wp,LPARAM lp) {
     case WM_TIMER:
         if (wp==1) tick();
         else if(wp==8)pollBoard();
+        else if(wp==9)tickExtras();
+        else if(wp==10 && clockNow()>=demoRelease){
+            KillTimer(hwnd,10);demoKeys=0;redraw();
+        }
         else if (wp==2) {
             // Do not swap the footer action between pointer down and up.
             if(page==Page::Home && pressed>=0 && !toast.empty())SetTimer(hwnd,2,120,nullptr);
@@ -492,6 +509,7 @@ LRESULT App::message(UINT msg,WPARAM wp,LPARAM lp) {
         }
         DestroyWindow(hwnd);return 0;
     case WM_DESTROY:
+        if(soundPanel)DestroyWindow(soundPanel);
         stopPreview=true;
         control.finish=true;
         if (job) job->cancel=true;
@@ -657,7 +675,28 @@ void App::snapshots(const fs::path& dir) {
     render(L"missing");
     opt.studio=false;
     enter(Page::Webcam);render(L"webcam");localized(L"webcam");
+    inputs={{L"Studio Mic",L"test-mic"}};outputs={{L"Headphones",L"test-headphones"}};
     enter(Page::Sound);render(L"audio");localized(L"audio");
+    {
+        auto original=opt;
+        opt.loopback=true;
+        opt.sound.mode=AudioMode::Only;
+        opt.sound.include={{L"Game.exe",0,0,100},{L"VoiceChat.exe",0,0,60},{L"cloudmusic.exe",0,0,35,true},{L"Browser.exe",0,0,75}};
+        render(L"mixDesk");localized(L"mixDesk");
+        opt.sound.mode=AudioMode::Exclude;opt.sound.omit={L"QQMusic.exe"};
+        canvas.dark=true;render(L"omit");canvas.dark=false;
+        opt.extras.cat=true;opt.extras.keys=true;opt.extras.music=true;
+        opt.extras.player=ManualMusic;opt.extras.manual=L"Morning Light";
+        opt.extras.labels[4]=L"Run";opt.extras.labels[7]=L"Aim";
+        opt.ai.enabled=true;opt.ai.endpoint=L"http://127.0.0.1:8080/v1";opt.ai.model=L"local-model";
+        auto demo=[&](Page targetPage,const wchar_t* tag){
+            enter(targetPage);render(tag);localized(tag);canvas.dark=true;render((wstring(tag)+L"Dark").c_str(),1);canvas.dark=false;
+        };
+        demo(Page::Extras,L"extras");demo(Page::Pet,L"pet");demo(Page::Pad,L"pad");
+        demo(Page::Song,L"song");demo(Page::TitleAI,L"titles");
+        enter(Page::Home);render(L"enabled");
+        opt=original;
+    }
     opt.folder=dir.parent_path()/L"test-clips";
     library();render(L"library");localized(L"library");
     auto p=opt.folder/L"tone-device.mp4";

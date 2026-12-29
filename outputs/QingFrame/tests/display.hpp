@@ -68,6 +68,99 @@ void displayChecks(HINSTANCE instance) {
         expect(app.page==Page::Home,L"return from conflict shortcut");
         app.keys.fill(false);app.settingsTab=0;
     }
+    // The UI tests drive the real Win32 hit targets on the private desktop.
+    // Opening a settings page must never start a recording or an API request.
+    {
+        auto before=app.opt;
+        bool motion=app.allowMotion;
+        app.allowMotion=true;app.enter(Page::Home);app.toast.clear();
+        click(230,523);expect(app.page==Page::Extras,L"open extras from the footer");
+        paint();
+        expect(app.pageSince!=0 && app.entrance(app.pageSince,180)>=0,L"page transition started");
+        app.paintTime=app.pageSince+60*ms;
+        float part=app.entrance(app.pageSince,180);
+        expect(part>0 && part<1,L"intermediate transition position");
+        app.paintTime=app.pageSince+230*ms;
+        expect(app.entrance(app.pageSince,180)==1,L"page transition ends");
+        app.pageSince=clockNow()-240*ms;
+        for(auto& slide:app.slides)slide.since-=240*ms;
+        paint();
+        expect(!app.motionTimer && !app.moving,L"animation timer goes idle on its own");
+        app.allowMotion=false;app.endMotion();paint();
+        expect(!app.motionTimer && !app.moving,L"reduced motion has no animation timer");
+        click(184,94);expect(app.page==Page::Extras && app.opt.extras.music,L"toggle directly on a card");
+        click(184,94);expect(!app.opt.extras.music,L"disable card without navigating");
+        click(120,235);expect(app.page==Page::Pad,L"open keyboard controls");
+        click(390,88);expect(app.opt.extras.keys,L"enable key labels");
+        key('A');expect(app.demoKeys==2,L"foreground key preview");
+        click(78,162);expect(app.pop.items.size()==8,L"key binding and mouse choices");
+        app.select(0);key('Q');expect(app.opt.extras.bindings[0]=='Q' && app.requestKey<0,L"rebind first key");
+        click(78,162);app.select(0);key(VK_ESCAPE);
+        expect(app.page==Page::Pad && app.opt.extras.bindings[0]=='Q',L"cancel binding");
+        click(78,162);app.select(3);
+        expect(app.opt.extras.bindings[0]==VK_RBUTTON && app.opt.extras.bindings[7]=='Q',L"swap occupied mouse binding");
+        click(310,305);app.select(1);
+        expect(app.opt.extras.bindings==arrowPad,L"change preset");
+        key(VK_ESCAPE);click(340,111);expect(app.page==Page::Pet,L"open pet page");
+        click(390,260);expect(app.opt.extras.cat,L"enable own pet");
+        click(98,194);expect(app.demoKeys==1,L"preview tap without sampling other applications");
+        click(194,409);expect(app.page==Page::Pad,L"pet to keyboard controls");
+        key(VK_ESCAPE);click(140,120);expect(app.page==Page::Song,L"open song page");
+        click(303,261);app.select(ServiceMusic);
+        expect(app.opt.extras.player==ServiceMusic && !app.previewReader,L"selecting the optional service does not enable it");
+        click(303,261);app.select(ManualMusic);click(389,210);click(391,419);
+        expect(app.opt.extras.music && app.opt.extras.onCanvas && app.opt.studio==before.studio && !app.previewReader,L"manual song without media access or mode change");
+        key(VK_ESCAPE);click(328,231);
+        expect(app.page==Page::TitleAI && !app.titles.reply,L"AI opt in");
+        click(392,87);app.titles.notes=L"private note";app.titles.token=L"dummy-token";click(392,87);
+        expect(!app.opt.ai.enabled && app.titles.token.empty() && app.titles.notes.empty(),L"AI off clears session data");
+        key(VK_ESCAPE);click(112,314);
+        expect(app.page==Page::Sound && app.soundFromExtras,L"extras to mixer");
+        click(209,138);expect(app.pop.items.size()==3,L"only native routing, no external dependency");
+        if(processAudioSupported()){
+            app.select(1);expect(app.opt.sound.mode==AudioMode::Only,L"inclusion mode");
+            app.enter(Page::Home);app.request(false);
+            expect(app.page==Page::Sound && !app.worker.joinable() && app.opt.sound.mode==AudioMode::Only,L"empty selection stays closed before countdown");
+            app.soundFromExtras=true;
+            app.opt.sound.include={{L"TestPlayer.exe",0,0,87,false},{L"Chat.exe",0,0,50,false}};
+            click(44,197);expect(app.opt.sound.include[0].muted,L"mute application");
+            click(246,198);expect(app.opt.sound.include[0].gain==50 && app.mixDrag<0,L"per app fader");
+            click(409,244);expect(app.opt.sound.include.size()==1,L"remove one application");
+            click(263,138);app.select(2);expect(app.opt.sound.mode==AudioMode::Exclude,L"exclusion mode");
+        }else app.hideMenu();
+        click(287,90);expect(app.opt.systemLevel==100,L"system fader");
+        click(266,404);expect(app.opt.micLevel==100,L"mic fader");
+        key(VK_ESCAPE);expect(app.page==Page::Extras,L"mixer back to extras");
+        key(VK_ESCAPE);expect(app.page==Page::Home,L"extras back home");
+        app.opt=before;app.allowMotion=motion;app.enter(Page::Home);
+        logLine(L"Native extras navigation, motion, key remapping, manual metadata, AI privacy and mixer controls passed");
+    }
+    {
+        WidgetMonitor preview;
+        WidgetFeed feed;
+        WidgetPainter art;
+        Target t=displays().front();
+        t.mode=Mode::Area;
+        t.area={32,32,800,464};
+        feed.tiles[0]={art.song({L"Preview",L"Studio"}),0,1,0};
+        feed.tiles[1]={art.pad(Decorations{},1,true),3,1,0};
+        feed.live=true;
+        preview.update(t,feed);
+        for(auto& layer:preview.layers){
+            DWORD affinity=0;
+            expect(layer.window && IsWindowVisible(layer.window),L"desktop overlay shown");
+            expect(GetWindowDisplayAffinity(layer.window,&affinity) && affinity==WDA_EXCLUDEFROMCAPTURE,L"exclude overlay from capture");
+            const auto style=GetWindowLongPtrW(layer.window,GWL_EXSTYLE);
+            expect((style&WS_EX_TRANSPARENT) && (style&WS_EX_NOACTIVATE),L"desktop overlay passes through clicks");
+        }
+        feed.live=false;preview.update(t,feed);
+        for(auto& layer:preview.layers)expect(!IsWindowVisible(layer.window),L"pause hides all overlays");
+        feed.live=true;feed.tiles[0]={};preview.update(t,feed);
+        expect(!IsWindowVisible(preview.layers[0].window) && IsWindowVisible(preview.layers[1].window),L"resume without song");
+        feed.clear();preview.update(t,feed);
+        expect(!IsWindowVisible(preview.layers[1].window),L"stop hides desktop overlay");
+        logLine(L"Desktop overlay visibility, exclusion, click-through, pause, resume and stop passed");
+    }
     paperWorkflow(app);
     // Exercise actual Win32 hit testing and tool switching on the isolated
     // test desktop. No recording or audio session is started here.
@@ -112,6 +205,31 @@ void displayChecks(HINSTANCE instance) {
         }
         app.opt.loopback=true;app.opt.mic=false;app.sizeBar();
         logLine(L"Icon-only stop, separate pause/mute and spacing passed for all four audio choices");
+        {
+            auto before=app.opt;
+            auto mode=app.target.mode;
+            app.opt.loopback=app.opt.mic=true;app.target.mode=Mode::Window;
+            app.opt.sound.mode=AudioMode::Only;
+            app.opt.sound.include={{L"Game.exe",0,0,55,false},{L"Voice.exe",0,0,85,false}};
+            app.control.faders.reset(app.opt);
+            app.sizeBar();click(145,25);
+            expect(IsWindow(app.soundPanel),L"level meter opens live mixer");
+            auto h=app.soundPanel;
+            auto scale=GetDpiForWindow(h)/96.f;
+            auto press=[&](float x,float y){
+                auto pt=MAKELPARAM(std::lround(x*scale),std::lround(y*scale));
+                SendMessageW(h,WM_LBUTTONDOWN,MK_LBUTTON,pt);SendMessageW(h,WM_LBUTTONUP,0,pt);
+            };
+            press(30,80);expect(app.control.faders.apps[0].mute,L"live mute");
+            press(270,130);expect(app.control.faders.apps[1].gain==100,L"live app gain");
+            SendMessageW(h,WM_KEYDOWN,VK_LEFT,0);
+            expect(app.control.faders.apps[1].gain==95 && app.opt.sound.include[1].gain==85,L"session gain isolated from defaults");
+            SendMessageW(h,WM_CLOSE,0,0);
+            expect(!app.soundPanel && !IsWindow(h),L"close live desk without stopping recording");
+            app.opt=before;app.target.mode=mode;
+            app.sizeBar();
+            logLine(L"Recording bar meter, live application gain, mute, hotkeys and clean close passed");
+        }
         verifyRecordingMenu(app,L"屏幕画笔",L"");
         key('W');app.sketchMode(true,true);
         expect(!app.sketch.window(),L"W cannot promote ordinary recording to board");
@@ -221,7 +339,7 @@ void displayChecks(HINSTANCE instance) {
         auto feedbackIndex=app.hit({389,524});
         expect(feedbackIndex>=0 && app.hits[feedbackIndex].hint.find(L"GitHub")!=wstring::npos,L"feedback target at each DPI");
     }
-    const auto feedbackUrl=L"https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.11.0&title=%5BWinkNya%5D%20";
+    const auto feedbackUrl=L"https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.12.0&title=%5BWinkNya%5D%20";
     click(389,524);
     expect(app.page==Page::Home && winknya::feedback::lastDraft==feedbackUrl,L"recorder feedback draft, public constants only");
     winknya::feedback::lastDraft.clear();

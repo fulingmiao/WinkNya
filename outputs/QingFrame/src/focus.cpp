@@ -1,4 +1,5 @@
 #include "focus.hpp"
+#include "title_ai.hpp"
 #include "wallpaper.hpp"
 #include <bcrypt.h>
 #include <fstream>
@@ -184,6 +185,12 @@ int shotAt(const Project& p,Tick at) {
 FocusFrame viewAt(const Project& p,Tick t) {
     FocusFrame out;
     out.backdrop=p.edits.backdrop;out.time=t;
+    if(!p.edits.hideMusic && !p.music.changes.empty()){
+        const auto& songs=p.music.changes;
+        auto change=std::upper_bound(songs.begin(),songs.end(),t,[](Tick a,const SongChange& b){return a<b.time;});
+        if(change!=songs.begin())out.song=std::prev(change)->song;
+        out.songCorner=p.music.corner;out.songSize=p.music.size;out.songOffset=p.music.offset;
+    }
     int i=shotAt(p,t);
     if(i>=0 && !p.edits.zoomMuted) {
         auto& s=p.edits.shots[i];
@@ -233,6 +240,10 @@ struct FileHeader {
     Tick duration{};
     uint32_t cues{},shots{},areas{},easing{},halo{},reserved{};
 };
+// Optional now-playing timeline. Old files keep their original layout.
+struct MusicHeader {uint32_t count{},corner{},size{},offset{};};
+struct TrackEntry {Tick t{};wchar_t title[97]{},artist[65]{};uint32_t reserved{};};
+static_assert(sizeof(MusicHeader)==16 && sizeof(TrackEntry)==336);
 struct Sample { Tick t; uint16_t x,y; uint32_t action; };
 struct Segment { Tick begin,end; float x,y; int percent; uint32_t follow; };
 static_assert(sizeof(FileHeader)==56 && sizeof(Sample)==16 && sizeof(Segment)==32 && sizeof(Cover)==32);
@@ -425,9 +436,16 @@ bool loadProject(const Clip& clip,Project& dst) {
     bool art=extended && (h.halo&16);
     uint64_t body=sizeof h+h.cues*sizeof(Sample)+h.shots*sizeof(Segment)+h.areas*sizeof(Cover)+(canvas?sizeof(CanvasRecord):0);
     uint64_t bytes=fs::file_size(path);
+    bool music=extended && (h.halo&32);
+    MusicHeader songs;
+    if(music){
+        read(songs);
+        if(!songs.count || songs.count>4096 || songs.corner>3 || songs.size>2 || songs.offset>700)fail(tr(problem));
+        body+=sizeof songs+songs.count*sizeof(TrackEntry);
+    }
     if((h.code!=magic && h.code!=framed && !extended) || h.cues>maxCues || h.shots>maxShots || h.areas>maxCovers ||
        h.duration<=0 || h.duration>72*3600*sec || abs(h.duration-clip.duration)>2*sec ||
-       h.halo>(extended?31u:1u) || h.easing>1200 ||
+       h.halo>(extended?127u:1u) || ((h.halo&64) && !music) || h.easing>1200 ||
        (art?(bytes<body+sizeof(TipRecord)+4 || bytes>body+sizeof(TipRecord)+256*256*4):bytes!=body) ||
        fs::file_size(clip.file)!=h.bytes || h.stamp!=fingerprint(clip.file,h.bytes))fail(tr(problem));
     Project next;
@@ -436,6 +454,20 @@ bool loadProject(const Clip& clip,Project& dst) {
     if((style.shape==5 && !art) || (!style.separate && (art || style.hidden)))fail(tr(problem));
     next.edits.zoomMuted=(h.halo&2)!=0;
     next.edits.easing=int(h.easing);next.edits.halo=(h.halo&1)!=0;
+    if(music){
+        next.edits.hideMusic=(h.halo&64)!=0;
+        auto& track=next.music;
+        track.corner=int(songs.corner);track.size=int(songs.size);track.offset=int(songs.offset);
+        track.changes.reserve(songs.count);
+        Tick prior=-1;
+        for(unsigned i=0;i<songs.count;i++){
+            TrackEntry row;read(row);
+            if(row.t<=prior || row.t>h.duration+2*sec || row.title[96] || row.artist[64] || row.reserved)fail(tr(problem));
+            NowPlaying song{plainLine(row.title,96),plainLine(row.artist,64)};
+            if(!song && !song.artist.empty())fail(tr(problem));
+            track.changes.push_back({row.t,std::move(song)});prior=row.t;
+        }
+    }
     next.cues.reserve(h.cues);
     Tick last=0;
     for(uint32_t i=0;i<h.cues;i++) {
@@ -488,6 +520,15 @@ void trimProject(const Clip& source,Tick start,Clip& excerpt) {
         auto& e=kept.edits;
         e.halo=p.edits.halo;e.zoomMuted=p.edits.zoomMuted;e.easing=p.edits.easing;e.cursor=p.edits.cursor;
         e.backdrop=p.edits.backdrop;
+        e.hideMusic=p.edits.hideMusic;
+        kept.music={p.music.corner,p.music.size,p.music.offset,{}};
+        for(auto& change:p.music.changes){
+            if(change.time>=end)break;
+            if(change.time<=start){
+                kept.music.changes.clear();
+                if(change.song)kept.music.changes.push_back({0,change.song});
+            }else kept.music.changes.push_back({change.time-start,change.song});
+        }
         if(e.backdrop.style==4)e.backdrop.offset+=start;
         auto cursor=cursorAt(p.cues,start);
         if(cursor.inside)sampleCursor(kept,cursor,0,false);
@@ -507,7 +548,7 @@ void trimProject(const Clip& source,Tick start,Clip& excerpt) {
             area.end=std::min(excerpt.duration,area.end-start);
             if(area.begin<area.end)e.covers.push_back(area);
         }
-        if(!kept.cues.empty() || !e.shots.empty() || !e.covers.empty() || e.backdrop.style || e.cursor.separate) {
+        if(!kept.music.changes.empty() || !kept.cues.empty() || !e.shots.empty() || !e.covers.empty() || e.backdrop.style || e.cursor.separate) {
             saveProject(excerpt,kept);
             excerpt.hasProject=true;
         }
@@ -539,7 +580,11 @@ fs::path saveProject(const Clip& clip,const Project& p,bool replace) {
         layout=archiveCanvas(clip.file,p.edits.backdrop);
         h.code=framed;
     }
-    if(p.edits.zoomMuted || style.hidden || style.art) {
+    auto& music=p.music;
+    if(music.changes.size()>4096 || music.corner<0 || music.corner>3 || music.size<0 ||
+        music.size>2 || music.offset<0 || music.offset>700)fail(tr(problem));
+    if(p.edits.zoomMuted || style.hidden || style.art || !music.changes.empty()) {
+        if(!music.changes.empty())h.halo|=32u|(p.edits.hideMusic?64u:0u);
         h.code=choicesMagic;
         h.halo|=(p.edits.zoomMuted?2u:0u)|(style.hidden?4u:0u)|(p.edits.backdrop.style?8u:0u)|(style.art?16u:0u);
     }
@@ -562,6 +607,17 @@ fs::path saveProject(const Clip& clip,const Project& p,bool replace) {
         memcpy(buffer+used,&data,sizeof data);used+=DWORD(sizeof data);
     };
     write(h);
+    if(!music.changes.empty()){
+        write(MusicHeader{uint32_t(music.changes.size()),uint32_t(music.corner),uint32_t(music.size),uint32_t(music.offset)});
+        Tick prior=-1;
+        for(auto& change:music.changes){
+            if(change.time<=prior || change.time>clip.duration+2*sec)fail(tr(problem));
+            TrackEntry row{};row.t=prior=change.time;
+            wcscpy_s(row.title,plainLine(change.song.title,96).c_str());
+            if(row.title[0])wcscpy_s(row.artist,plainLine(change.song.artist,64).c_str());
+            write(row);
+        }
+    }
     for(auto& c:p.cues)
         write(Sample{c.time,uint16_t(std::lround(c.x*65535)),uint16_t(std::lround(c.y*65535)),c.action});
     for(auto& s:p.edits.shots)write(Segment{s.begin,s.end,s.x,s.y,s.percent,s.follow});

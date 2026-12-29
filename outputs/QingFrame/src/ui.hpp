@@ -1,5 +1,7 @@
 #pragma once
 #include "draw.hpp"
+#include "widgets.hpp"
+#include "title_ai.hpp"
 #include "sketch.hpp"
 #include "handout.hpp"
 #include <shobjidl.h>
@@ -16,7 +18,7 @@ constexpr float W=454,H=556;
 constexpr Box barSize{0,0,286,54},boardBarSize{0,0,514,54},paletteSize{0,0,514,182};
 constexpr Box trimRange{22,329,410,51},gifRange{22,252,410,50};
 constexpr Box studioSize{0,0,920,654};
-enum class Page { Home, Settings, Storage, Keys, Effects, Sound, Webcam, Windows, Library, Result, Trim,
+enum class Page { Home, Settings, Storage, Keys, Effects, Sound, Extras, Song, Pet, Pad, TitleAI, Webcam, Windows, Library, Result, Trim,
                   Convert, Engine, Encoding, Studio, Decor, TipImage, Gif, Exporting, Countdown, Recording, Error, BoardDesk };
 using Action=std::function<void()>;
 struct Hit {Box bounds; wstring hint; Action call;};
@@ -86,9 +88,12 @@ struct App {
     Dims preferredSize{};
     // A few ease-out transitions on the idle screens. No permanent animation loop.
     struct Slide {float from{},goal{};Tick since{};bool initialized{};};
-    std::array<Slide,6> slides{};
+    std::array<Slide,96> slides{};
     bool allowMotion{},moving{},motionTimer{};
-    Tick paintTime{};
+    Tick paintTime{},pageSince{},menuSince{},toastSince{};
+    bool backwards{};
+    float roll(float goal);
+    float entrance(Tick since,int length);
     float slide(unsigned channel,float goal);
     void endMotion();
     int settingsTab{};
@@ -348,7 +353,36 @@ struct App {
     void storagePage();
     void editTopic();
     wstring boardSubject() const;
+    WidgetMonitor mirror;
+    WidgetPainter samplePainter;
+    SongArt previewSong;
+    std::unique_ptr<SongWatcher> previewReader;
+    TitleSession titles;
+    NowPlaying demoSong;
+    std::shared_ptr<const Image> petDemo;
+    unsigned petPose=~0u;
+    unsigned demoKeys{};
+    Tick demoRelease{};
+    void testPad(unsigned mask);
+    bool soundFromExtras{};
+    void addonTimers(Page next);
+    void tickExtras();
+    void extraPage();
+    void songPage();
+    void petPage();
+    void padPage();
+    void titlePage();
+    void songStamp(Box,const FocusFrame&);
+    void rebind(int vk);
+    void editPad(int index);
+    void changePlayer(int source);
+    HWND soundPanel{};
+    int mixDrag=-1;
     void sound();
+    void chooseApp(int index);
+    bool pressFader(Pt);
+    void dragFader(Pt);
+    void openLiveSound();
     void webcam();
     void recordingModes(Box);
     void effects();

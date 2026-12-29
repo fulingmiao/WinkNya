@@ -178,6 +178,32 @@ Options loadOptions() {
     o.systemLevel=num(L"sysGain",85,0,150); o.micLevel=num(L"micGain",100,0,200);
     o.toolbar=flag(L"toolbar",true); o.shortcuts=flag(L"shortcuts",true);
     o.stopOnLock=flag(L"lock",true); o.gpu=flag(L"gpu",true); o.autoSmooth=flag(L"autoSmooth",false);
+    auto& route=o.sound;
+    route.mode=AudioMode(num(L"soundMode",0,0,2));
+    route.omit.path=read(L"omitApp");
+    int count=num(L"mixSources",0,0,int(maxAppSources));
+    for(int i=0;i<count;i++){
+        auto prefix=L"mixApp"+to_wstring(i);
+        auto& source=route.include.emplace_back();
+        source.path=read(prefix.c_str());
+        source.gain=num((prefix+L"Gain").c_str(),100,0,150);
+        source.muted=flag((prefix+L"Muted").c_str(),false);
+    }
+    auto& x=o.extras;
+    x.music=flag(L"showSong",false);x.artist=flag(L"showArtist",true);
+    x.cat=flag(L"showPet",false);x.keys=flag(L"showPad",false);
+    x.monitor=flag(L"monitorWidgets",true);x.onCanvas=flag(L"songCanvas",false);
+    x.greenScreen=flag(L"petGreen",false);
+    x.player=num(L"songSource",0,0,ServiceMusic);
+    x.songCorner=num(L"songCorner",0,0,3);x.padCorner=num(L"padCorner",3,0,3);
+    x.size=num(L"widgetSize",1,0,2);x.hold=choice(L"padHold",140,{70,140,250,400});
+    x.manual=read(L"songTitle").substr(0,96);
+    for(int i=0;i<padKeys;i++){
+        x.bindings[i]=num((L"padKey"+to_wstring(i)).c_str(),gamePad[i],0,254);
+        x.labels[i]=read((L"padText"+to_wstring(i)).c_str()).substr(0,10);
+    }
+    o.ai.enabled=flag(L"titles",false);
+    o.ai.endpoint=read(L"titleEndpoint").substr(0,1024);o.ai.model=read(L"titleModel").substr(0,160);
     for(int i=0;i<ShortcutCount;i++) {
         Binding def=i==RecordStop?o.keys[RecordStart]:o.keys[i];
         Binding readKey{UINT(num((L"key"+to_wstring(i)).c_str(),def.key,1,255)),
@@ -215,6 +241,22 @@ void saveOptions(const Options& o) {
     add(L"wallFolder",o.wallFolder.wstring());
     n(L"sysGain",o.systemLevel); n(L"micGain",o.micLevel);
     n(L"toolbar",o.toolbar); n(L"shortcuts",o.shortcuts); n(L"lock",o.stopOnLock); n(L"gpu",o.gpu); n(L"autoSmooth",o.autoSmooth);
+    auto& route=o.sound;
+    n(L"soundMode",int(route.mode));add(L"omitApp",route.omit.path);
+    n(L"mixSources",int(route.include.size()));
+    for(size_t i=0;i<route.include.size();i++){
+        auto& source=route.include[i];auto prefix=L"mixApp"+to_wstring(i);
+        add(prefix,source.path);n(prefix+L"Gain",source.gain);n(prefix+L"Muted",source.muted);
+    }
+    auto& x=o.extras;
+    n(L"showSong",x.music);n(L"showArtist",x.artist);n(L"showPet",x.cat);n(L"showPad",x.keys);
+    n(L"monitorWidgets",x.monitor);n(L"songCanvas",x.onCanvas);n(L"petGreen",x.greenScreen);
+    n(L"songSource",x.player);n(L"songCorner",x.songCorner);n(L"padCorner",x.padCorner);
+    n(L"widgetSize",x.size);n(L"padHold",x.hold);add(L"songTitle",x.manual);
+    for(int i=0;i<padKeys;i++){
+        n(L"padKey"+to_wstring(i),x.bindings[i]);add(L"padText"+to_wstring(i),x.labels[i]);
+    }
+    n(L"titles",o.ai.enabled);add(L"titleEndpoint",o.ai.endpoint);add(L"titleModel",o.ai.model);
     for(size_t i=0;i<o.keys.size();i++){
         n(L"key"+to_wstring(i),o.keys[i].key);
         n(L"mods"+to_wstring(i),o.keys[i].mods);

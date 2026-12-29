@@ -355,7 +355,10 @@ void App::reviewOptions() {
     tiny({755,329,126,32},tr(L"样式与高亮"),tr(L"大小、平滑、点击色彩和高亮  C"),[this]{
         desk.cursorPanel=true;desk.raw=desk.mark=false;
     },false,!manual);
-    if(!manual)c.text(tr(L"原片中的指针无法单独隐藏。"),{621,372,263,35},12.2f,ink::muted,450);
+    if(!s.data.music.changes.empty())toggle(372,tr(L"显示歌名"),!e.hideMusic,[this]{
+        changed();desk.raw=false;auto& hidden=desk.data.edits.hideMusic;hidden=!hidden;
+    });
+    else if(!manual)c.text(tr(L"原片中的指针无法单独隐藏。"),{621,372,263,35},12.2f,ink::muted,450);
     else if(s.events.size() && e.shots.empty())c.text(tr(L"选择一次点击，也可以只录原画面。"),{621,372,263,35},12.2f,ink::muted,450);
 }
 } // namespace qf

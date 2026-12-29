@@ -5,6 +5,7 @@ void App::beginMenu(Box anchor,vector<Choice> items,std::function<void(int)> pic
     if (items.empty()) return;
     // Side panels are drawn in local coordinates when the editor grows.
     if(page==Page::Studio||page==Page::TipImage)anchor=anchor.offset(frame.w-studioSize.w,0);
+    menuSince=clockNow();
     pop.items=std::move(items);pop.anchor=anchor;pop.pick=std::move(pick);
     pop.active=0;
     for(int i=0;i<int(pop.items.size());i++) if(pop.items[i].selected) pop.active=i;
@@ -391,6 +392,7 @@ void App::newExport(bool interpolate,bool studioJob) {
     });
 }
 void App::onFinish() {
+    if(soundPanel)DestroyWindow(soundPanel);
     if (worker.joinable()) worker.join();
     KillTimer(hwnd,1);
     if (page==Page::Exporting) {
@@ -418,13 +420,24 @@ void App::onFinish() {
     if (control.result.file.empty()) return;
     present(control.result,true);
     if(!clip.png && clip.warning.empty() && clip.duration>=minShot) {
-        if(!board && opt.studio) setupStudio(true);
+        if(!board && (opt.studio || control.result.hasProject)) setupStudio(true);
         else if(opt.autoSmooth && higherRate(clip.fps,opt.smoothFps))process(true);
     }
 }
 void App::enter(Page next) {
+    mixDrag=-1;
     endMotion();
+    auto canAnimate=[](Page p){
+        return !wide(p) && p!=Page::Recording && p!=Page::BoardDesk && p!=Page::Countdown && p!=Page::Exporting;
+    };
+    if(allowMotion && next!=page && canAnimate(page) && canAnimate(next)){
+        pageSince=clockNow();
+        backwards=next==Page::Home || next==Page::Extras ||
+            (next==Page::Settings && page!=Page::Home);
+    }
+    if(next==Page::Sound && page!=Page::Sound)soundFromExtras=page==Page::Extras;
     if(next==Page::Settings && page==Page::Home)settingsTab=0;
+    addonTimers(next);
     bool layoutChanged=wide(page)!=wide(next);
     if(page==Page::TipImage && next!=page){movingAnchor=false;draftPointer={};artName.clear();}
     if(page==Page::Decor && next!=page) {
@@ -456,6 +469,8 @@ void App::back() {
     if (!pop.items.empty()) {hideMenu();return;}
     if (requestKey>=0) {requestKey=-1;redraw();return;}
     switch(page) {
+    case Page::Song:case Page::Pet:case Page::Pad:case Page::TitleAI:enter(Page::Extras);return;
+    case Page::Sound:enter(soundFromExtras?Page::Extras:Page::Home);return;
     case Page::Countdown:stop();return;
     case Page::BoardDesk:leaveBoard();return;
     case Page::Recording:case Page::Exporting:return;
@@ -496,7 +511,7 @@ void App::showError(const wstring& text) {
 }
 void App::tell(wstring s) {
     toast=std::move(s);
-    toastEnd=clockNow()+2200*ms;
+    toastSince=clockNow();toastEnd=toastSince+2200*ms;
     SetTimer(hwnd,2,2250,nullptr);redraw();
 }
 void App::store() {
@@ -509,6 +524,7 @@ int App::hit(Pt p) const {
     return -1;
 }
 void App::move(Pt pt) {
+    if(page==Page::Sound && mixDrag>=0){dragFader(pt);return;}
     if(page==Page::TipImage && movingAnchor){placeAnchor(pt);return;}
     if(page==Page::Decor && decor.drag>=0){decorDrag(pt);return;}
     if (desk.drag!=Drag::None) {studioDrag(pt);return;}
@@ -540,6 +556,7 @@ void App::press(Pt pt) {
         redraw();return;
     }
     if (pressed<0 && !pop.items.empty()) {hideMenu();return;}
+    if(page==Page::Sound && pop.items.empty() && pressFader(pt))return;
     if(page==Page::TipImage && draftPointer.art && pointerBounds.contains(pt)) {
         pressed=-1;movingAnchor=true;SetCapture(hwnd);placeAnchor(pt);return;
     }
@@ -564,6 +581,7 @@ void App::drag(Pt pt) {
     redraw();
 }
 void App::release(Pt pt) {
+    if(mixDrag>=0){dragFader(pt);mixDrag=-1;ReleaseCapture();return;}
     int index=pressed;
     bool dragging=dragStart||dragEnd||desk.drag!=Drag::None||decor.drag>=0||movingAnchor;
     if(movingAnchor){placeAnchor(pt);movingAnchor=false;}
@@ -598,6 +616,11 @@ void App::wheel(int d) {
 }
 
 void App::onKey(int k) {
+    if(page==Page::Pad && requestKey>=0 && k!=VK_ESCAPE){rebind(k);return;}
+    if((page==Page::Pet || page==Page::Pad) && pop.items.empty() && requestKey<0 && !keyboardNav &&
+       k!=VK_ESCAPE && k!=VK_TAB && k>0){
+        for(int i=0;i<padKeys;++i)if(opt.extras.bindings[i]==k){testPad(1u<<i);return;}
+    }
     if(sketchKey(k))return;
     if(rates.open){typeRate(k);return;}
     if(k==VK_ESCAPE && (desk.drag!=Drag::None || movingAnchor || decor.drag>=0)) {
@@ -738,6 +761,11 @@ void App::hotkey(int n) {
 void App::request(bool png) {
     if(reading){tell(tr(L"请等页面准备好再录制"));return;}
     if(worker.joinable() || chooseActive || (page!=Page::Home && page!=Page::BoardDesk))return;
+    if(!png && opt.loopback && opt.sound.perApp() &&
+       (opt.sound.mode==AudioMode::Only?opt.sound.include.empty():opt.sound.omit.path.empty())){
+        if(page==Page::Home)openDevices(false);
+        tell(tr(L"请先选择应用。"));return;
+    }
     if(page==Page::BoardDesk) {
         if(png){boardFile();return;}
         if(!validate(boardTarget)){tell(tr(L"显示器已变化，请先保存板书"));return;}
@@ -877,6 +905,8 @@ void App::recordingMenu(HMENU menu) const {
         if(canSwitch())AppendMenuW(menu,MF_STRING,7,sketch.white?tr(L"切到屏幕"):tr(L"返回白板"));
     }
     AppendMenuW(menu,MF_STRING,2,control.pause?tr(L"继续录制"):tr(L"暂停录制"));
+    if(!shooting && (opt.loopback || opt.mic) && control.ready && !control.finish)
+        AppendMenuW(menu,MF_STRING,8,tr(L"录制混音台"));
     if(opt.mic) AppendMenuW(menu,MF_STRING,3,control.micMuted?tr(L"恢复麦克风"):tr(L"麦克风静音"));
     if(opt.loopback) AppendMenuW(menu,MF_STRING,4,control.systemMuted?tr(L"恢复系统声音"):tr(L"关闭系统声音"));
     AppendMenuW(menu,MF_SEPARATOR,0,nullptr);
@@ -895,6 +925,7 @@ void App::trayMenu() {
     if (k==3) control.micMuted=!control.micMuted;
     if (k==4) control.systemMuted=!control.systemMuted;
     if (k==5) stop();
+    if (k==8) openLiveSound();
     if (k==6) sketchMode(!sketch.editing);
     if (k==7 && canSwitch()) sketchMode(true,!sketch.white);
     PostMessageW(hwnd,WM_NULL,0,0);

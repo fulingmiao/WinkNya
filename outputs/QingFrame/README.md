@@ -1,14 +1,27 @@
-# WinkNya 1.11.0
+# WinkNya 1.12.0
 
-[下载 Windows x64 安装包](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.msi) · [版本说明与校验](https://github.com/fulingmiao/WinkNya/releases/tag/v1.11.0) · [编译步骤](#编译和打包) · [测试记录](docs/测试记录.md)
+[已发布的 1.11.0 安装包](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.msi) · [版本说明与校验](https://github.com/fulingmiao/WinkNya/releases/tag/v1.11.0) · [编译步骤](#编译和打包) · [测试记录](docs/测试记录.md)
 
-> 示例视频和工程链接对应本机交付目录。使用自己的素材即可录制与编辑。
+> 本目录对应 1.12.0 源码，新增功能请使用同版 MSI。示例视频和工程链接对应本机交付目录。使用自己的素材即可录制与编辑。
 
 WinkNya 是支持 12 种界面语言的 Windows x64 录屏工具。录制、剪辑、镜头调整和补帧全部在本机完成。配置有限时可以先录 30 帧/秒，录完后生成 60、90、120、144 帧/秒等副本。支持 16 个预设和 24 至 240 帧/秒的自定义整数目标。使用步骤见[使用说明](../使用说明.md)，实测数据、限制和校验值见[测试记录](docs/测试记录.md)。
 
 | 录屏首页 | 录后编辑 |
 | --- | --- |
 | ![选择画面和声音](docs/home.png) | ![镜头和时间线](docs/combined.png) |
+
+## 录制混音台和更多功能
+
+首页底部的 **更多功能** 集中管理四个默认关闭的选项。点卡片上的开关直接启用，点卡片主体进入详情。开关、卡片、标签页和菜单带短过渡，跟随 Windows 的动画设置，静止后停止动画计时。
+
+| 更多功能 | 录制混音台 |
+| --- | --- |
+| [![更多功能](docs/extras.png)](../使用说明.md#更多功能) | [![只录选定应用](docs/mixDesk.png)](../使用说明.md#录制混音台) |
+
+- **混音**　可录整个播放设备、只录最多四个应用，或排除一个应用及其子进程。系统声音、麦克风和所选应用可分别调节。录制时点悬浮条的电平表打开实时混音台，导出一条立体声音轨。应用级录音需要 [Windows 内部版本 20348 或更高](https://learn.microsoft.com/en-us/samples/microsoft/windows-classic-samples/applicationloopbackaudio-sample/)，无需安装虚拟声卡。
+- **正在播放**　自动识别酷狗、网易云音乐和 QQ 音乐。还可手填歌名、使用系统当前媒体，或选择独立运行的 [Now Playing Service](https://github.com/Widdit/now-playing-service)。勾选录后叠加可保留干净原片，随工程编辑和裁剪。
+- **键盘小猫与按键显示**　内置原创小猫，可自定义八个键位和显示名称，或选择可见的 BongoCat 窗口。按键显示写入原片，输入敏感内容前请暂停录制。
+- **AI 标题**　可配置兼容 OpenAI 的接口和模型。只在点击生成时发送手填文字，密钥仅在本次运行中使用。
 
 ## 切换语言
 
@@ -26,7 +39,7 @@ WinkNya 是支持 12 种界面语言的 Windows x64 录屏工具。录制、剪�
 
 ## 反馈问题或建议
 
-从首页右下角、**设置 → 通用** 或操作失败页面点 **反馈**，也可以[直接在 GitHub 填写](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.11.0&title=%5BWinkNya%5D%20)。浏览器使用你自己的 GitHub 账号。软件只打开包含产品名和版本号的草稿，是否提交由你决定。Issue 公开可见，上传截图前请遮住个人信息。
+从首页右下角、**设置 → 通用** 或操作失败页面点 **反馈**，也可以[直接在 GitHub 填写](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.12.0&title=%5BWinkNya%5D%20)。浏览器使用你自己的 GitHub 账号。软件只打开包含产品名和版本号的草稿，是否提交由你决定。Issue 公开可见，上传截图前请遮住个人信息。
 
 ## 分类保存和编码
 
@@ -76,7 +89,7 @@ WinkNya 是支持 12 种界面语言的 Windows x64 录屏工具。录制、剪�
 
 ## 在其他电脑上使用
 
-- 使用[当前用户安装包](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.msi)。中文安装向导会创建开始菜单项，可选择桌面快捷方式。安装结束能手动打开程序。再次运行同版安装包可以修复或卸载，保留用户的录制、工程、背景素材和偏好设置。此版本未做数字签名。
+- 使用当前用户安装包 `WinkNya-1.12.0-x64.msi`。中文安装向导会创建开始菜单项，可选择桌面快捷方式。安装结束能手动打开程序。再次运行同版安装包可以修复或卸载，保留用户的录制、工程、背景素材和偏好设置。此版本未做数字签名。
 - 目标环境为 Windows 10 2004（19041）及以上或 Windows 11 x64，需要系统图形捕获、Direct3D 11 和媒体组件。已在 Windows 11 x64 上测试。摄像头和麦克风需要访问权限。安装包自带编码库。使用内置引擎无需另装 FFmpeg、开发工具、浏览器内核、外部模型或 Lossless Scaling，可离线运行。
 - 可将带背景和鼠标的示例工程（本地 `示例/自定义背景与鼠标.mp4.qfz`）拖入应用，保留原片（本地 `示例/自定义背景与鼠标.mp4`）和“Frayvu Assets”文件夹。参见导出成片（本地 `Frayvu-录后选择预览.mp4`）和游戏转向对比（本地 `Frayvu-游戏转向对比.mp4`）。
 
@@ -93,7 +106,7 @@ WinkNya 是支持 12 种界面语言的 Windows x64 录屏工具。录制、剪�
 .\build.cmd
 ```
 
-首次构建需要下载依赖或指定本地源码缓存。完整[源码归档](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-source.zip)含编进媒体库的依赖源码，构建工具另备。详情见[媒体库的构建说明](codecs/README.md)。已有 `build\media` 后可直接重编应用。只有 H.264 的开发构建无法制作正式安装包。
+首次构建需要下载依赖或指定本地源码缓存。完整源码包 `WinkNya-1.12.0-source.zip` 含编进媒体库的依赖源码，构建工具另备。详情见[媒体库的构建说明](codecs/README.md)。已有 `build\media` 后可直接重编应用。只有 H.264 的开发构建无法制作正式安装包。
 
 可用 `.\build.cmd "$PWD\build\release"` 指定输出目录。脚本通过 vswhere 定位工具链，编译 HLSL，嵌入图标、版本信息和清单，以 C++20、/O2、/MT 生成主程序。正式包还包含 `WinkNyaMedia.dll` 和 `ThirdParty.txt`。运行 `.\tools\icon.ps1` 可用标题栏的同一份矢量图形重新生成 10 档尺寸的 Windows 图标。此脚本默认构建测试程序，已有最新测试程序时可以传入 `-TestBinary`，通过 `-Output` 可指定其他输出路径。添加 `-Live` 生成实时补帧版图标。
 
@@ -101,7 +114,7 @@ WinkNya 是支持 12 种界面语言的 Windows x64 录屏工具。录制、剪�
 
 ```powershell
 .\tools\package.ps1 -CompilerFolder 'C:\Tools\wix314'
-.\tests\installer.ps1 -Package '.\build\WinkNya-1.11.0-x64.msi'
+.\tests\installer.ps1 -Package '.\build\WinkNya-1.12.0-x64.msi'
 ```
 
 检查脚本使用受限安装会话，验证系统版本条件、当前用户安装范围、快捷方式和升级时的默认值，检查完成页的用户启动操作。该按钮使用 [Windows Installer Type 18](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-type-18) 调用安装完成后的程序，只与完成页的[按钮事件](https://learn.microsoft.com/en-us/windows/win32/msi/doaction-controlevent)关联。测试不执行安装、注册或启动操作。要发布下一版本，请同步调整 `src/app.rc`、`src/app.manifest`、`../FrayvuLive/src/feedback.hpp` 的版本常量、打包脚本版本号及安装测试里的预期值，更新 `tools/QingFrame.wxs` 的 Product Id，保留 UpgradeCode。需要签名时先签程序，再打包并签 MSI，最后重新计算校验值。
@@ -114,7 +127,9 @@ WinkNya 是支持 12 种界面语言的 Windows x64 录屏工具。录制、剪�
 | `src/sketch.cpp`、`sketch.hpp`、`raster.hpp` | 录制画布、工具与按键、分块笔刷栅格化、两页独立历史和局部刷新 |
 | `src/draw.cpp`、`illustration.cpp`、`picker.cpp` | Direct2D 和 DirectWrite 绘制，按显示器 DPI 缩放，选区使用物理像素坐标 |
 | `src/recorder.cpp`、`graphics.cpp`、`screen.hlsl` | 采集帧池、时间调度、画面裁切、点击效果、镜头移动、画中画和 NV12 色彩转换 |
-| `src/audio.cpp`、`camera.cpp` | WASAPI 回环与麦克风混音、重采样、限幅、异步读取摄像头 |
+| `src/audio.cpp`、`routes.cpp`、`sounddesk.cpp` | 设备与应用回环采集、进程树选择、实时混音、重采样与限幅 |
+| `src/camera.cpp`、`widgets.cpp`、`widget_layer.hpp` | 摄像头、按键、内置小猫与外部窗口的捕获和合成 |
+| `src/extras.cpp`、`nowplaying.cpp`、`title_ai.cpp` | 更多功能、播放器识别、可选本机服务和手动文字生成标题 |
 | `src/storage.cpp` | 安全命名、取开录时的主题与日期、关联导出副本、合并读取旧版与分类目录 |
 | `src/movie.cpp`、`src/codec.cpp` | 选择录制与导出编码，优先尝试 D3D11 表面，在编码初始化或首帧失败时尝试其他路径 |
 | `codecs/media.cpp`、`codecs/api.hpp` | 独立媒体库，处理 HEVC、AV1、AAC 和 MP4 封装、定位与回读 |
@@ -150,7 +165,7 @@ WinkNya 是支持 12 种界面语言的 Windows x64 录屏工具。录制、剪�
 
 - 通过 Windows Graphics Capture 获取所选显示器或窗口的纹理。自定义区域在对应显示器上裁切，采样坐标限制在区域内。只保留最新帧并限制帧池大小。系统提供 [MinUpdateInterval](https://learn.microsoft.com/en-us/uwp/api/windows.graphics.capture.graphicscapturesession.minupdateinterval?view=winrt-26100) 时，为高刷新率设备设定最小取帧间隔。
 - 画面合成和像素格式转换由 D3D11 完成。硬件编码路径尽量直接提交 NV12 表面。软件编码路径也使用图形管线合成。关闭“优先硬件编码”不会关闭 Direct3D。
-- 以 100 纳秒为时基，把两个声音端点按时间戳对齐，每次混合 10 毫秒为 48 kHz 双声道。暂停会清空声音缓冲，恢复时调整起始时钟。若画面处理超时，时间戳随实际经过的时间前进，避免整段播放变慢。
+- 以 100 纳秒为时基，把各路声音按时间戳对齐，每次混合 10 毫秒为 48 kHz 双声道。暂停会清空声音缓冲，恢复时调整起始时钟。若画面处理超时，时间戳随实际经过的时间前进，避免整段播放变慢。
 - 原片和副本采用不同文件名。在同一文件夹内先写临时文件，再以不覆盖现有文件的方式发布。磁盘空间不足、设备断开时尝试结束录制并封装已有内容。没有实现异常断电恢复。
 
 ### 离线补帧
@@ -182,14 +197,14 @@ WinkNya 是支持 12 种界面语言的 Windows x64 录屏工具。录制、剪�
 
 ## 复现测试
 
-在已登录的 Windows 桌面运行以下脚本。脚本在 `build\qa` 编译测试程序并保存日志。录制目标是测试进程创建的窗口或测试白板，真实音频设备和摄像头开关均关闭。偏好写入单独的测试目录。用 `-BuildFolder` 可指定其他目录。测试目录内的固定文件名会复用。
+在已登录的 Windows 桌面运行以下脚本。脚本在 `build\qa` 编译测试程序并保存日志。录制目标是测试进程创建的窗口或测试白板，默认关闭真实音频设备和摄像头。偏好写入单独的测试目录。用 `-BuildFolder` 可指定其他目录。测试目录内的固定文件名会复用。
 
 ```powershell
 .\tests\run.ps1
 .\tests\run.ps1 -Endurance
 ```
 
-- 默认运行 basic、storage、workflow、studio、layout、pointer、display、board、standalone、rates、motion、codecs、record-codecs、ui，检查软硬件编码、录制暂停、合成、模拟混音、切镜、补帧、导出暂停与取消、裁剪、轨迹、镜头、工程和 GIF。ui 在 `build\qa\ui` 生成离屏界面图。
+- 默认运行 basic、storage、workflow、studio、layout、pointer、display、board、standalone、rates、motion、codecs、record-codecs、ui、addons，检查软硬件编码、录制暂停、合成、模拟混音、切镜、补帧、导出暂停与取消、裁剪、轨迹、镜头、工程和 GIF。ui 在 `build\qa\ui` 生成离屏界面图。
 - storage 覆盖命名、重复时间、标题清洗、隐藏内容、长路径和旧版兼容。codecs 通过合成画面和音频验证三种编码互转。record-codecs 录制受控窗口，带暂停、工程和跨编码补帧。
 - ui 还会检查不含媒体的页面在两种外观下的颜色，防止控件出现意外的蓝绿色偏色。测试程序的 `icon` 参数可同时渲染并检查两款应用各 10 档图标。
 - display 在隔离桌面操作测试窗口，检查 DPI、外观、最大化、还原、时间线、键盘选帧率和实际导出。rates 验证全部 16 档预设、自定义 113 帧、工程合成、声音、软件编码、高帧率跳转和无效目标。
@@ -197,6 +212,11 @@ WinkNya 是支持 12 种界面语言的 Windows x64 录屏工具。录制、剪�
 - display 还会从首页进入自由书写，检查原录制范围、保存 PNG、取消倒计时、模拟显示器变化、首帧板书、无鼠标采样和两次独立录制。另检查透明区域命中、退出后穿透、窗口跟随、4K 画布及资源回收。
 - `-Endurance` 额外录制一分钟 1280 × 720 的动态窗口，验证定时停止、30 → 60、原生 60 帧和软件编码。
 - 将自备测试素材放入 `build\qa\test-clips\inputs` 后可运行 `.\tests\run.ps1 -Offline`。请使用扩展名为小写 .mp4 且帧率低于测试目标的素材。离线测试默认 60 帧/秒，可用测试进程的环境变量 `QF_TEST_TARGET_FPS` 指定目标，副本存入 `build\qa\test-clips\converted`。
+
+- `-MockTitle` 额外启动本机模拟 HTTP 服务，检查标题接口和可选的歌名接口。需要 Python 3，不使用真实密钥或播放器。
+- `-MediaSession` 用自建窗口向 Windows 媒体会话发布测试歌名、切歌、暂停和恢复，不播放音频。已存在其他会话时跳过，见 `media-session.log`。
+- `-AppAudio` 在支持应用回环的电脑上用两个自建进程短暂播放低音量校准信号，检验选录、排除、衰减、静音和进程退出。只统计校准频率的幅度，不保存音频。
+- `-Endurance` 同时运行原有长录检查和 widget-endurance，验证挂件打开时的长录、补帧与软编码路径。
 
 ### 可选的补帧逐帧对照
 

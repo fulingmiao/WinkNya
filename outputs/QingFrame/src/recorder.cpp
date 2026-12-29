@@ -1,4 +1,5 @@
 #include "media.hpp"
+#include "widgets.hpp"
 #include <timeapi.h>
 namespace qf {
 namespace {
@@ -29,6 +30,7 @@ void publish(fs::path partial, Clip& out) {
 void run(const Target& target, Options o, State& st, bool still) {
     const bool board=st.board!=BoardSession::Off;
     const bool paperOnly=st.board==BoardSession::WhiteOnly;
+    if(still || board)o.extras={};
     if(board) {
         if(still)fail(tr(L"请在白板中使用保存图片。"));
         // The drawing workspace has its own clean source. Keep the user's
@@ -85,7 +87,15 @@ void run(const Target& target, Options o, State& st, bool still) {
         st.result=clip;
         return;
     }
+    st.faders.reset(o);
     Mix mixer(o);
+    std::unique_ptr<RecordingWidgets> widgets;
+    // Song metadata is independent of the optional pointer and zoom track.
+    auto* songTrack=o.extras.music && o.extras.onCanvas?&studio.music:nullptr;
+    if(o.extras.enabled()){
+        widgets=std::make_unique<RecordingWidgets>(o,st);
+        widgets->frame(0,songTrack);
+    }
     if (!graph.update(false,st) || st.finish) return;
     graph.render({},0,board?&st.ink:nullptr);
     Movie film(part,o,graph,clip);
@@ -125,6 +135,7 @@ void run(const Target& target, Options o, State& st, bool still) {
                 if (!suspended) {
                     at=clockNow()-base;
                     sendSound(at);
+                    if(widgets)widgets->pause(true);
                     mixer.stop(); st.level=0;
                     suspended=true; st.elapsed=at;
                 }
@@ -133,6 +144,7 @@ void run(const Target& target, Options o, State& st, bool still) {
             }
             if (suspended) {
                 mixer.start();
+                if(widgets)widgets->pause(false);
                 base=clockNow()-at;
                 suspended=false;
                 held=false;
@@ -153,6 +165,7 @@ void run(const Target& target, Options o, State& st, bool still) {
                 if(o.studio && drawing)sampleCursor(studio,{},at,false);
                 sampleAt=at;
             }
+            if(widgets)widgets->sample(t,at);
             bool wantsPointer=o.follow||o.ripple||o.studio;
             const bool down=wantsPointer && ((GetAsyncKeyState(VK_LBUTTON)|GetAsyncKeyState(VK_RBUTTON))&0x8000);
             bool action=st.manual.exchange(false);
@@ -186,17 +199,21 @@ void run(const Target& target, Options o, State& st, bool still) {
                 Tick timestamp=videoIndex*sec/o.fps;
                 Pointer pos{};
                 if (!drawing && (o.follow || at-movement.lastZoom<4*sec)) pos=mousePosition(t,false);
+                if(widgets)widgets->frame(timestamp,songTrack);
                 graph.render(drawing ? Effects{} : movement.evaluate(o,pos,at,false),timestamp,&st.ink);
                 film.video(graph,timestamp,(videoIndex+1)*sec/o.fps-timestamp);
                 st.frames=++frames;
                 videoIndex++;
             }
             Tick wait=videoIndex*sec/o.fps-(clockNow()-base);
-            if (wait>0) Sleep(DWORD(std::clamp<Tick>(wait/ms,1,wantsPointer ? 6 : (clip.hasAudio?12:25))));
+            if (wait>0) Sleep(DWORD(std::clamp<Tick>(wait/ms,1,(wantsPointer || o.extras.keys || o.extras.cat) ? 6 : (clip.hasAudio?12:25))));
         }
         if (!suspended) { at=clockNow()-base; sendSound(at); }
     } catch (...) { clip.warning=describe(); }
     mixer.stop();
+    widgets.reset();
+    if(st.widgets.fallback)clip.warning+=tr(L"BongoCat 窗口不可用，已切换为内置小猫。");
+    if(st.audioAppLost)clip.warning+=tr(L"应用已退出，对应声路已静音，其余录制已保留。");
     st.saving=true;
     clip.frames=frames;
     clip.duration=std::max(step,at);
@@ -206,9 +223,9 @@ void run(const Target& target, Options o, State& st, bool still) {
     auto bytes=fs::file_size(part,ec);
     if (ec || bytes<256) fail(tr(L"未能生成有效 MP4，请检查磁盘或关闭硬件加速。"));
     publish(part,clip);
-    if(o.studio && (!studio.cues.empty() || studio.edits.backdrop.style || o.separateCursor())) {
+    if(!studio.music.changes.empty() || (o.studio && (!studio.cues.empty() || studio.edits.backdrop.style || o.separateCursor()))) {
         try {
-            chooseShots(studio,clip.duration,o.zoomPercent,o.reviewFirst());
+            if(o.studio)chooseShots(studio,clip.duration,o.zoomPercent,o.reviewFirst());
             try {saveProject(clip,studio);}
             catch (...) {
                 // Wallpaper libraries can disappear during capture. The

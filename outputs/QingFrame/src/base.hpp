@@ -173,7 +173,46 @@ struct Binding {
         return name+wchar_t(key);
     }
 };
+// Opt-in capture decorations. Runtime sources and AI credentials are never serialized.
+constexpr int padKeys=8;
+using PadMap=std::array<int,padKeys>;
+inline constexpr PadMap gamePad{'W','A','S','D',VK_SHIFT,VK_SPACE,VK_LBUTTON,VK_RBUTTON};
+inline constexpr PadMap arrowPad{VK_LEFT,VK_UP,VK_DOWN,VK_RIGHT,'Z','X','C',VK_SPACE};
+inline constexpr PadMap workPad{VK_CONTROL,VK_MENU,VK_SHIFT,VK_SPACE,'C','V','Z','S'};
+enum MusicSource : int { MusicAuto,KuGou,CloudMusic,QQMusic,SystemMusic,ManualMusic,ServiceMusic };
+struct Decorations {
+    bool music{},cat{},keys{},monitor{true},artist{true},onCanvas{},greenScreen{};
+    int player{},songCorner{},padCorner{3},size{1},hold{140};
+    PadMap bindings=gamePad;
+    std::array<wstring,padKeys> labels{};
+    wstring manual;
+    HWND petWindow{};
+    DWORD petPid{};
+    bool enabled() const {return music || cat || keys;}
+};
+struct AIOptions {
+    bool enabled{};
+    wstring endpoint,model;
+};
+enum class AudioMode { Device,Only,Exclude };
+struct AppSource {
+    wstring path;
+    DWORD pid{};  // Session hint only, always check the executable and creation time.
+    uint64_t born{};
+    int gain{100};
+    bool muted{};
+};
+struct AudioRoutes {
+    AudioMode mode{};
+    vector<AppSource> include;
+    AppSource omit;
+    bool perApp() const {return mode==AudioMode::Only || mode==AudioMode::Exclude;}
+};
+constexpr size_t maxAppSources=4;
 struct Options {
+    AudioRoutes sound;
+    Decorations extras;
+    AIOptions ai;
     fs::path folder;
     int storage{}; // 0 mode/content/day, 1 mode/day without titles, 2 legacy flat
     wstring topic; // Optional fixed label, never populated from captured windows.
@@ -266,24 +305,75 @@ struct InkFeed {
     }
 };
 enum class BoardSession { Off, WhiteOnly, WithScreen };
+struct NowPlaying {
+    wstring title,artist;
+    bool operator==(const NowPlaying&) const=default;
+    explicit operator bool() const {return !title.empty();}
+};
+struct SongChange {Tick time{};NowPlaying song;};
+struct MusicTrack {
+    int corner{},size{1},offset{};
+    vector<SongChange> changes;
+};
+struct WidgetFrame {
+    std::shared_ptr<const Image> pixels;
+    int corner{},size{1};
+    // Vertical space reserved for another widget at the same corner.
+    int offset{};
+};
+struct WidgetFeed {
+    std::mutex guard;
+    std::array<WidgetFrame,2> tiles{};
+    std::atomic<bool> live{},fallback{};
+    void clear() {
+        live=false;
+        std::lock_guard lock(guard);tiles={};
+    }
+};
+// Pre-record settings are immutable on the capture worker. These faders
+// are session-only controls shared with the small live mixing window.
+struct Fader {
+    std::atomic<int> gain{100};
+    std::atomic<bool> mute{},lost{};
+    std::atomic<float> peak{};
+    void reset(int level,bool silent=false){
+        gain=level;mute=silent;lost=false;peak=0;
+    }
+};
+struct SessionMix {
+    Fader system,mic;
+    std::array<Fader,maxAppSources> apps;
+    void reset(const Options& o){
+        system.reset(o.systemLevel);mic.reset(o.micLevel);
+        for(size_t i=0;i<apps.size();++i){
+            if(i<o.sound.include.size()) apps[i].reset(o.sound.include[i].gain,o.sound.include[i].muted);
+            else apps[i].reset(100);
+        }
+    }
+};
 struct State {
+    SessionMix faders;
+    WidgetFeed widgets;
     BoardSession board=BoardSession::Off;
     InkFeed ink;
 #ifdef QF_TEST
     std::function<Pointer(Tick)> pointerFixture;
+    std::function<unsigned(Tick)> padFixture;
+    std::function<NowPlaying(Tick)> songFixture;
 #endif
     std::atomic<bool> finish{}, pause{}, manual{}, ready{}, saving{}, hiddenTarget{};
     std::atomic<Tick> elapsed{};
     std::atomic<float> level{};
     std::atomic<int> frames{};
-    std::atomic<bool> micMuted{}, systemMuted{};
+    std::atomic<bool> micMuted{}, systemMuted{}, audioAppLost{};
     Clip result;
     wstring error;
     void reset(bool keepBoard=false) {
+        widgets.clear();widgets.fallback=false;
         if(!keepBoard){ink.reset(); board=BoardSession::Off;}
         finish = false; pause = false; manual = false; ready = false; saving = false;
         hiddenTarget = false; elapsed = 0; level = 0; frames = 0;
-        micMuted = false; systemMuted = false;
+        micMuted = false; systemMuted = false; audioAppLost=false;
         result = {}; error.clear();
     }
 };
@@ -357,13 +447,14 @@ struct CursorStyle {
 struct Edits {
     vector<Shot> shots;
     vector<Cover> covers;
-    bool halo{},zoomMuted{};
+    bool halo{},zoomMuted{},hideMusic{};
     int easing{360};
     CursorStyle cursor;
     Backdrop backdrop;
 };
 struct Project {
     vector<Cue> cues;
+    MusicTrack music;
     Edits edits;
 };
 struct GifOptions {int fps{15},maxSide{720};bool loop{true};};

@@ -448,6 +448,7 @@ void App::decorPage() {
             c.box({img.x+(l-fx.view.originX)*w,img.y+(t-fx.view.originY)*h,(r-l)*w,(bt-t)*h},0,0x091318);
         }
         c.unclip();
+        fx.backdrop=b;songStamp(bounds,fx);
     }
     c.translate(0,dy);
     if(!b.style)c.text(editing?tr(L"原画面 · 选择背景后可拖动视频"):tr(L"示意画面 · 不会读取当前桌面"),{40,376,503,43},13,ink::muted,450);

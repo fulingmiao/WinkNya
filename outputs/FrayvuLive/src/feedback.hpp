@@ -6,7 +6,9 @@
 
 namespace winknya::feedback {
 enum class Product { Recorder, Live };
+// README download links use the published version until the next release.
 inline constexpr wchar_t recorderVersion[]=L"1.11.0";
+inline constexpr wchar_t recorderBuildVersion[]=L"1.12.0";
 inline constexpr wchar_t liveVersion[]=L"1.4.0";
 
 // The only inputs are these release constants. Never pass in a window title,
@@ -15,7 +17,7 @@ inline std::wstring issueUrl(Product product) {
     const bool live=product==Product::Live;
     const std::wstring name=live?L"WinkNya%20Live":L"WinkNya";
     return L"https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build="+
-           name+L"%20"+(live?liveVersion:recorderVersion)+L"&title=%5B"+name+L"%5D%20";
+           name+L"%20"+(live?liveVersion:recorderBuildVersion)+L"&title=%5B"+name+L"%5D%20";
 }
 
 #if defined(QF_TEST) || defined(LIVE_TEST)

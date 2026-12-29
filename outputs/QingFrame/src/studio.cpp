@@ -69,12 +69,12 @@ void App::setupStudio(bool automatic) {
     try {loadedPlan=prepareProject();}
     catch (...) {issue=tr(L"无法加载镜头文件，已打开未遮挡的原片");}
     indexEvents();
-    desk.reviewPanel=opt.reviewFirst() && (automatic || (loadedPlan && desk.data.edits.cursor.separate &&
-        desk.data.edits.shots.empty() && desk.data.edits.covers.empty()));
+    desk.reviewPanel=!desk.data.music.changes.empty() || (opt.reviewFirst() && (automatic || (loadedPlan && desk.data.edits.cursor.separate &&
+        desk.data.edits.shots.empty() && desk.data.edits.covers.empty())));
     desk.cursorPanel=false;
     if(automatic && !opt.reviewFirst() && issue.empty() && opt.autoSmooth && higherRate(clip.fps,opt.smoothFps)) {
         auto& edits=desk.data.edits;
-        if(loadedPlan && (!edits.shots.empty() || !edits.covers.empty() || edits.halo || edits.cursor.separate || edits.backdrop.style))renderStudio(true);
+        if(loadedPlan && (!desk.data.music.changes.empty() || !edits.shots.empty() || !edits.covers.empty() || edits.halo || edits.cursor.separate || edits.backdrop.style))renderStudio(true);
         else process(true);
         return;
     }
@@ -599,6 +599,7 @@ void App::studio() {
         }
     }
     c.unclip();
+    if(!raw && preview)songStamp(picture,effects);
     auto playButton=[&](float x,float y){
         Box b{x,y,34,34};
         bool hot=link(b,s.playing?tr(L"暂停  空格"):tr(L"播放预览（静音）  空格"),[this]{play();});

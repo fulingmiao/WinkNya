@@ -202,3 +202,15 @@ float packed(Vertex v) : SV_TARGET {
     float2 val = uv709(source.SampleLevel(linearEdge,uv,0).rgb);
     return (xy.x & 1) == 0 ? val.x : val.y;
 }
+
+// Small premultiplied tiles, drawn after any camera movement and canvas layout.
+float4 stamp(Vertex v) : SV_TARGET {
+    return source.Sample(linearEdge,v.uv);
+}
+float4 stampGreen(Vertex v) : SV_TARGET {
+    float4 pixel = source.Sample(linearEdge,v.uv);
+    float excess = pixel.g - max(pixel.r,pixel.b);
+    float amount = smoothstep(.12,.44,excess)*smoothstep(.25,.65,pixel.g);
+    pixel.g -= amount*max(excess,0.);
+    return pixel*(1.-amount);
+}

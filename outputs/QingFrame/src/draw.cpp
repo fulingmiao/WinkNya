@@ -4,16 +4,17 @@
 namespace qf {
 void Canvas::translate(float x,float y) {
     origin={x,y};
-    dc->SetTransform(D2D1::Matrix3x2F::Translation(x,y));
+    dc->SetTransform(D2D1::Matrix3x2F::Translation(x+visual.x,y+visual.y));
 }
-Canvas::Canvas() {
+void Canvas::motion(float x,float y){visual={x,y};translate(origin.x,origin.y);}
+Canvas::Canvas(bool alpha):transparent(alpha) {
     check_hresult(D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED,factory.put()));
     check_hresult(DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED,__uuidof(IDWriteFactory),reinterpret_cast<IUnknown**>(write.put())));
     auto props=D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND,D2D1_CAP_STYLE_ROUND,D2D1_CAP_STYLE_ROUND,D2D1_LINE_JOIN_ROUND);
     check_hresult(factory->CreateStrokeStyle(props,nullptr,0,round.put()));
 }
 void Canvas::create() {
-    auto fmt=D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM,D2D1_ALPHA_MODE_IGNORE);
+    auto fmt=D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM,transparent?D2D1_ALPHA_MODE_PREMULTIPLIED:D2D1_ALPHA_MODE_IGNORE);
     auto props=D2D1::RenderTargetProperties(D2D1_RENDER_TARGET_TYPE_DEFAULT,fmt,96,96);
     check_hresult(factory->CreateDCRenderTarget(&props,dc.put()));
     check_hresult(dc->CreateSolidColorBrush(color(0),solid.put()));
@@ -27,8 +28,8 @@ void Canvas::begin(HDC h,int w,int ht,float dpi) {
     check_hresult(dc->BindDC(h,&r));
     dc->SetDpi(dpi,dpi);
     dc->BeginDraw();
-    translate();
-    dc->Clear(color(ink::bg));
+    visual={};translate();
+    dc->Clear(transparent?D2D1::ColorF(0u,0.f):color(ink::bg));
     dc->SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
 }
 void Canvas::end() {
@@ -128,7 +129,10 @@ void Canvas::toggle(Box b,bool on,bool hover,float position) {
     float r=b.h*.5f;
     if(position<0)position=on?1.f:0.f;
     auto track=on?(hover?ink::primaryHot:ink::active):hover?Color{0x96a7c0,0x617797}:Color{0xbac8dc,0x4d6281};
-    box(b,r,track);
+    if(position>0 && position<1){
+        box(b,r,hover?Color{0x96a7c0,0x617797}:Color{0xbac8dc,0x4d6281});
+        box(b,r,hover?ink::primaryHot:ink::active,position);
+    }else box(b,r,track);
     stroke(b.inset(.45f),r-.45f,ink::shadow,.9f,.07f);
     float x=b.x+r+position*(b.w-b.h);
     dot(x,b.cy()+.85f,r-2.05f,0x0a2146,.17f);

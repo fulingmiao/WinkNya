@@ -1,5 +1,6 @@
 #include "media.hpp"
 #include "wallpaper.hpp"
+#include "widget_layer.hpp"
 #include <d3d11_4.h>
 #include <dxgi1_2.h>
 #include <winrt/Windows.Foundation.h>
@@ -57,6 +58,12 @@ struct CaptureGraph::Impl {
     BackdropSource reader;
     RT colorTarget, packedTarget, sourceTarget;
     std::unique_ptr<Camera> camera;
+    WidgetFeed* liveWidgets{};
+    std::unique_ptr<WidgetLayer> widgets;
+    WidgetLayer& layer(){
+        if(!widgets)widgets=std::make_unique<WidgetLayer>(dev.get(),dc.get(),colorTarget.get(),out);
+        return *widgets;
+    }
 
     Tex inkPixels;
     View inkView;
@@ -395,6 +402,7 @@ Dims CaptureGraph::sourceSize() const {return g->sourceTarget?g->input:g->out;}
 ID3D11Device* CaptureGraph::device() const { return g->dev.get(); }
 Dims CaptureGraph::size() const { return g->out; }
 bool CaptureGraph::update(bool start, State& state) {
+    if(!g->still && g->opt.extras.enabled())g->liveWidgets=&state.widgets;
     if (!g->still) g->suppressCursor(state.ink.drawing.load());
     const Tick until = clockNow()+ (g->camera ? 9 : 5)*sec;
     for (;;) {
@@ -468,6 +476,7 @@ void CaptureGraph::apply(const FocusFrame& look) {
     g->dc->UpdateSubresource(settings,0,nullptr,&cb,0,0);
     g->dc->PSSetConstantBuffers(1,1,&settings);
     g->draw(g->colorTarget,g->studio,g->back,g->out);
+    if(look.song)g->layer().compose(look);
     settings=nullptr;
     g->dc->PSSetConstantBuffers(1,1,&settings);
 }
@@ -478,6 +487,7 @@ void CaptureGraph::render(Effects fx,Tick at,InkFeed* ink) {
     if(g->inkView)cb.misc.w=g->whiteboard?2.f:1.f;
     g->dc->UpdateSubresource(g->constant.get(),0,nullptr,&cb,0,0);
     g->draw(g->colorTarget,g->mix,g->source,g->out);
+    if(g->liveWidgets && g->liveWidgets->live)g->layer().record(*g->liveWidgets,g->opt,g->bridge);
 }
 Image CaptureGraph::pixels() {
     auto [w,h] = size();

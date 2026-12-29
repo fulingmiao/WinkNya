@@ -1,5 +1,6 @@
 #include "ui.hpp"
 #include "media.hpp"
+#include "routes.hpp"
 #include "../../FrayvuLive/src/feedback.hpp"
 namespace qf {
 namespace {
@@ -50,6 +51,9 @@ void App::paint(HDC dc,int w,int h,float forced) {
     hits.clear();moving=false;
     paintTime=forced?0:clockNow();
     canvas.begin(dc,w,h,forced?forced:dpi);
+    float appear=entrance(pageSince,180);
+    // Move only the paint transform. Final hit targets stay stable throughout.
+    if(appear<1)canvas.motion(0,(backwards?-8.f:13.f)*(1-appear));
     if(!rates.open || wide(page))switch(page) {
     case Page::Home: home();break;
     case Page::Settings:settings();break;
@@ -57,6 +61,11 @@ void App::paint(HDC dc,int w,int h,float forced) {
     case Page::Keys:shortcuts();break;
     case Page::Effects:effects();break;
     case Page::Sound:sound();break;
+    case Page::Extras:extraPage();break;
+    case Page::Song:songPage();break;
+    case Page::Pet:petPage();break;
+    case Page::Pad:padPage();break;
+    case Page::TitleAI:titlePage();break;
     case Page::Webcam:webcam();break;
     case Page::Windows:sources();break;
     case Page::Library:videos();break;
@@ -75,7 +84,9 @@ void App::paint(HDC dc,int w,int h,float forced) {
     case Page::BoardDesk:boardDesk();break;
     case Page::Error:error();break;
     }
+    canvas.motion();
     canvas.translate();
+    if(appear<1)canvas.box(frame,0,ink::bg,.56f*(1-appear));
     if(reading && page==Page::Home)loadingSheet();
     else if(rates.open)ratePage();else if (!pop.items.empty()) menu();
     if (keyboardNav && focus>=0 && focus<int(hits.size())) {
@@ -99,12 +110,15 @@ bool App::link(Box b,wstring hint,Action action) {
 void App::iconButton(Box b,Mark icon,wstring label,Action fn,float size,bool alert) {
     bool hot=link(b,std::move(label),std::move(fn));
     auto& c=canvas;
-    if(hot)c.box(b,8,alert?ink::alert:pressed==int(hits.size())-1?ink::selection:ink::hover);
+    float light=roll(hot?1.f:0.f);
+    if(light>.001f)c.box(b,8,alert?ink::alert:pressed==int(hits.size())-1?ink::selection:ink::hover,light);
+    size+=light*(pressed==int(hits.size())-1?-1.f:1.2f);
     c.symbol(icon,b.cx()-size*.5f,b.cy()-size*.5f,size,hot?(alert?ink::red:ink::accent):ink::muted);
 }
 void App::button(Box b,const wstring& label,Action fn,bool primary,Mark icon,bool disabled) {
     bool hot=!disabled && link(b,label,std::move(fn));
     bool down=hot && pressed==int(hits.size())-1;
+    if(!disabled)b=b.offset(0,roll(down?1.f:hot?-1.5f:0.f));
     if (primary) {
         const float radius=b.h>=44?14.f:11.f;
         if(disabled)canvas.box(b,radius,ink::track);
@@ -198,7 +212,8 @@ void App::homeScene() {
         if (target.mode==Mode::Display) monitors(scene);
         else if(target.mode==Mode::Window) listWindows(); else launchPicker();
     });
-    if (hot) c.stroke(scene.inset(.8f),17.2f,ink::active,1.5f,.85f);
+    float lift=slide(14,hot?1.f:0.f);
+    if(lift>.001f)c.stroke(scene.inset(.8f),17.2f,ink::active,1.5f,.85f*lift);
     float size=win?18.f:22.f;
     float nameW=std::min(185.f,c.measure(name,size,650)+3);
     c.text(name,{42,141,nameW,36},size,ink::title,675);
@@ -242,17 +257,18 @@ void App::home() {
                 target=ds.front();
             }
         });
-        if(hot && !chosen)c.box(tab.inset(3.5f),11,ink::hoverSoft);
+        auto attention=slide(18+i,hot && !chosen?1.f:0.f);
+        if(attention>0)c.box(tab.inset(3.5f),11,ink::hoverSoft,attention);
         const Color tint=chosen||hot?ink::accent:ink::muted;
         const float tw=std::min(step-33,c.measure(modesText[i],15,chosen?700:500)+2);
-        c.symbol(icons[i],tab.cx()-(tw+24)*.5f,tab.cy()-10,20,tint);
+        c.symbol(icons[i],tab.cx()-(tw+24)*.5f,tab.cy()-10-attention*2.f,20,tint);
         c.text(modesText[i],{tab.cx()+(24-tw)*.5f,tab.y,tw,tab.h},15,chosen?ink::title:ink::muted,chosen?700:500,center);
     }
     if(boardSelected)boardCard();
     else homeScene();
     const auto& selectedTarget=boardSelected?boardTarget:target;
     constexpr Mark inputIcons[]={Mark::Speaker,Mark::Microphone,Mark::Camera};
-    const wchar_t* const inputNames[]={tr(L"系统声音"),tr(L"麦克风"),tr(L"摄像头")};
+    const wstring inputNames[]={opt.sound.mode==AudioMode::Only?tr(L"只录应用"):opt.sound.mode==AudioMode::Exclude?tr(L"排除应用"):tr(L"系统声音"),tr(L"麦克风"),tr(L"摄像头")};
     bool* flags[]={&opt.loopback,&opt.mic,&opt.camera};
     for(int i=0;i<3;i++) {
         const float x=pad+140.f*i;
@@ -267,10 +283,11 @@ void App::home() {
         if(active||toggleHot||options)c.stroke(device.inset(.5f),14.5f,toggleHot||options?ink::active:ink::selection,1.1f);
         if(toggleHot)c.box(top.inset(4),11,ink::hover);
         if(options)c.box(bottom.inset(4),9,ink::hover);
-        c.symbol(inputIcons[i],x+15,290,22,active?ink::icon:ink::muted);
+        float tintMotion=slide(22+i,toggleHot?1.f:0.f);
+        c.symbol(inputIcons[i],x+15-tintMotion,290-1.5f*tintMotion,22+2*tintMotion,active?ink::icon:ink::muted);
         c.toggle({x+76,290,39,22},active,toggleHot,slide(1+i,active?1.f:0.f));
         c.text(inputNames[i],{x+16,318,83,36},14,ink::text,active?600:500);
-        c.symbol(Mark::Drop,x+99,328,16,options?ink::accent:ink::muted);
+        c.symbol(Mark::Drop,x+99,328+slide(25+i,options?2.f:0.f),16,options?ink::accent:ink::muted);
     }
     for(float at:{189.f,332.f})c.box({at,388,1,18},.5f,ink::border);
     auto option=[&](Box r,Mark m,const wstring& value,const wstring& hint,Action fn,bool marked=false) {
@@ -336,13 +353,17 @@ void App::home() {
         return;
     }
     auto path=shortPath(opt.folder);
-    float length=std::min(218.f,c.measure(path,13,450)+3.f);
+    if(c.measure(path,13,450)>90 && !opt.folder.filename().empty())path=opt.folder.filename().wstring();
+    float length=std::min(90.f,c.measure(path,13,450)+3.f);
     Box dir{25,507,length+31,35};
     bool dirHot=link(dir,tr(L"打开  ")+opt.folder.wstring(),[this]{openFolder();});
     Color folderTint=dirHot?ink::accent:ink::muted;
     c.symbol(Mark::Folder,dir.x+3,516,17,folderTint);
     c.text(path,{dir.x+26,dir.y,length,dir.h},13,folderTint,450);
     iconButton({dir.right(),507,31,35},Mark::Drop,tr(L"更改保存位置"),[this]{changeFolder();},15);
+    Box extra{182,507,130,35};
+    const bool active=opt.extras.enabled() || opt.ai.enabled;
+    option(extra,Mark::Spark,tr(L"更多功能"),tr(L"更多功能"),[this]{enter(Page::Extras);},active);
     feedbackLink({316,507,116,35});
 }
 
@@ -359,20 +380,21 @@ void App::row(Mark icon,float y,const wstring& label,const wstring& value,Action
     const float step=page==Page::Settings?58.f:rowH;
     Box r{pad+4,y+3,panel-8,step-6};
     bool hot=link(r,value.empty()?label:value,std::move(act));
-    if (hot) canvas.box(r,10,ink::hoverSoft);
+    float light=roll(hot?1.f:0.f);
+    if(light>.001f)canvas.box(r,10,ink::hoverSoft,light);
     const bool marked=icon!=Mark::More;
     if(marked) {
         canvas.box({36,r.cy()-15,30,30},9,hot?ink::hover:ink::hint);
-        canvas.symbol(icon,41.5f,r.cy()-9.5f,19,ink::icon);
+        canvas.symbol(icon,41.5f,r.cy()-9.5f-1.5f*light,19,ink::icon);
     }
     const float left=marked?78.f:40.f;
     const float edge=arrow?386.f:412.f;
     float split=std::clamp(left+canvas.measure(label,14,500)+14,190.f,edge-100);
     canvas.text(label,{left,y,(toggle?355.f:split-10)-left,step},14,ink::text,500);
-    if (toggle) canvas.toggle({374,r.cy()-11,39,22},*toggle,hot);
+    if (toggle) canvas.toggle({374,r.cy()-11,39,22},*toggle,hot,slide(16+std::min(15u,unsigned(y/36)),*toggle?1.f:0.f));
     else {
         canvas.text(value,{split,y,edge-split,step},13.5f,hot?ink::accent:ink::muted,450,right);
-        if(arrow)canvas.symbol(Mark::Next,397,r.cy()-8,16,ink::faint);
+        if(arrow)canvas.symbol(Mark::Next,397+light*3,r.cy()-8,16,ink::faint);
     }
 }
 void App::settings() {
@@ -544,13 +566,13 @@ void App::storagePage() {
     row(65,tr(L"保存位置"),shortPath(opt.folder),[this]{changeFolder();});
     c.card({22,128,410,146},15);
     c.text(tr(L"目录结构"),{39,137,226,27},14.5f,ink::title,650);
-    const wchar_t* const titles[]={tr(L"按内容分类"),tr(L"隐藏内容名"),tr(L"不分目录")};
+    const wchar_t* const fileModes[]={tr(L"按内容分类"),tr(L"隐藏内容名"),tr(L"不分目录")};
     for(int i=0;i<3;++i){
         Box b{37+i*129.f,174,122,36};
         bool on=opt.storage==i;
-        bool hot=link(b,titles[i],[this,i]{opt.storage=i;resetHits();store();});
+        bool hot=link(b,fileModes[i],[this,i]{opt.storage=i;resetHits();store();});
         c.box(b,10,on?ink::active:hot?ink::hover:ink::hoverSoft);
-        c.text(titles[i],b,13,on?ink::onPrimary:ink::title,on?650:500,center);
+        c.text(fileModes[i],b,13,on?ink::onPrimary:ink::title,on?650:500,center);
     }
     const wchar_t* hint=opt.storage==2?tr(L"直接保存到所选文件夹。\n沿用旧版命名规则，只记录日期和时间。"):
         opt.storage==1?tr(L"按录制方式和日期归档。\n路径中隐藏应用名、窗口标题、课件名和录制主题。"):
@@ -583,7 +605,7 @@ void App::advanced() {
     row(Mark::Lock,381,tr(L"锁屏时停止并保存"),L"",[this]{opt.stopOnLock=!opt.stopOnLock;store();},&opt.stopOnLock);
     canvas.symbol(Mark::Logo,37,478,29,ink::accent);
     canvas.text(L"WinkNya",{78,475,82,34},15,ink::title,650);
-    canvas.text(wstring(L"v")+winknya::feedback::recorderVersion,{162,475,110,34},13,ink::muted,450);
+    canvas.text(wstring(L"v")+winknya::feedback::recorderBuildVersion,{162,475,110,34},13,ink::muted,450);
     feedbackLink({307,475,116,35});
 }
 void App::shortcuts() {
@@ -638,7 +660,7 @@ void App::effects() {
         bool hovering=link({26,116,184,42},tr(L"录后仍可单独开关鼠标图案"),flip);
         hovering=link({362,116,66,42},tr(L"显示鼠标图案"),flip) || hovering;
         canvas.text(tr(L"鼠标图案 · 录后可改"),{40,113,175,48},14,ink::text,500);
-        canvas.toggle({374,126,39,22},opt.cursor,hovering);
+        canvas.toggle({374,126,39,22},opt.cursor,hovering,slide(15,opt.cursor?1.f:0.f));
         Box edit{213,121,142,32};
         bool hot=link(edit,tr(L"为今后的录制设置鼠标图片"),[this]{openPointer();});
         canvas.box(edit,8,hot?ink::hint:ink::inset);
@@ -674,23 +696,6 @@ void App::effects() {
         opt.studio?tr(L"普通点击至少间隔 6 秒才自动放大。轨迹保存在工程中，录完可改或关闭效果。"):
         tr(L"点击和指针效果会直接写入视频。")+(keys[2]?L" "+keytext(2)+tr(L" 可手动放大。"):L""),
         {26,434,402,76},12.5f,ink::muted,400,Align::Left,true);
-}
-void App::sound() {
-    header(tr(L"声音设置"));
-    group(65,3);
-    auto gain=[this](Box r,int& value) {
-        menuValue(r,value,{25,50,65,75,85,100,125,150},{L"25%",L"50%",L"65%",L"75%",L"85%",L"100%",L"125%",L"150%"});
-    };
-    row(65,tr(L"录制系统声音"),L"",[this]{opt.loopback=!opt.loopback;store();},&opt.loopback);
-    row(113,tr(L"播放设备"),deviceName(outputs,opt.outputId),[this]{chooseDevice(0,{34,113,381,44});});
-    row(161,tr(L"录制音量"),to_wstring(opt.systemLevel)+L"%",[this,gain]{gain({222,161,190,44},opt.systemLevel);});
-    group(225,3);
-    row(225,tr(L"录制麦克风"),L"",[this]{opt.mic=!opt.mic;store();},&opt.mic);
-    row(273,tr(L"输入设备"),deviceName(inputs,opt.micId),[this]{chooseDevice(1,{34,273,381,44});});
-    row(321,tr(L"麦克风增益"),to_wstring(opt.micLevel)+L"%",[this,gain]{gain({222,321,190,44},opt.micLevel);});
-    canvas.text(tr(L"音量只影响成片。系统声音包含所选播放设备上的所有应用，和麦克风混合为一条立体声音轨。"),
-        {26,390,402,71},13,ink::muted,400,Align::Left,true);
-    button({22,484,410,48},tr(L"刷新音频设备"),[this]{openDevices(false);tell(tr(L"已刷新设备列表"));},false,Mark::Refresh);
 }
 void App::webcam() {
     header(tr(L"摄像头画中画"));
@@ -942,6 +947,7 @@ void App::gifPage() {
             c.box({img.x+w*(l-fx.view.originX),img.y+h*(t-fx.view.originY),(r-l)*w,(b-t)*h},0,0x091318);
         }
         c.unclip();
+        songStamp(surface,fx);
     }
     c.text(tr(L"拖动两端选择范围"),{24,222,200,35},13,ink::text,500);
     c.text(timeText(begin,true)+L"  –  "+timeText(end,true),{206,222,224,35},12.5f,ink::accent,550,right);
@@ -1165,6 +1171,8 @@ void App::bar() {
     const float pauseX=compact?frame.w-122:209;
     const float meter=compact?138.f:146.f;
     if (opt.loopback || opt.mic) {
+        if(ready && link({meter-3,10,26,34},tr(L"录制混音台"),[this]{openLiveSound();}))
+            c.box({meter-3,10,26,34},8,ink::hover);
         float peak=paused?0.f:control.level.load();
         for (int i=0;i<5;i++) {
             float ht=5.f+i*3.f;
@@ -1315,7 +1323,9 @@ void App::menu() {
     if (startY+height>frame.h-12) startY=pop.anchor.y-height-2;
     startY=std::clamp(startY,12.f,frame.h-12-height);
     Box area{std::clamp(pop.anchor.right()-width,16.f,frame.w-width-16),startY,width,height};
-    c.box({0,0,frame.w,frame.h},0,0x000000,.10f);
+    float open=entrance(menuSince,142);
+    c.box({0,0,frame.w,frame.h},0,0x000000,.10f*open);
+    c.motion(0,(startY<pop.anchor.y?8.f:-8.f)*(1-open));
     for (int i=4;i>0;i--) c.box(area.offset(0,2).inset(float(-i*2)),14,0x000000,.028f);
     c.card(area,13);
     for (int k=0;k<visible;k++) {
@@ -1331,6 +1341,7 @@ void App::menu() {
         float rail=area.h-23;
         c.box({area.right()-5,area.y+11+rail*pop.first/n,2,rail*visible/n},1,0xa5a5a5);
     }
+    c.motion();
 }
 void App::tip() {
     if (toastEnd>clockNow() && !toast.empty() && page!=Page::Home && page!=Page::Countdown && page!=Page::Recording && page!=Page::BoardDesk) {
@@ -1338,7 +1349,7 @@ void App::tip() {
         float w=std::min(frame.w-36,natural);
         float h=w<natural?58.f:39.f;
         float y=page==Page::Result?282.f-h:frame.h-71-h;
-        Box r{(frame.w-w)*.5f,y,w,h};
+        Box r{(frame.w-w)*.5f,y+12*(1-entrance(toastSince,155)),w,h};
         canvas.box(r,10,0x151515,.96f);
         canvas.text(toast,r.inset(7),13,0xffffff,500,center,true);
     } else if (bubble && !rates.open && hover>=0 && hover<int(hits.size()) && !keyboardNav && page!=Page::Recording && page!=Page::BoardDesk && page!=Page::Countdown) {

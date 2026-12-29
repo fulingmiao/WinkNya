@@ -1,21 +1,39 @@
 // Optional extended run. The only captured surface is the test's own 1280x720 window.
 // Report pacing instead of asserting perfect real-time scheduling on a shared machine.
-void endurance(Target t) {
+void endurance(Target t,bool decorated=false) {
     expect(t.mode==Mode::Window && t.pid==GetCurrentProcessId(),L"owned fixture only");
     Options opt;
     opt.loopback=opt.mic=opt.camera=opt.ripple=opt.cursor=false;
     opt.folder=dir/L"endurance";
     opt.fps=30; opt.maxSide=1280;opt.limitMinutes=1;
+    if(decorated){
+        opt.extras.cat=opt.extras.keys=opt.extras.music=true;
+        opt.extras.songCorner=opt.extras.padCorner=3;
+        opt.extras.player=ManualMusic;
+        opt.extras.monitor=false;
+    }
     auto run=[&](int plannedSeconds) {
         State s;
+        if(decorated){
+            s.padFixture=[](Tick time){return unsigned(1u<<((time/(145*ms))%8));};
+            s.songFixture=[](Tick time){return NowPlaying{L"Demo "+to_wstring(time/(2*sec)),L"Local fixture"};};
+        }
         std::atomic<bool> done{};
         logLine(L"Recording "+to_wstring(plannedSeconds)+L"s @ "+to_wstring(opt.fps)+L", prefer GPU "+to_wstring(opt.gpu));
         auto thread=std::thread([&]{capture(t,opt,s);done=true;});
         auto created=clockNow();
         while (!s.ready && !done && clockNow()-created<18000*ms) Sleep(10);
         auto start=clockNow();
+        auto lastFrame=start;
+        int previous=0;
+        Tick longest=0;
         int last=0;
         while(!done && clockNow()-start<sec*(plannedSeconds+int(bool(opt.limitMinutes))*10)) {
+            if(s.frames!=previous){
+                previous=s.frames.load();
+                Tick now=clockNow();
+                longest=std::max(longest,now-lastFrame);lastFrame=now;
+            }
             if (s.elapsed>=Tick(last+15)*sec) {
                 last+=15;
                 logLine(L"  "+to_wstring(last)+L"s, "+to_wstring(s.frames.load())+L" submitted frames");
@@ -27,6 +45,7 @@ void endurance(Target t) {
         if (!s.error.empty()) fail(s.error);
         expect(s.result.warning.empty(),L"unexpected capture warning");
         note(s.result);
+        logLine(L"  Longest interval between observed frame advances "+to_wstring(longest/ms)+L" ms (15 ms polling)");
         Clip check;
         auto pic=readVideo(s.result.file,sec*(plannedSeconds-1),0,&check);
         colors(pic);

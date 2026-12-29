@@ -1,8 +1,14 @@
 #include "media.hpp"
+#include "routes.hpp"
+#include <mmsystem.h>
 #include "raster.hpp"
 #include <imm.h>
 #pragma comment(lib,"imm32.lib")
 #include "ui.hpp"
+#include <winrt/Windows.Foundation.Collections.h>
+#include <winrt/Windows.Media.Control.h>
+#include <winrt/Windows.Media.h>
+#include <SystemMediaTransportControlsInterop.h>
 #include "../../FrayvuLive/src/feedback.hpp"
 #include <fstream>
 #include <sstream>
@@ -18,6 +24,8 @@ void logLine(const wstring& s) {
 void expect(bool condition,const wchar_t* why) {
     if (!condition) fail(wstring(L"FAILED  ")+why);
 }
+#include "app_audio.hpp"
+#include "media_session.hpp"
 void fill(HDC dc,RECT box,COLORREF c) {
     HBRUSH b=CreateSolidBrush(c); FillRect(dc,&box,b); DeleteObject(b);
 }
@@ -65,6 +73,7 @@ void colors(const Image& image) {
     expect(pixel(image.w-24,24,1)>160,L"green tile");
     expect(pixel(24,image.h-24,0)>190 && pixel(24,image.h-24,2)<90,L"blue tile or upside-down");
 }
+#include "addons.hpp"
 #include "board.hpp"
 #include "lesson.hpp"
 #include "workflow.hpp"
@@ -257,6 +266,7 @@ void testWindow(Target t) {
 }
 }
 int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR args,int) {
+    if(wstring(args).starts_with(L"tone") && wcslen(args)>5)return calibrationSource(args);
     // Window placement tests never move, maximize or change focus on the user's desktop.
     if(wstring(args)==L"display"){
         auto name=L"QingFrameTests_"+to_wstring(GetCurrentProcessId());
@@ -286,13 +296,20 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR args,int) {
     dir=fs::current_path()/L"test-clips";
     fs::create_directories(dir);
     logFile.open(dir/L"result.txt",std::ios::trunc);
-    if(wstring(args)==L"codecs" || wstring(args)==L"motion" || wstring(args)==L"storage"){
+    if(wstring(args)==L"media-session"){
+        Finally release([]{MFShutdown();winrt::uninit_apartment();});
+        try{sessionCheck();return 0;}
+        catch(...){logLine(L"ERROR  "+describe());return 1;}
+    }
+    if(wstring(args)==L"test-title" || wstring(args)==L"app-audio" || wstring(args)==L"codecs" || wstring(args)==L"motion" || wstring(args)==L"storage"){
         int code=0;
         std::thread test([&]{
             try{
                 winrt::init_apartment(winrt::apartment_type::multi_threaded);
                 Finally release([]{winrt::uninit_apartment();});
-                if(wstring(args)==L"motion")knownMotion();
+                if(wstring(args)==L"test-title")titleTests();
+                else if(wstring(args)==L"app-audio")appAudioTests();
+                else if(wstring(args)==L"motion")knownMotion();
                 else if(wstring(args)==L"storage")storageTests();
                 else codecTests();
                 logLine(L"PASS");
@@ -476,7 +493,7 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR args,int) {
     c.lpfnWndProc=lesson?lessonProc:fixtureProc; c.hInstance=instance; c.lpszClassName=L"QingFrame.Colors";
     RegisterClassW(&c);
     bool workflow=wstring(args)==L"workflow";
-    bool extended=wstring(args)==L"endurance";
+    bool extended=wstring(args)==L"endurance" || wstring(args)==L"widget-endurance";
     HWND h=CreateWindowExW(WS_EX_NOACTIVATE|WS_EX_TOOLWINDOW,c.lpszClassName,L"WinkNya  ·  动态测试图",WS_POPUP,
         54,100,workflow?1920:(extended||lesson)?1280:768,workflow?1080:(extended||lesson)?720:432,nullptr,nullptr,instance,nullptr);
     DWORD corner=1;
@@ -505,7 +522,8 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR args,int) {
             Sleep(420);
             Target t; t.mode=Mode::Window; t.window=h; t.pid=GetCurrentProcessId();
             expect(validate(t),L"fixture visible");
-            if(extended)endurance(t);
+            if(wstring(args)==L"addons")testDecorations(t);
+            else if(extended)endurance(t,wstring(args)==L"widget-endurance");
             else if(wstring(args)==L"record-codecs")recordedCodecs(t);
             else testWindow(t);
             logLine(L"PASS");
