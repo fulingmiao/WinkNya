@@ -32,7 +32,7 @@ def keys_for(folder):
         # Constants passed to tr() when selected, not at static initialization.
         if path.name in ("focus.cpp", "openxml.cpp"):
             keys.update(re.findall(r"constexpr auto (?:invalid|problem|mediaProblem)\s*=\s*" + LITERAL, cpp))
-        if path.name in ("storage.cpp", "views.cpp"):
+        if path.name in ("storage_paths.hpp", "views.cpp"):
             for group in re.findall(r"\b(?:modes|qualityNames|corners|sizes|borders)\[\]\s*=\s*\{([^}]+)\}", cpp):
                 keys.update(re.findall(LITERAL, group))
     return {key for key in keys if HAN.search(key)}

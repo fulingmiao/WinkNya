@@ -4,7 +4,7 @@
 
 namespace qf {
 const frmedia::Api& codecApi(){
-    // Load on first HEVC/AV1 use only. The H.264 recorder uses just Windows.
+    // Loaded on first use of a bundled encoder, decoder or container fallback.
     static const auto api=[]{
         wchar_t exe[32768]{};
         DWORD n=GetModuleFileNameW(nullptr,exe,DWORD(std::size(exe)));

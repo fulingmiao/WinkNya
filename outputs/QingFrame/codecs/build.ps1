@@ -19,9 +19,11 @@ $urls=[ordered]@{
 'kvazaar-2.3.2.tar.gz'='https://codeload.github.com/ultravideo/kvazaar/tar.gz/refs/tags/v2.3.2'
 'nv-codec-headers-13.0.19.0.tar.gz'='https://codeload.github.com/FFmpeg/nv-codec-headers/tar.gz/refs/tags/n13.0.19.0'
 'dav1d-1.5.5.tar.xz'='https://downloads.videolan.org/pub/videolan/dav1d/1.5.5/dav1d-1.5.5.tar.xz'
+'openh264-2.7.0.tar.gz'='https://codeload.github.com/cisco/openh264/tar.gz/refs/tags/v2.7.0'
 }
 $hash=@{
 'dav1d-1.5.5.tar.xz'='CA96B1D0BA3F01F55DE7231D775892B64994BA061AAEEAAA4F662A390B3ABF9E'
+'openh264-2.7.0.tar.gz'='5178775C8B440073E70920E97D195EFFF721C0E56D0A78CC82C919E95D54924D'
 'ffmpeg-9.1.tar.xz'='1A4D394AE63D190A526CD052EB4415C156B5C5E2DF37EFAB41A7DE0B8FDE2433'
 'kvazaar-2.3.2.tar.gz'='DDD0038696631CA5368D8E40EFEE36D2BBB805854B9B1DDA8B12EA9B397EA951'
 'libaom-3.15.3.tar.gz'='12C01DC731ED7B5A999E28120B45BF58A002BA3435A4BA2CFBC1E084A27C9C04'
@@ -53,12 +55,12 @@ if(!(Test-Path -LiteralPath "$WorkFolder\meson-tools\meson-1.9.1.dist-info")){
     py -m pip install --target "$WorkFolder\meson-tools" --no-warn-script-location meson==1.9.1
     if($LASTEXITCODE){throw 'Meson installation failed'}
 }
-foreach($file in 'env.cmd','core.cmd','dav.cmd','codecs.cmd','pkg-lite','build-ff.sh'){
+foreach($file in 'env.cmd','core.cmd','dav.cmd','avc.cmd','codecs.cmd','pkg-lite','build-ff.sh'){
     # Keep shell scripts in LF format even when the checkout used CRLF.
     $data=[IO.File]::ReadAllText((Join-Path $PSScriptRoot $file)).Replace([string][char]13,'')
     [IO.File]::WriteAllText((Join-Path $WorkFolder $file),$data,[Text.UTF8Encoding]::new($false))
 }
-foreach($task in 'dav.cmd','core.cmd','codecs.cmd'){
+foreach($task in 'dav.cmd','avc.cmd','core.cmd','codecs.cmd'){
     Write-Host "Running $task in $WorkFolder"
     & (Join-Path $WorkFolder $task)
     if($LASTEXITCODE){throw "$task failed with code $LASTEXITCODE, see logs in $WorkFolder"}

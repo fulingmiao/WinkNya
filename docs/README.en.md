@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi"><img src="../.github/assets/i18n/en/download-recorder.svg" width="328" alt="Get the recorder · WinkNya 1.12.0 · 4.04 MiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi"><img src="../.github/assets/i18n/en/download-recorder.svg" width="328" alt="Get the recorder · WinkNya 1.13.0 · 4.76 MiB"></a>
   <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi"><img src="../.github/assets/i18n/en/download-live.svg" width="328" alt="Get Live · WinkNya Live 1.4.0 · 624 KiB"></a>
 </p>
 
 <p align="center">
-  Windows 10/11 x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-preview.mp4">26 s demo · Chinese UI</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0">Release notes</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Send feedback</a>
+  Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">26 s demo · Chinese UI</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0">Release notes</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Send feedback</a>
 </p>
 
 **12 interface languages**
@@ -40,7 +40,16 @@ Select a screen, window or area and press <kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Alt</
 - Open the whiteboard to annotate images, PDF, PowerPoint or Word pages. By default, only the board is captured.
 - Record at 30 fps, then choose **60 fps → Interpolate & export** to save a smoother copy. The original stays intact. For an existing MP4, choose **Boost FPS** on the home screen.
 
-### 1.12 · Record game audio and voice chat while showing the song title
+### 1.13 · Compatibility mode for the recorder
+
+One installer includes both modes. The recorder switches automatically when Windows media or capture components are missing. Record a screen or region, annotate images, PPTX and DOCX files, trim video and interpolate frames on the CPU. Hold **Shift** at launch to try it.
+
+<p align="center">
+  <a href="../.github/assets/i18n/en/compat.png"><img src="../.github/assets/i18n/en/compat.png" width="48%" alt="Compatibility mode"></a>
+  <a href="../.github/assets/i18n/en/compat-edit.png"><img src="../.github/assets/i18n/en/compat-edit.png" width="48%" alt="Trim and interpolate on the CPU"></a>
+</p>
+
+### Record game audio and voice chat while showing the song title
 
 In **Recording mixer → Audio sources → Selected apps only**, add just the game and voice chat. Turn on **Extras → Now playing**. You can keep listening to music while the video shows the track name without the music.
 
@@ -50,6 +59,7 @@ In **Recording mixer → Audio sources → Selected apps only**, add just the ga
   <a href="../.github/assets/i18n/en/pet.png"><img src="../.github/assets/i18n/en/pet.png" width="32%" alt="Keyboard cat"></a>
 </p>
 
+- **Now playing** follows the active music app. If a browser takes over media controls, the song stays visible while that app keeps playing.
 - **Recording mixer** Set levels for up to four apps or exclude one app. Per-app capture requires Windows build 20348 or later. The result is one stereo track.
 - **Keyboard cat** Show the built-in cat or an open BongoCat window. Customize eight keys and their labels.
 - **AI titles** Off by default. Choose an OpenAI-compatible endpoint and model. Clicking Generate sends only the text you enter. Recordings, song information and keystrokes stay on your PC.
@@ -63,11 +73,11 @@ For a game running at 30 fps on a 60 Hz display, try **Fixed multiplier → 2× 
 
 ## Install on Windows
 
-Use Windows 10 (version 2004 or newer) or Windows 11 on x64, with Windows Graphics Capture and Direct3D 11. The built-in engine works without extra models or Lossless Scaling.
+Compatibility mode targets x64 Windows 7 SP1 and later. It has been tested on Windows 11. Testing on a Windows 7 PC is still pending. The full recorder and Live require x64 Windows 10 version 2004 (19041) or later, Windows Graphics Capture and Direct3D 11.
 
 | Windows x64 · MSI | Release notes · Checksum |
 | --- | --- |
-| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi) · 4.04 MiB | [1.12.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.sha256) |
+| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) · 4.76 MiB | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
 These installers are unsigned. Compare the SHA-256 hash with the linked checksum before installing.
@@ -90,11 +100,11 @@ The installer is in Simplified Chinese. Select **安装** (Install), then **完�
 <details>
 <summary><strong>Source and developer resources</strong></summary>
 
-The full source archive includes five media dependencies. The build guides and detailed test reports are in Chinese.
+The full source archive includes six media dependencies. The build guides and detailed test reports are in Chinese.
 
-[WinkNya-1.12.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.sha256)
+[WinkNya-1.13.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-source.sha256)
 
-- **WinkNya 1.12.0** · [Build](../outputs/QingFrame/README.md#编译和打包) · [Tests](../outputs/QingFrame/docs/测试记录.md)
+- **WinkNya 1.13.0** · [Build](../outputs/QingFrame/README.md#编译和打包) · [Tests](../outputs/QingFrame/docs/测试记录.md)
 - **WinkNya Live 1.4.0** · [Build](../outputs/FrayvuLive/README.md#构建与测试) · [Tests](../outputs/FrayvuLive/docs/验证记录.md)
 
 [User guide (简体中文)](../outputs/使用说明.md) · [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases)
@@ -103,7 +113,7 @@ The full source archive includes five media dependencies. The build guides and d
 
 ## Send feedback
 
-[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.12.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [Browse issues](https://github.com/fulingmiao/WinkNya/issues)
+[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [Browse issues](https://github.com/fulingmiao/WinkNya/issues)
 
 Choose **Feedback** in either app to open GitHub with the product and version filled in. **Issues are public.** Hide private details before sharing screenshots. WinkNya never attaches recordings, logs, projects or device information automatically.
 

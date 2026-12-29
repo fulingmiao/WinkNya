@@ -11,12 +11,14 @@
 #include <new>
 #include <utility>
 #include <cstdio>
+#include <vector>
 extern "C" {
 #include <libavcodec/avcodec.h>
 #include <libavformat/avformat.h>
 #include <libavutil/opt.h>
 #include <libavutil/imgutils.h>
 #include <libswscale/swscale.h>
+#include <libswresample/swresample.h>
 }
 
 namespace frmedia {
@@ -85,6 +87,19 @@ struct Process {
     ~Process(){av_frame_free(&frame); avcodec_free_context(&ctx);}
 };
 
+// Every reader owns a single local handle, including the separate audio cursor.
+static void openLocal(File& file,AVFormatContext*& fmt,const wchar_t* path){
+    file.open(path,false);
+    fmt=allocated(avformat_alloc_context());
+    fmt->pb=file.io;
+    fmt->flags|=AVFMT_FLAG_CUSTOM_IO;
+    fmt->max_streams=64;
+    fmt->max_index_size=16<<20;
+    fmt->io_open=[](AVFormatContext*,AVIOContext**,const char*,int,AVDictionary**){return AVERROR(EACCES);};
+    auto mov=av_find_input_format("mov");
+    need(mov!=nullptr);
+    check(avformat_open_input(&fmt,nullptr,mov,nullptr));
+}
 struct Reader {
     File file;
     Packet packet;
@@ -95,23 +110,14 @@ struct Reader {
     int64_t start{},expected{},nominal{};
     ~Reader(){sws_freeContext(colors);avformat_close_input(&fmt);}
     void open(const wchar_t* path,Info& info){
-        file.open(path,false);
-        fmt=allocated(avformat_alloc_context());
-        fmt->pb=file.io;
-        fmt->flags|=AVFMT_FLAG_CUSTOM_IO;
-        fmt->max_streams=64;
-        fmt->max_index_size=16<<20;
-        fmt->io_open=[](AVFormatContext*,AVIOContext**,const char*,int,AVDictionary**){return AVERROR(EACCES);};
-        auto mov=av_find_input_format("mov");
-        need(mov!=nullptr);
-        check(avformat_open_input(&fmt,nullptr,mov,nullptr));
+        openLocal(file,fmt,path);
         // The MP4 track headers carry decoder configuration, duration and
         // frame rate. Don't run a second decode just to display a thumbnail.
         int vi=av_find_best_stream(fmt,AVMEDIA_TYPE_VIDEO,-1,-1,nullptr,0);
         check(vi);
         auto s=video.stream=fmt->streams[vi];
         auto p=s->codecpar;
-        need(p->codec_id==AV_CODEC_ID_HEVC || p->codec_id==AV_CODEC_ID_AV1,AVERROR_DECODER_NOT_FOUND);
+        need(p->codec_id==AV_CODEC_ID_H264 || p->codec_id==AV_CODEC_ID_HEVC || p->codec_id==AV_CODEC_ID_AV1,AVERROR_DECODER_NOT_FOUND);
         need(supportedSize(p->width,p->height));
         const AVCodec* decoder=avcodec_find_decoder(p->codec_id);
         need(decoder!=nullptr,AVERROR_DECODER_NOT_FOUND);
@@ -122,7 +128,7 @@ struct Reader {
         ctx->pkt_timebase=s->time_base;
         check(avcodec_open2(ctx,decoder,nullptr));
         info={};
-        info.codec=p->codec_id==AV_CODEC_ID_HEVC?HEVC:AV1;
+        info.codec=p->codec_id==AV_CODEC_ID_H264?H264:p->codec_id==AV_CODEC_ID_HEVC?HEVC:AV1;
         info.width=p->width;info.height=p->height;
         for(unsigned i=0;i<fmt->nb_streams;i++)if(fmt->streams[i]->codecpar->codec_type==AVMEDIA_TYPE_AUDIO)info.audio=1;
         AVRational rate=s->avg_frame_rate;
@@ -192,6 +198,8 @@ struct Reader {
     }
 };
 
+#include "sound_reader.hpp"
+
 struct Writer {
     File file;
     Process video,sound;
@@ -201,13 +209,17 @@ struct Writer {
     int fill{};
     int64_t audioIndex{},lastVideo{-1},lastAudio{-1};
     int64_t nominal{};
+    // Some encoders return timestamps without packet duration. The final
+    // sample has no following timestamp for the MP4 muxer to infer its length.
+    int64_t submittedPts{AV_NOPTS_VALUE},submittedDuration{};
     ~Writer(){avformat_free_context(fmt);}
     static void param(AVCodecContext* ctx,const char* name,const char* value){
         check(av_opt_set(ctx->priv_data,name,value,0));
     }
     void picture(const Format& o) {
-        const bool hevc=o.codec==HEVC;
-        const char* name=o.path==Windows?(hevc?"hevc_mf":"av1_mf"):
+        const bool hevc=o.codec==HEVC,avc=o.codec==H264;
+        need(!avc || o.path==Software);
+        const char* name=avc?"libopenh264":o.path==Windows?(hevc?"hevc_mf":"av1_mf"):
                          o.path==NVENC?(hevc?"hevc_nvenc":"av1_nvenc"):(hevc?"libkvazaar":"libaom-av1");
         auto encoder=avcodec_find_encoder_by_name(name);
         need(encoder!=nullptr,AVERROR_ENCODER_NOT_FOUND);
@@ -226,7 +238,17 @@ struct Writer {
         ctx->flags|=AV_CODEC_FLAG_GLOBAL_HEADER|AV_CODEC_FLAG_FRAME_DURATION;
         int n=std::clamp(int(GetActiveProcessorCount(ALL_PROCESSOR_GROUPS))/2,1,8);
         ctx->thread_count=n;
-        if(o.path==NVENC) {
+        if(avc){
+            // Pass an explicit H.264 profile supported by both OpenH264 and
+            // FFmpeg. The FFmpeg default includes a separate constraint bit.
+            ctx->profile=AV_PROFILE_H264_MAIN;
+            // Never let rate control silently drop a requested interpolation frame.
+            param(ctx,"allow_skip_frames","0");
+            param(ctx,"rc_mode","quality");
+            ctx->thread_count=std::min(n,4);
+            ctx->slices=o.width>=1280?std::clamp(o.height/64,1,std::min(4,n)):1;
+            ctx->qmin=12;ctx->qmax=46;
+        }else if(o.path==NVENC) {
             param(ctx,"preset",o.recording?"p3":"p5");
             param(ctx,"tune","ll");
             param(ctx,"zerolatency","1");
@@ -252,7 +274,7 @@ struct Writer {
         check(avcodec_open2(ctx,encoder,nullptr));
         s->time_base=ctx->time_base;s->avg_frame_rate=ctx->framerate;
         check(avcodec_parameters_from_context(s->codecpar,ctx));
-        s->codecpar->codec_tag=hevc?MKTAG('h','v','c','1'):MKTAG('a','v','0','1');
+        s->codecpar->codec_tag=avc?MKTAG('a','v','c','1'):hevc?MKTAG('h','v','c','1'):MKTAG('a','v','0','1');
         auto f=video.frame;
         f->width=o.width;f->height=o.height;f->format=ctx->pix_fmt;
         f->colorspace=ctx->colorspace;f->color_range=ctx->color_range;
@@ -294,7 +316,7 @@ struct Writer {
         check(av_frame_get_buffer(f,0));
     }
     void open(const wchar_t* path,const Format& o) {
-        need((o.codec==HEVC || o.codec==AV1) && supportedSize(o.width,o.height) &&
+        need((o.codec==H264 || o.codec==HEVC || o.codec==AV1) && supportedSize(o.width,o.height) &&
              o.fps>=1 && o.fps<=240 && o.bitrate>=100000 && o.bitrate<=200000000);
         check(avformat_alloc_output_context2(&fmt,nullptr,"mp4",nullptr));
         picture(o);
@@ -317,8 +339,10 @@ struct Writer {
             int r=avcodec_receive_packet(ctx,p);
             if(r==AVERROR_EOF || (r==AVERROR(EAGAIN) && f))return;
             check(r);
-            if(process.stream==video.stream && p->duration<=0)
-                p->duration=av_rescale_q(nominal,clockBase,ctx->time_base);
+            if(process.stream==video.stream){
+                if(p->pts==submittedPts && submittedDuration>0)p->duration=submittedDuration;
+                else if(p->duration<=0)p->duration=av_rescale_q(nominal,clockBase,ctx->time_base);
+            }
             mux(p,process.stream,ctx->time_base);
         }
     }
@@ -341,6 +365,7 @@ struct Writer {
         }
         f->pts=av_rescale_q(pts,clockBase,video.ctx->time_base);
         f->duration=av_rescale_q(length,clockBase,video.ctx->time_base);
+        submittedPts=f->pts;submittedDuration=f->duration;
         encode(video,f);
     }
     void flushPCM(){
@@ -410,10 +435,18 @@ static const Api functions{
     },
     [](Writer* w){return call([&](){w->finish();return 0;});},
     [](Writer* w){delete w;},
-    [](int error,char* dst,int len){av_strerror(error,dst,len);}
+    [](int error,char* dst,int len){av_strerror(error,dst,len);},
+    [](const wchar_t* path,int64_t offset,AudioReader** slot){
+        return call([&](){
+            auto item=std::make_unique<AudioReader>();
+            item->open(path,offset);*slot=item.release();return 0;
+        });
+    },
+    [](AudioReader* r,int16_t* dst,int frames){return call([&](){return r->pull(dst,frames);});},
+    [](AudioReader* r){delete r;}
 };
 } // namespace frmedia
 
 extern "C" __declspec(dllexport) const frmedia::Api* WinkNyaMedia(uint32_t abi) {
-    return abi==frmedia::abi?&frmedia::functions:nullptr;
+    return abi==frmedia::abi || abi==0x00010000?&frmedia::functions:nullptr;
 }

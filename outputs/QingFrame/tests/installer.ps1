@@ -41,7 +41,7 @@ public static class InspectQfMsi
      Console.Write(" OS "+Read(h,"OSBUILD")+" x64 "+Read(h,"VersionNT64")+"  v"+Read(h,"ProductVersion")+" ");
      if(Read(h,"ProductName")!="WinkNya" || Read(h,"Manufacturer")!="WinkNya")throw new Exception("Product branding mismatch");
      if(Read(h,"UpgradeCode").ToUpperInvariant()!="{9AD1FDE2-F93F-4D55-81F7-167E98E8D51B}")throw new Exception("Broken legacy upgrade chain");
-     if(Read(h,"ProductVersion")!="1.12.1" || Read(h,"ProductCode")!="{6FC4E4AA-8DBE-4094-9D09-0AAE8474B8DC}")throw new Exception("Product version mismatch");
+     if(Read(h,"ProductVersion")!="1.13.0" || Read(h,"ProductCode")!="{C0F90BE3-2FCC-4C58-BBF6-6C57883208F4}")throw new Exception("Product version mismatch");
      if(!Read(h,"INSTALLFOLDER").EndsWith(@"\WinkNya\") || Read(h,"INSTALLFOLDER")!=Read(h,"ARPINSTALLLOCATION"))throw new Exception("Unexpected path");
      if(!String.IsNullOrEmpty(Read(h,"ALLUSERS")))throw new Exception("User scope expected");
      foreach(var key in new[]{"App","StartEntry","DeskEntry"}) {
@@ -65,11 +65,11 @@ public static class InspectQfMsi
      }
      // Test the condition embedded in this MSI as a fresh install, even on an upgraded PC.
      Verify(MsiSetProperty(h,"Installed",""),"simulate fresh install");
-     foreach(var v in new[]{"7601","9600","17763","19040","19041","19045","22621","26100","9999",""}) {
+     foreach(var v in new[]{"6002","7600","7601","9600","17763","19040","19041","19045","22621","26100","9999","","invalid"}) {
        Verify(MsiSetProperty(h,"OSBUILD",v),"mock build");
        var test=MsiEvaluateCondition(h,buildCondition);
        int n;if(!int.TryParse(v,out n))n=0;
-       if(test!=(n>=19041?1:0))throw new Exception("Build test failed for "+v+" "+test);
+       if(test!=(n>=7601?1:0))throw new Exception("Build test failed for "+v+" "+test);
      }
      Verify(MsiSetProperty(h,"OSBUILD","22621"),"mock modern build");
      Verify(MsiSetProperty(h,"VersionNT64",""),"simulate 32-bit Windows");
@@ -91,7 +91,7 @@ while($row=$conditions.Fetch()){
 $conditions.Close()
 if($osChecks.Count -ne 1){throw 'Missing or ambiguous Windows build requirement'}
 foreach($desktop in @('1','','0')) { [InspectQfMsi]::Run($path,$desktop,$osChecks[0]) }
-Write-Output 'Verified embedded Windows build condition (7601 through 26100, missing build and 32-bit).'
+Write-Output 'Verified embedded Windows build condition (6002 through 26100, missing build and 32-bit).'
 $rows=$database.OpenView("SELECT * FROM InstallUISequence ORDER BY Sequence")
 $rows.Execute()
 $sequence=@{}
@@ -104,7 +104,7 @@ $files.Execute()
 $names=@()
 while($row=$files.Fetch()){ $names+=$row.StringData(1) }
 $files.Close()
-if(($names | Sort-Object) -join ',' -ne 'MediaLibrary,MediaNotices,Recorder') {throw 'Unexpected package payload'}
+if(($names | Sort-Object) -join ',' -ne 'MediaLibrary,MediaNotices,Recorder,Studio') {throw 'Unexpected package payload'}
 if(!$sequence.RestoreDesktopChoice -or $sequence.RestoreDesktopChoice -ge $sequence.QFStart -or
    $sequence.RestoreDesktopChoice -le $sequence.AppSearch -or $sequence.RestoreDesktopChoice -le $sequence.FindRelatedProducts){
     throw 'Desktop upgrade preference must load before the user sees the choice'

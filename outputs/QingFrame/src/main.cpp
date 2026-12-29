@@ -1,9 +1,12 @@
 #include "ui.hpp"
 #include <mfapi.h>
+#include <winrt/Windows.Graphics.Capture.h>
+#include "entry.hpp"
 
-int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR,int show) {
+extern "C" __declspec(dllexport) int WINAPI WinkNyaStudio13(HINSTANCE instance,int show) {
     using namespace qf;
     i18n::use(0);
+    bool initialized=false;
     try {
         HANDLE once=CreateMutexW(nullptr,FALSE,L"Local\\QingFrame.Native.Main.1");
         const DWORD status=GetLastError();
@@ -19,8 +22,11 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR,int show) {
         }
         winrt::init_apartment(winrt::apartment_type::single_threaded);
         Finally uninit([]{winrt::uninit_apartment();});
-        require(MFStartup(MF_VERSION),tr(L"请安装 Windows 媒体功能包。"));
+        if(FAILED(MFStartup(MF_VERSION)))return winknya::useClassic;
         Finally shutdown([] {MFShutdown();});
+        if(!winrt::Windows::Graphics::Capture::GraphicsCaptureSession::IsSupported())
+            return winknya::useClassic;
+        initialized=true;
         int count=0;
         auto args=CommandLineToArgvW(GetCommandLineW(),&count);
         fs::path open;
@@ -33,5 +39,8 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR,int show) {
         if (args) LocalFree(args);
         App app(instance);
         return app.run(show,open);
-    } catch (...) { MessageBoxW(nullptr,qf::describe().c_str(),L"WinkNya",MB_ICONERROR);return 1; }
+    } catch (...) {
+        if(!initialized)return winknya::useClassic;
+        MessageBoxW(nullptr,qf::describe().c_str(),L"WinkNya",MB_ICONERROR);return 1;
+    }
 }

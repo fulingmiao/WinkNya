@@ -5,7 +5,7 @@
 // No object owned by one runtime is released by the other. Timestamps use
 // 100 ns units throughout, including the original (possibly variable) PTS.
 namespace frmedia {
-constexpr uint32_t abi=0x00010000;
+constexpr uint32_t abi=0x00010001;
 enum Codec:int { Unknown=-1, H264, HEVC, AV1 };
 enum Path:int { Software, NVENC, Windows };
 enum Audio:int { Silent, PCM, AAC };
@@ -20,6 +20,7 @@ struct Info {
     int64_t duration{};
 };
 struct Reader;
+struct AudioReader;
 struct Writer;
 struct Api {
     // Return 0 on success, a negative error on failure. read() returns 1
@@ -34,6 +35,11 @@ struct Api {
     int (*finish)(Writer*);
     void (*release)(Writer*);
     void (*error)(int,char*,int);
+    // Independent audio cursor. Offset is relative to the first video picture.
+    // pullAudio fills signed 16-bit stereo at 48 kHz, padding gaps with silence.
+    int (*openAudio)(const wchar_t*,int64_t,AudioReader**);
+    int (*pullAudio)(AudioReader*,int16_t*,int);
+    void (*closeAudio)(AudioReader*);
 };
 using GetApi=const Api* (*)(uint32_t);
 }

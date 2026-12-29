@@ -88,11 +88,13 @@ void codecTests() {
 // The window belongs to this test process. No audio input is enabled.
 void recordedCodecs(const Target& window) {
     expect(window.mode==Mode::Window && window.pid==GetCurrentProcessId(),L"owned codec recording fixture");
-    for(int codec : {1,2}) {
+    for(int codec : {1,2,0}) {
+        if(!codec)SetEnvironmentVariableW(L"QF_TEST_NO_SYSTEM_AVC",L"1");
+        Finally reset([&]{if(!codec)SetEnvironmentVariableW(L"QF_TEST_NO_SYSTEM_AVC",nullptr);});
         Options opts;
         opts.folder=dir/L"recorded-codecs";
         opts.loopback=opts.mic=opts.camera=opts.cursor=opts.ripple=false;
-        opts.recordCodec=codec;opts.exportCodec=3-codec;
+        opts.recordCodec=codec;opts.exportCodec=codec?3-codec:0;
         opts.topic=wstring(codecName(codec))+L" 录制测试";
         opts.studio=true;opts.editCursor=true;
         State st;
@@ -108,6 +110,7 @@ void recordedCodecs(const Target& window) {
         if(!st.error.empty())fail(st.error);
         auto& raw=st.result;
         note(raw);
+        if(!codec)expect(!raw.hardware && raw.encoder.find(L"OpenH264")!=wstring::npos,L"bundled AVC encoder");
         expect(raw.warning.empty() && raw.hasProject && raw.codec==codec && raw.frames>2 &&
                raw.file.parent_path().parent_path()==opts.folder/L"窗口录制"/opts.topic,L"published structured codec recording");
         expect(!fs::exists(pendingName(raw.file)),L"no stale recording reservation");

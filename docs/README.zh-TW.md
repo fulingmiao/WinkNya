@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi"><img src="../.github/assets/i18n/zh-TW/download-recorder.svg" width="328" alt="下載錄影版 · WinkNya 1.12.0 · 4.04 MiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi"><img src="../.github/assets/i18n/zh-TW/download-recorder.svg" width="328" alt="下載錄影版 · WinkNya 1.13.0 · 4.76 MiB"></a>
   <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi"><img src="../.github/assets/i18n/zh-TW/download-live.svg" width="328" alt="下載即時補幀版 · WinkNya Live 1.4.0 · 624 KiB"></a>
 </p>
 
 <p align="center">
-  Windows 10/11 x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-preview.mp4">26 秒操作示範</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0">更新說明</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">提供意見</a>
+  Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">26 秒操作示範</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0">更新說明</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">提供意見</a>
 </p>
 
 **12 種介面語言**
@@ -40,7 +40,16 @@
 - 白板可以匯入圖片、PDF、PowerPoint 或 Word，逐頁書寫及註解。預設只錄白板，其他視窗不會入鏡。
 - 先用 30 fps 錄影，再選 **60 fps → 補幀並匯出** 另存副本，原始影片會保留。也可以從首頁的「補幀」匯入已有的 MP4。
 
-### 1.12 · 錄下遊戲和語音，畫面上只顯示歌名
+### 1.13 · 錄影版新增相容模式
+
+同一個安裝包在系統缺少媒體或畫面擷取元件時會自動切換。可錄製全螢幕或選取區域，在白板上批註圖片、PPTX 和 DOCX，裁剪影片並用 CPU 補幀。也可按住 **Shift** 開啟程式。
+
+<p align="center">
+  <a href="../.github/assets/i18n/zh-TW/compat.png"><img src="../.github/assets/i18n/zh-TW/compat.png" width="48%" alt="相容模式首頁"></a>
+  <a href="../.github/assets/i18n/zh-TW/compat-edit.png"><img src="../.github/assets/i18n/zh-TW/compat-edit.png" width="48%" alt="剪輯與 CPU 補幀"></a>
+</p>
+
+### 錄下遊戲和語音，畫面上只顯示歌名
 
 在 **錄製混音台 → 錄製範圍 → 只錄選取的應用程式** 加入遊戲和語音聊天程式，接著開啟 **更多功能 → 正在播放**。你可以一邊聽歌一邊錄影，成品只會收錄所選程式和已開啟的麥克風。
 
@@ -50,6 +59,7 @@
   <a href="../.github/assets/i18n/zh-TW/pet.png"><img src="../.github/assets/i18n/zh-TW/pet.png" width="32%" alt="鍵盤小貓"></a>
 </p>
 
+- **正在播放**　切換音樂軟體時優先顯示目前播放器的歌曲。瀏覽器接管媒體控制後，仍在播放的歌曲會繼續顯示。
 - **錄製混音台**　可分別調整最多 4 個程式的錄音音量，或排除 1 個程式。依程式錄音需 Windows 組建 20348 以上，輸出為一條立體聲音軌。
 - **鍵盤小貓**　可用內建小貓或已開啟的 BongoCat 視窗，自訂 8 個按鍵和標籤。
 - **AI 標題**　預設關閉。按下產生標題時，只有手動輸入的文字會傳送給你指定的服務。影片、歌名和按鍵都不會傳送。
@@ -63,11 +73,11 @@
 
 ## 在 Windows 安裝
 
-需要 Windows 10 2004 版以上或 Windows 11 x64、Windows 圖形擷取及 Direct3D 11。內建補幀引擎不必另裝模型或 Lossless Scaling。
+相容模式以 Windows 7 SP1 以上的 x64 系統為目標，已在 Windows 11 測試，尚未在 Win7 實機驗證。完整錄影功能和 Live 需要 Windows 10 2004（19041）以上、Windows 圖形擷取和 Direct3D 11。
 
 | Windows x64 · MSI | 更新說明 · 檔案驗證 |
 | --- | --- |
-| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi) · 4.04 MiB | [1.12.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.sha256) |
+| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) · 4.76 MiB | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
 安裝程式尚未加上數位簽章，安裝前可比對下方的 SHA-256 雜湊值。
@@ -90,11 +100,11 @@
 <details>
 <summary><strong>原始碼與開發資源</strong></summary>
 
-完整原始碼封裝包含五份媒體相依套件的原始碼。編譯指南和詳細測試紀錄以簡體中文撰寫。
+完整原始碼封裝包含六份媒體相依套件的原始碼。編譯指南和詳細測試紀錄以簡體中文撰寫。
 
-[WinkNya-1.12.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.sha256)
+[WinkNya-1.13.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-source.sha256)
 
-- **WinkNya 1.12.0** · [編譯](../outputs/QingFrame/README.md#编译和打包) · [測試](../outputs/QingFrame/docs/测试记录.md)
+- **WinkNya 1.13.0** · [編譯](../outputs/QingFrame/README.md#编译和打包) · [測試](../outputs/QingFrame/docs/测试记录.md)
 - **WinkNya Live 1.4.0** · [編譯](../outputs/FrayvuLive/README.md#构建与测试) · [測試](../outputs/FrayvuLive/docs/验证记录.md)
 
 [使用指南 (简体中文)](../outputs/使用说明.md) · [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases)
@@ -103,7 +113,7 @@
 
 ## 提供意見
 
-[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.12.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [查看已有問題](https://github.com/fulingmiao/WinkNya/issues)
+[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [查看已有問題](https://github.com/fulingmiao/WinkNya/issues)
 
 在程式中選「意見回饋」，即可開啟已填入產品名稱與版本的 GitHub 表單。**送出後內容會公開。** 分享截圖前請先遮住私人資訊。程式不會自動上傳錄影檔、記錄檔、專案或裝置資訊。
 

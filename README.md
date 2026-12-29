@@ -13,15 +13,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi"><img src=".github/assets/download-recorder.svg" width="328" alt="下载录屏版 1.12.0 · WinkNya · 4.04 MiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi"><img src=".github/assets/download-recorder.svg" width="328" alt="下载录屏版 1.13.0 · WinkNya · 4.76 MiB"></a>
   <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi"><img src=".github/assets/download-live.svg" width="328" alt="下载 Live 1.4.0 · 实时补帧版 · 624 KiB"></a>
 </p>
 
 <p align="center">
-  Windows 10/11 x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-preview.mp4">26 秒演示</a> · <a href="#获取程序">安装</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">反馈</a>
+  Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">26 秒演示</a> · <a href="#获取程序">安装</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">反馈</a>
 </p>
 
-**12 种界面语言**　两款应用默认跟随 Windows 显示语言。打开设置，点击顶部的地球图标，选择语言后立即生效。录屏版和 Live 分别记住你的选择，选「跟随系统」可恢复默认设置。
+**12 种界面语言**　两款应用默认跟随 Windows 显示语言。点击设置顶部的地球图标，或在兼容模式首页右上角切换语言。录屏版和 Live 分别记住你的选择，选「跟随系统」可恢复默认设置。
 
 [查看录屏版语言菜单](outputs/QingFrame/docs/languages.png) · [查看 Live 设置](outputs/FrayvuLive/docs/settings.png)
 
@@ -44,7 +44,16 @@
 
 [录屏指南](outputs/使用说明.md) · [编辑器](outputs/QingFrame/docs/review.png) · [白板示例](outputs/QingFrame/docs/annotated.png) · [换鼠标](outputs/使用说明.md#导入自己的鼠标图片) · [换背景](outputs/使用说明.md#导入背景和壁纸)
 
-### 1.12 · 录下游戏和语音，画面上只显示歌名
+### 1.13 · 录屏版新增兼容模式
+
+同一个安装包，系统缺少媒体或图形捕获组件时会自动切换。可录全屏或区域，在白板上批注图片、PPTX 和 DOCX，裁剪视频并用 CPU 补帧。按住 **Shift** 打开程序也可进入。查看[兼容模式操作与限制](outputs/使用说明.md#兼容模式)。
+
+<p align="center">
+  <a href="outputs/QingFrame/docs/compat.png"><img src="outputs/QingFrame/docs/compat.png" width="48%" alt="兼容模式首页"></a>
+  <a href="outputs/QingFrame/docs/compat-edit.png"><img src="outputs/QingFrame/docs/compat-edit.png" width="48%" alt="剪辑与 CPU 补帧"></a>
+</p>
+
+### 录下游戏和语音，画面上只显示歌名
 
 打开 **录制混音台 → 录制范围 → 只录选定应用**，只添加游戏和语音软件。再到 **更多功能 → 正在播放** 打开歌名显示。这样你能边听歌边录，成片里只听得到选中的应用和已开启的麦克风。
 
@@ -54,6 +63,7 @@
   <a href="outputs/QingFrame/docs/pet.png"><img src="outputs/QingFrame/docs/pet.png" width="32%" alt="键盘小猫"></a>
 </p>
 
+- **正在播放**　切换音乐软件时优先显示当前播放器的歌曲。浏览器接管媒体控制后，仍在播放的歌曲会继续显示。
 - **录制混音台**　可单独调节最多 4 个应用的录制音量，也可排除 1 个应用。按应用录音需要 Windows 内部版本 20348 或更高，最终混为一条立体声音轨。
 - **键盘小猫**　用内置小猫或正在运行的 BongoCat 窗口展示操作。可自定义 8 个键位和标签。
 - **AI 标题**　默认关闭，可填写兼容 OpenAI 的接口地址和模型名。点「生成标题」时只发送手动输入的文字，不附带录屏、歌名或按键。
@@ -83,11 +93,11 @@
 
 两款程序**独立安装，视频在本机处理**。首页的取景插画已内置，离线也能显示。程序不会把插画添加到录制或补帧画面中。
 
-需要 Windows 10（2004 版起）或 Windows 11 x64、Windows 图形捕获和 Direct3D 11。内置补帧无需另装模型或 Lossless Scaling。
+兼容模式面向 Windows 7 SP1 及以上的 x64 系统，已在 Windows 11 上验证，尚未在 Win7 真机验证。完整录屏和 Live 需要 Windows 10 2004（19041）及以上、Windows 图形捕获和 Direct3D 11。
 
 | Windows x64 安装包 | 更新说明 | 文件校验 |
 | --- | --- | --- |
-| [**WinkNya 录屏版**](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi) | [1.12.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0) | [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.sha256) |
+| [**WinkNya 录屏版**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) | [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
 | [**WinkNya Live 实时补帧版**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) | [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
 这两个安装包**尚未做数字签名**。可按更新说明核对校验值，再双击 MSI 为当前用户安装。两款应用的安装向导均为简体中文，安装后可在应用设置里切换语言。
@@ -108,11 +118,11 @@
 <details>
 <summary><strong>开发者入口</strong>　源码、构建和测试记录</summary>
 
-自行构建录屏版时，请保留完整仓库目录。[完整源码包](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.zip)另含媒体库的五份依赖源码，附有[源码包校验值](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.sha256)。
+自行构建录屏版时，请保留完整仓库目录。[完整源码包](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-source.zip)另含媒体库的六份依赖源码，附有[源码包校验值](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-source.sha256)。
 
 | 应用 | 版本源码 | 构建说明 | 验证记录 |
 | --- | --- | --- | --- |
-| WinkNya | [1.12.0](https://github.com/fulingmiao/WinkNya/tree/v1.12.0) | [编译和打包](outputs/QingFrame/README.md#编译和打包) · [媒体库](outputs/QingFrame/codecs/README.md) | [录制与导出](outputs/QingFrame/docs/测试记录.md) |
+| WinkNya | [1.13.0](https://github.com/fulingmiao/WinkNya/tree/v1.13.0) | [编译和打包](outputs/QingFrame/README.md#编译和打包) · [媒体库](outputs/QingFrame/codecs/README.md) | [录制与导出](outputs/QingFrame/docs/测试记录.md) |
 | WinkNya Live | [1.4.0](https://github.com/fulingmiao/WinkNya/tree/live-v1.4.0) | [构建与测试](outputs/FrayvuLive/README.md#构建与测试) | [窗口补帧](outputs/FrayvuLive/docs/验证记录.md) |
 
 [项目进度](outputs/WinkNya-项目任务.md) · [版本历史与回退](docs/版本管理.md)
@@ -121,7 +131,7 @@
 
 ## 提交反馈
 
-[录屏版反馈](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.12.0&title=%5BWinkNya%5D%20) · [Live 反馈](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [查看已有问题](https://github.com/fulingmiao/WinkNya/issues)
+[录屏版反馈](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.0&title=%5BWinkNya%5D%20) · [Live 反馈](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [查看已有问题](https://github.com/fulingmiao/WinkNya/issues)
 
 点录屏版首页右下角或 Live 顶部的 **反馈**，浏览器会填好产品名和版本。**提交内容公开可见**，附图前请先遮住私人信息。软件不会自动上传日志、录屏、工程或设备信息。
 

@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi"><img src="../.github/assets/i18n/de/download-recorder.svg" width="328" alt="Rekorder laden · WinkNya 1.12.0 · 4.04 MiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi"><img src="../.github/assets/i18n/de/download-recorder.svg" width="328" alt="Rekorder laden · WinkNya 1.13.0 · 4.76 MiB"></a>
   <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi"><img src="../.github/assets/i18n/de/download-live.svg" width="328" alt="Live laden · WinkNya Live 1.4.0 · 624 KiB"></a>
 </p>
 
 <p align="center">
-  Windows 10/11 x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-preview.mp4">26 s Demo · chinesische Oberfläche</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0">Änderungen</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Rückmeldung geben</a>
+  Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">26 s Demo · chinesische Oberfläche</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0">Änderungen</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Rückmeldung geben</a>
 </p>
 
 **12 Sprachen zur Auswahl**
@@ -40,7 +40,16 @@ Bildschirm, Fenster oder Bereich auswählen und mit <kbd>Ctrl</kbd>&nbsp;+&nbsp;
 - Bilder, PDF-, PowerPoint- und Word-Dateien ins Whiteboard laden und Seite für Seite kommentieren. Standardmäßig wird nur das Whiteboard aufgenommen.
 - Mit 30 fps aufnehmen und über **60 fps → Interpolieren & exportieren** eine flüssigere Kopie speichern. Das Original bleibt erhalten. Vorhandene MP4-Dateien lassen sich im Hauptfenster über **FPS erhöhen** öffnen.
 
-### 1.12 · Spiel und Sprachchat aufnehmen, Musiktitel einblenden
+### 1.13 · Kompatibilitätsmodus für die Aufnahme
+
+Ein Installationspaket enthält beide Modi. Fehlen Windows-Medien- oder Aufnahmekomponenten, wechselt die App automatisch. Bildschirm oder Bereich aufnehmen, Bilder, PPTX und DOCX beschriften, Videos zuschneiden und Zwischenbilder auf der CPU berechnen. Zum Ausprobieren beim Start **Umschalt** halten.
+
+<p align="center">
+  <a href="../.github/assets/i18n/de/compat.png"><img src="../.github/assets/i18n/de/compat.png" width="48%" alt="Kompatibilitätsmodus"></a>
+  <a href="../.github/assets/i18n/de/compat-edit.png"><img src="../.github/assets/i18n/de/compat-edit.png" width="48%" alt="Zuschnitt und Bildinterpolation per CPU"></a>
+</p>
+
+### Spiel und Sprachchat aufnehmen, Musiktitel einblenden
 
 Füge unter **Aufnahmemixer → Tonquellen → Nur Auswahl** nur das Spiel und den Sprachchat hinzu. Aktiviere dann **Extras → Aktueller Titel**. Du hörst weiter Musik, im Video erscheint nur der Titel.
 
@@ -50,6 +59,7 @@ Füge unter **Aufnahmemixer → Tonquellen → Nur Auswahl** nur das Spiel und d
   <a href="../.github/assets/i18n/de/pet.png"><img src="../.github/assets/i18n/de/pet.png" width="32%" alt="Tastaturkatze"></a>
 </p>
 
+- **Aktueller Titel** folgt der aktiven Musik-App. Übernimmt der Browser die Mediensteuerung, bleibt der Titel der laufenden Musik sichtbar.
 - **Aufnahmemixer** Regle die Lautstärke von bis zu vier Apps einzeln oder schließe eine App aus. Die Aufnahme pro App erfordert Windows ab Build 20348. Alle Tonquellen werden zu einer Stereospur gemischt.
 - **Tastaturkatze** Wähle die integrierte Katze oder ein geöffnetes BongoCat-Fenster. Acht Tasten und ihre Beschriftungen lassen sich anpassen.
 - **KI-Titel** Standardmäßig deaktiviert. Erst beim Generieren wird der eingegebene Text an den gewählten Dienst gesendet. Video, Musiktitel und Tasten bleiben auf deinem PC.
@@ -63,11 +73,11 @@ Bei 30 fps auf einem 60-Hz-Monitor empfiehlt sich **Fester Faktor → 2× → Au
 
 ## Installation unter Windows
 
-Erforderlich sind Windows 10 ab Version 2004 oder Windows 11 (x64), Windows Graphics Capture und Direct3D 11. Die integrierte Berechnung benötigt weder zusätzliche Modelle noch Lossless Scaling.
+Der Kompatibilitätsmodus ist für Windows 7 SP1 x64 und neuer ausgelegt und wurde unter Windows 11 getestet. Der Test auf einem Windows-7-PC steht noch aus. Der volle Funktionsumfang und Live erfordern Windows 10 x64 ab Version 2004 (19041), Windows Graphics Capture und Direct3D 11.
 
 | Windows x64 · MSI | Änderungen · Prüfsumme |
 | --- | --- |
-| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi) · 4.04 MiB | [1.12.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.sha256) |
+| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) · 4.76 MiB | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
 Die Installationsdateien haben keine digitale Signatur. Vor der Installation den SHA-256-Wert mit der verlinkten Prüfsumme vergleichen.
@@ -90,11 +100,11 @@ Die Installationshilfe ist auf vereinfachtem Chinesisch. Erst **安装** (Instal
 <details>
 <summary><strong>Quellcode und Entwicklung</strong></summary>
 
-Das vollständige Archiv enthält den Quellcode der fünf Medienabhängigkeiten. Die Anleitungen zum Kompilieren und die ausführlichen Testberichte sind auf Chinesisch.
+Das vollständige Archiv enthält den Quellcode der sechs Medienabhängigkeiten. Die Anleitungen zum Kompilieren und die ausführlichen Testberichte sind auf Chinesisch.
 
-[WinkNya-1.12.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.sha256)
+[WinkNya-1.13.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-source.sha256)
 
-- **WinkNya 1.12.0** · [Kompilieren](../outputs/QingFrame/README.md#编译和打包) · [Tests](../outputs/QingFrame/docs/测试记录.md)
+- **WinkNya 1.13.0** · [Kompilieren](../outputs/QingFrame/README.md#编译和打包) · [Tests](../outputs/QingFrame/docs/测试记录.md)
 - **WinkNya Live 1.4.0** · [Kompilieren](../outputs/FrayvuLive/README.md#构建与测试) · [Tests](../outputs/FrayvuLive/docs/验证记录.md)
 
 [Anleitung (简体中文)](../outputs/使用说明.md) · [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases)
@@ -103,7 +113,7 @@ Das vollständige Archiv enthält den Quellcode der fünf Medienabhängigkeiten.
 
 ## Rückmeldung geben
 
-[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.12.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [Bisherige Meldungen](https://github.com/fulingmiao/WinkNya/issues)
+[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [Bisherige Meldungen](https://github.com/fulingmiao/WinkNya/issues)
 
 **Feedback** öffnet GitHub mit vorausgefülltem Produkt und Versionsstand. **Beiträge sind öffentlich.** Private Details vor dem Hochladen unkenntlich machen. Aufnahmen, Protokolle, Projekte oder Geräteinformationen werden nicht automatisch angehängt.
 

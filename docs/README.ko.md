@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi"><img src="../.github/assets/i18n/ko/download-recorder.svg" width="328" alt="녹화 앱 다운로드 · WinkNya 1.12.0 · 4.04 MiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi"><img src="../.github/assets/i18n/ko/download-recorder.svg" width="328" alt="녹화 앱 다운로드 · WinkNya 1.13.0 · 4.76 MiB"></a>
   <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi"><img src="../.github/assets/i18n/ko/download-live.svg" width="328" alt="Live 다운로드 · WinkNya Live 1.4.0 · 624 KiB"></a>
 </p>
 
 <p align="center">
-  Windows 10/11 x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-preview.mp4">26초 시연 · 중국어 UI</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0">변경 내용</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">의견 보내기</a>
+  Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">26초 시연 · 중국어 UI</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0">변경 내용</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">의견 보내기</a>
 </p>
 
 **12개 언어 지원**
@@ -40,7 +40,16 @@
 - 화이트보드에 이미지, PDF, PowerPoint, Word 문서를 가져와 페이지별로 필기하세요. 기본 설정에서는 화이트보드만 녹화됩니다.
 - 30fps로 녹화한 뒤 **60fps → 보간 후 내보내기**를 선택하면 원본을 유지하면서 부드러운 사본을 저장합니다. 기존 MP4는 홈의 **프레임 보간**에서 열 수 있습니다.
 
-### 1.12 · 게임 소리와 음성 채팅을 녹음하고 음악은 곡명만 표시하기
+### 1.13 · 녹화 앱에 호환 모드 추가
+
+Windows 미디어 또는 캡처 구성 요소가 없으면 같은 설치 파일에 포함된 호환 모드로 자동 전환됩니다. 전체 화면이나 지정 영역을 녹화하고 이미지, PPTX, DOCX에 필기할 수 있습니다. 동영상 자르기와 CPU 프레임 보간도 지원합니다. **Shift** 키를 누른 채 실행해도 됩니다.
+
+<p align="center">
+  <a href="../.github/assets/i18n/ko/compat.png"><img src="../.github/assets/i18n/ko/compat.png" width="48%" alt="호환 모드 홈"></a>
+  <a href="../.github/assets/i18n/ko/compat-edit.png"><img src="../.github/assets/i18n/ko/compat-edit.png" width="48%" alt="편집 및 CPU 프레임 보간"></a>
+</p>
+
+### 게임 소리와 음성 채팅을 녹음하고 음악은 곡명만 표시하기
 
 **녹음 믹서 → 녹음 범위 → 선택한 앱만** 에서 게임과 음성 채팅 앱만 추가한 뒤 **추가 기능 → 지금 재생 중** 을 켜세요. 음악을 들으면서 녹화해도 영상에는 노래 소리 없이 곡명만 나옵니다.
 
@@ -50,6 +59,7 @@
   <a href="../.github/assets/i18n/ko/pet.png"><img src="../.github/assets/i18n/ko/pet.png" width="32%" alt="키보드 고양이"></a>
 </p>
 
+- **지금 재생 중**은 현재 음악 앱을 따라갑니다. 브라우저가 미디어 제어를 가져가도 기존 곡이 계속 재생 중이면 곡명이 유지됩니다.
 - **녹음 믹서** 앱을 최대 4개까지 골라 각각 음량을 조절하거나 앱 하나를 제외할 수 있습니다. 앱별 녹음에는 Windows 빌드 20348 이상이 필요하며 소리는 하나의 스테레오 트랙으로 저장됩니다.
 - **키보드 고양이** 내장 고양이나 실행 중인 BongoCat 창을 선택하고 키 8개와 표시 이름을 지정하세요.
 - **AI 제목** 기본값은 꺼짐입니다. 생성 버튼을 누르면 직접 입력한 글만 선택한 서비스로 보냅니다. 녹화 영상, 곡명, 키 입력은 전송하지 않습니다.
@@ -63,11 +73,11 @@
 
 ## Windows에 설치
 
-Windows 10 버전 2004 이상 또는 Windows 11 x64, Windows Graphics Capture 및 Direct3D 11이 필요합니다. 내장 엔진은 별도 모델이나 Lossless Scaling 없이 작동합니다.
+호환 모드는 Windows 7 SP1 이상 x64가 대상입니다. Windows 11에서 테스트했으며 Windows 7 실기에서는 아직 검증하지 않았습니다. 일반 녹화 모드와 Live에는 Windows 10 버전 2004(19041) 이상 x64, Windows Graphics Capture 및 Direct3D 11이 필요합니다.
 
 | Windows x64 · MSI | 변경 내용 · 체크섬 |
 | --- | --- |
-| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi) · 4.04 MiB | [1.12.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.sha256) |
+| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) · 4.76 MiB | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
 설치 파일은 디지털 서명이 없습니다. 설치 전에 SHA-256 값을 아래 체크섬과 비교하세요.
@@ -90,11 +100,11 @@ Windows 10 버전 2004 이상 또는 Windows 11 x64, Windows Graphics Capture �
 <details>
 <summary><strong>소스 코드 및 개발 자료</strong></summary>
 
-전체 소스에는 미디어 관련 의존성 5개의 소스 코드가 포함됩니다. 빌드 안내와 세부 테스트 기록은 중국어로 제공됩니다.
+전체 소스에는 미디어 관련 의존성 6개의 소스 코드가 포함됩니다. 빌드 안내와 세부 테스트 기록은 중국어로 제공됩니다.
 
-[WinkNya-1.12.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.sha256)
+[WinkNya-1.13.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-source.sha256)
 
-- **WinkNya 1.12.0** · [빌드](../outputs/QingFrame/README.md#编译和打包) · [테스트](../outputs/QingFrame/docs/测试记录.md)
+- **WinkNya 1.13.0** · [빌드](../outputs/QingFrame/README.md#编译和打包) · [테스트](../outputs/QingFrame/docs/测试记录.md)
 - **WinkNya Live 1.4.0** · [빌드](../outputs/FrayvuLive/README.md#构建与测试) · [테스트](../outputs/FrayvuLive/docs/验证记录.md)
 
 [사용 설명서 (简体中文)](../outputs/使用说明.md) · [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases)
@@ -103,7 +113,7 @@ Windows 10 버전 2004 이상 또는 Windows 11 x64, Windows Graphics Capture �
 
 ## 의견 보내기
 
-[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.12.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [기존 이슈](https://github.com/fulingmiao/WinkNya/issues)
+[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [기존 이슈](https://github.com/fulingmiao/WinkNya/issues)
 
 두 앱의 **의견 보내기** 버튼으로 제품명과 버전이 입력된 GitHub 양식을 엽니다. **등록한 내용은 공개됩니다.** 스크린샷을 올리기 전 개인 정보를 가려 주세요. 녹화, 로그, 프로젝트, 장치 정보는 자동으로 첨부되지 않습니다.
 

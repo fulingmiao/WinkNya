@@ -111,7 +111,8 @@ struct Movie::Impl {
         began=true;clip.fps=o.fps;clip.hasAudio=fmt.audio!=frmedia::Silent;
         clip.hardware=route!=frmedia::Software;
         clip.encoder=wstring(codecName(clip.codec))+L"  "+(route==frmedia::NVENC?L"NVIDIA NVENC":
-            route==frmedia::Windows?L"Windows MFT":clip.codec==frmedia::HEVC?L"Kvazaar":L"libaom");
+            route==frmedia::Windows?L"Windows MFT":clip.codec==frmedia::HEVC?L"Kvazaar":
+            clip.codec==frmedia::H264?L"OpenH264":L"libaom");
     }
     void open(const fs::path& path, const Options& o, CaptureGraph& g, Clip& clip, bool gpu, IMFMediaType* pass) {
         auto a = attributes();
@@ -235,7 +236,12 @@ Movie::Movie(const fs::path& file, const Options& o, CaptureGraph& g, Clip& resu
         }
     }
     result.codec=frmedia::H264;
-    if (o.gpu) {
+#ifdef QF_TEST
+    bool useSoftware=GetEnvironmentVariableW(L"QF_TEST_NO_SYSTEM_AVC",nullptr,0)!=0;
+#else
+    constexpr bool useSoftware=false;
+#endif
+    if (o.gpu && !useSoftware) {
         try {
             data = std::make_unique<Impl>();
             data->open(file,o,g,result,true,pass);
@@ -247,8 +253,16 @@ Movie::Movie(const fs::path& file, const Options& o, CaptureGraph& g, Clip& resu
             data.reset();
         }
     }
-    data = std::make_unique<Impl>();
-    data->open(file,o,g,result,false,pass);
+    if(!useSoftware){
+        try{
+            data=std::make_unique<Impl>();
+            data->open(file,o,g,result,false,pass);
+            return;
+        }catch(...){data.reset();}
+    }
+    // Switch only before the first frame is committed. Never reopen an active recording.
+    data=std::make_unique<Impl>();
+    data->compressed(file,o,g,result,pass,exporting,frmedia::Software);
 }
 Movie::~Movie() = default;
 void Movie::video(CaptureGraph& g,Tick t,Tick len) {

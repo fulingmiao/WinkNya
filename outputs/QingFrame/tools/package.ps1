@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory=$true)][string]$CompilerFolder,
     [string]$Exe,
     [string]$Output,
-    [string]$Version='1.12.1'
+    [string]$Version='1.13.0'
 )
 $ErrorActionPreference='Stop'
 $project=Split-Path -Parent $PSScriptRoot
@@ -11,6 +11,11 @@ if(!$Exe) { $Exe=Join-Path $project 'build\WinkNya.exe' }
 if(!$Output) { $Output=Join-Path $project "build\WinkNya-$Version-x64.msi" }
 $exePath=(Resolve-Path -LiteralPath $Exe).Path
 $appDir=Split-Path -Parent $exePath
+$studio=(Resolve-Path -LiteralPath (Join-Path $appDir 'WinkNyaStudio.dll')).Path
+$studioInfo=[Diagnostics.FileVersionInfo]::GetVersionInfo($studio)
+if($studioInfo.ProductVersion -ne $Version -or $studioInfo.InternalName -ne 'WinkNyaStudio'){
+    throw 'The recorder and its studio module must have the same version.'
+}
 $media=(Resolve-Path -LiteralPath (Join-Path $appDir 'WinkNyaMedia.dll')).Path
 $licenses=(Resolve-Path -LiteralPath (Join-Path $appDir 'ThirdParty.txt')).Path
 $mediaInfo=[Diagnostics.FileVersionInfo]::GetVersionInfo($media)
@@ -52,7 +57,7 @@ try {
         break
     }
     if(!(Test-Path -LiteralPath $logo -PathType Leaf)){throw 'Missing the 64-pixel application icon.'}
-    & (Join-Path $tools 'candle.exe') -nologo -arch x64 "-dExe=$exePath" "-dMedia=$media" "-dLicenses=$licenses" "-dIcon=$icon" "-dLogo=$logo" "-dVersion=$Version" -out $object (Join-Path $PSScriptRoot 'QingFrame.wxs')
+    & (Join-Path $tools 'candle.exe') -nologo -arch x64 "-dExe=$exePath" "-dStudio=$studio" "-dMedia=$media" "-dLicenses=$licenses" "-dIcon=$icon" "-dLogo=$logo" "-dVersion=$Version" -out $object (Join-Path $PSScriptRoot 'QingFrame.wxs')
     if ($LASTEXITCODE -ne 0) {throw 'candle failed'}
     & (Join-Path $tools 'light.exe') -nologo -spdb -cultures:zh-CN -ext (Join-Path $tools 'WixUIExtension.dll') -out $payload $object
     if ($LASTEXITCODE -ne 0) {throw 'light failed'}

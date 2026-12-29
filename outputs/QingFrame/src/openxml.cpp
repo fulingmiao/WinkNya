@@ -1,11 +1,17 @@
 // Passive, offline fallback for common .pptx / .docx handouts. Read only
 // the document's internal Open Packaging parts. No macro, link or OLE activation.
+#ifdef WINKNYA_COMPAT
+#include "compat_office.hpp"
+#else
 #include "handout.hpp"
 #include "draw.hpp"
+#endif
 #include <msopc.h>
 #include <shlwapi.h>
 #include <xmllite.h>
+#ifndef WINKNYA_COMPAT
 #pragma comment(lib,"xmllite.lib")
+#endif
 
 namespace qf {
 namespace {
@@ -104,7 +110,14 @@ struct Container {
     Node xml(const wstring& partName) const {
         auto input=stream(partName,16u<<20);
         com_ptr<IXmlReader> reader;
+#ifdef WINKNYA_COMPAT
+        // An image-only machine can run without XML support.
+        auto create=xmlFactory();
+        if(!create)fail(tr(invalid));
+        check_hresult(create(IID_PPV_ARGS(reader.put()),nullptr));
+#else
         check_hresult(CreateXmlReader(IID_PPV_ARGS(reader.put()),nullptr));
+#endif
         check_hresult(reader->SetProperty(XmlReaderProperty_DtdProcessing,DtdProcessing_Prohibit));
         check_hresult(reader->SetProperty(XmlReaderProperty_MaxElementDepth,96));
         check_hresult(reader->SetInput(input.get()));
