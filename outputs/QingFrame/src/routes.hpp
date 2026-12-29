@@ -16,6 +16,9 @@ wstring soundModeLabel(AudioMode);
 wstring processName(DWORD pid);
 vector<DWORD> activeAudioPids();
 AppSource audioIdentity(DWORD pid);
+// Return only live ancestors that use exactly the same executable as the
+// active child. A separate instance with the same image name is not enough.
+vector<AppSource> audioWindowParents(const vector<AppSource>& children);
 // A PID selected in this session has priority. Only a unique process at
 // the original absolute path can be picked again after an app restart.
 vector<AppSource> resolvePrograms(const AudioRoutes&, const vector<SoundProgram>&);

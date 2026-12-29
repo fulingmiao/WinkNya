@@ -26,6 +26,7 @@ void expect(bool condition,const wchar_t* why) {
 }
 #include "app_audio.hpp"
 #include "media_session.hpp"
+#include "music_windows.hpp"
 void fill(HDC dc,RECT box,COLORREF c) {
     HBRUSH b=CreateSolidBrush(c); FillRect(dc,&box,b); DeleteObject(b);
 }
@@ -267,6 +268,8 @@ void testWindow(Target t) {
 }
 int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR args,int) {
     if(wstring(args).starts_with(L"tone") && wcslen(args)>5)return calibrationSource(args);
+    if(wstring(args)==L"caption-host")return captionHost();
+    if(wstring(args).starts_with(L"caption-wait "))return waitForCaptionTest(args+13);
     // Window placement tests never move, maximize or change focus on the user's desktop.
     if(wstring(args)==L"display"){
         auto name=L"QingFrameTests_"+to_wstring(GetCurrentProcessId());
@@ -296,6 +299,11 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR args,int) {
     dir=fs::current_path()/L"test-clips";
     fs::create_directories(dir);
     logFile.open(dir/L"result.txt",std::ios::trunc);
+    if(wstring(args)==L"music-windows"){
+        Finally release([]{MFShutdown();winrt::uninit_apartment();});
+        try{captionChecks();logLine(L"PASS");return 0;}
+        catch(...){logLine(L"ERROR  "+describe());return 1;}
+    }
     if(wstring(args)==L"media-session"){
         Finally release([]{MFShutdown();winrt::uninit_apartment();});
         try{sessionCheck();return 0;}

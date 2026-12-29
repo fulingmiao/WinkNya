@@ -24,7 +24,7 @@ public static class InspectQfMsi
     Verify(MsiGetProperty(h,name,s,ref size),name);
     return s.ToString();
  }
- public static void Run(string file,string desktop) {
+ public static void Run(string file,string desktop,string buildCondition) {
    uint h;
    int prev = MsiSetInternalUI(2,IntPtr.Zero);
    Verify(MsiOpenPackageEx(file,1,out h),"restricted open");
@@ -41,7 +41,7 @@ public static class InspectQfMsi
      Console.Write(" OS "+Read(h,"OSBUILD")+" x64 "+Read(h,"VersionNT64")+"  v"+Read(h,"ProductVersion")+" ");
      if(Read(h,"ProductName")!="WinkNya" || Read(h,"Manufacturer")!="WinkNya")throw new Exception("Product branding mismatch");
      if(Read(h,"UpgradeCode").ToUpperInvariant()!="{9AD1FDE2-F93F-4D55-81F7-167E98E8D51B}")throw new Exception("Broken legacy upgrade chain");
-     if(Read(h,"ProductVersion")!="1.12.0" || Read(h,"ProductCode")!="{801EC5FF-8E9A-4845-B9F7-5B58D477CF67}")throw new Exception("Product version mismatch");
+     if(Read(h,"ProductVersion")!="1.12.1" || Read(h,"ProductCode")!="{6FC4E4AA-8DBE-4094-9D09-0AAE8474B8DC}")throw new Exception("Product version mismatch");
      if(!Read(h,"INSTALLFOLDER").EndsWith(@"\WinkNya\") || Read(h,"INSTALLFOLDER")!=Read(h,"ARPINSTALLLOCATION"))throw new Exception("Unexpected path");
      if(!String.IsNullOrEmpty(Read(h,"ALLUSERS")))throw new Exception("User scope expected");
      foreach(var key in new[]{"App","StartEntry","DeskEntry"}) {
@@ -63,21 +63,35 @@ public static class InspectQfMsi
        Verify(MsiSetProperty(h,"DESKTOPLINK","0"),"explicit opt-out");
        if(MsiEvaluateCondition(h,condition)!=0)throw new Exception("Desktop opt-out would be ignored");
      }
-     foreach(var v in new[]{"19040","19041","22621","26100","9999",""}) {
+     // Test the condition embedded in this MSI as a fresh install, even on an upgraded PC.
+     Verify(MsiSetProperty(h,"Installed",""),"simulate fresh install");
+     foreach(var v in new[]{"7601","9600","17763","19040","19041","19045","22621","26100","9999",""}) {
        Verify(MsiSetProperty(h,"OSBUILD",v),"mock build");
-       var test=MsiEvaluateCondition(h,"VersionNT64 AND (19041 <= OSBUILD)");
+       var test=MsiEvaluateCondition(h,buildCondition);
        int n;if(!int.TryParse(v,out n))n=0;
        if(test!=(n>=19041?1:0))throw new Exception("Build test failed for "+v+" "+test);
      }
+     Verify(MsiSetProperty(h,"OSBUILD","22621"),"mock modern build");
+     Verify(MsiSetProperty(h,"VersionNT64",""),"simulate 32-bit Windows");
+     if(MsiEvaluateCondition(h,buildCondition)!=0)throw new Exception("32-bit Windows must be rejected");
    } finally {MsiCloseHandle(h);MsiSetInternalUI(prev,IntPtr.Zero);}
  }
 }
 "@
 }
 $path=(Resolve-Path -LiteralPath $Package).Path
-foreach($desktop in @('1','','0')) { [InspectQfMsi]::Run($path,$desktop) }
 $installer=New-Object -ComObject WindowsInstaller.Installer
 $database=$installer.OpenDatabase($path,0)
+$conditions=$database.OpenView("SELECT * FROM LaunchCondition")
+$conditions.Execute()
+$osChecks=@()
+while($row=$conditions.Fetch()){
+    if($row.StringData(1) -match '\bOSBUILD\b'){ $osChecks+=$row.StringData(1) }
+}
+$conditions.Close()
+if($osChecks.Count -ne 1){throw 'Missing or ambiguous Windows build requirement'}
+foreach($desktop in @('1','','0')) { [InspectQfMsi]::Run($path,$desktop,$osChecks[0]) }
+Write-Output 'Verified embedded Windows build condition (7601 through 26100, missing build and 32-bit).'
 $rows=$database.OpenView("SELECT * FROM InstallUISequence ORDER BY Sequence")
 $rows.Execute()
 $sequence=@{}

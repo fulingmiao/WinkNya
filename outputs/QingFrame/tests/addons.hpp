@@ -69,6 +69,14 @@ void testDecorations(Target t){
     expect(musicClient(L"KuGou.exe")==KuGou && musicClient(L"QQMusic.exe")==QQMusic &&
         musicClient(L"CloudMusic.exe")==CloudMusic && musicClient(L"NetEaseMusic")==CloudMusic &&
         musicClient(L"NetEase.Mail")==0 && musicClient(L"editor.exe")==0,L"music filters");
+    expect(musicClient(L"{GUID}\\Tencent\\QQMusic\\QQMusic.exe")==QQMusic &&
+        musicClient(L"NetEase.CloudMusic_publisher!App")==CloudMusic &&
+        musicClient(L"com.netease.cloudmusic")==CloudMusic && musicClient(L"KUGOU.KuGouMusic")==KuGou,
+        L"desktop, namespaced and packaged media IDs");
+    for(auto other:{L"C:\\QQMusic\\notes.exe",L"C:/KuGou/player.exe",L"QQMusicHelper.exe",
+                    L"CloudMusic-test",L"unrelated-qqmusic-demo.exe",L"NetEase.Mail!CloudMusic",
+                    L"MusicCloudMusic",L"com.other.qqmusic",L"酷狗工具箱"})
+        expect(musicClient(other)==0,L"unrelated programs cannot match by substring");
     const wstring loop=L"酷狗音乐 演示歌手 - Blue-Afternoon - ";
     for(size_t i=0;i<loop.size();++i)
         expect(windowMetadata(KuGou,loop.substr(i)+loop.substr(0,i))==NowPlaying{L"Blue-Afternoon",L"演示歌手"},
@@ -78,6 +86,11 @@ void testDecorations(Target t){
         windowMetadata(CloudMusic,L"新曲目 - 演示歌手")==NowPlaying{L"新曲目",L"演示歌手"} &&
         !windowMetadata(KuGou,L"酷狗音乐 - 桌面歌词") && !windowMetadata(QQMusic,L"QQ音乐") &&
         !windowMetadata(SystemMusic,L"文档 - 编辑器"),L"window track order and non-track captions");
+    expect(windowMetadata(QQMusic,L"新曲目 - Live - 演示歌手 - QQ音乐")==NowPlaying{L"新曲目 - Live",L"演示歌手"} &&
+        windowMetadata(CloudMusic,L"新曲目 - Live - 演示歌手")==NowPlaying{L"新曲目 - Live",L"演示歌手"} &&
+        windowMetadata(KuGou,L"演示歌手 - 新曲目 - Live")==NowPlaying{L"新曲目 - Live",L"演示歌手"} &&
+        windowMetadata(QQMusic,L"QQMusic Nights - 演示歌手")==NowPlaying{L"QQMusic Nights",L"演示歌手"},
+        L"titles retain version suffixes and words resembling a player");
     KeyPulses pulses;
     expect(pulses.update(3,0,140)==3 && pulses.update(4,70*ms,140)==7 &&
         pulses.update(0,140*ms,140)==4 && !pulses.update(0,220*ms,140),L"pulse hold and release");

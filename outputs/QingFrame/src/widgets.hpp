@@ -14,6 +14,7 @@ int musicClient(wstring app);
 NowPlaying windowMetadata(int player,wstring title);
 #ifdef QF_TEST
 NowPlaying testServiceSong(unsigned short port);
+NowPlaying testWindowSong(DWORD pid,int source,unsigned paused=0);
 #endif
 struct PetChoice { HWND window;DWORD pid;wstring label; };
 vector<PetChoice> petChoices();

@@ -16,7 +16,7 @@ $BuildFolder = [IO.Path]::GetFullPath($BuildFolder)
 if ($LASTEXITCODE -ne 0) { throw "Build failed with exit code $LASTEXITCODE" }
 $binary = Join-Path $BuildFolder 'QingFrameTests.exe'
 $tasks = @('basic','storage','workflow','studio','layout','pointer','display','board','standalone','rates','motion','codecs','record-codecs','ui')
-$tasks += 'addons'
+$tasks += 'addons','music-windows'
 if ($Endurance) { $tasks += 'endurance','widget-endurance' }
 if ($AppAudio) { $tasks += 'app-audio' }
 if ($MediaSession) { $tasks += 'media-session' }

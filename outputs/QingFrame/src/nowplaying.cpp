@@ -6,7 +6,6 @@
 #include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Windows.Media.Control.h>
 #include <condition_variable>
-#include <map>
 namespace qf {
 namespace {
 namespace media=winrt::Windows::Media::Control;
@@ -18,24 +17,44 @@ wstring lower(wstring value){
     return value;
 }
 template<typename T>
-auto bounded(T operation){
-    auto status=operation.wait_for(std::chrono::milliseconds(850));
-    if(status==AsyncStatus::Started)operation.Cancel();
-    if(status!=AsyncStatus::Completed)throw winrt::hresult_canceled();
+auto bounded(T operation,Tick deadline,std::stop_token stop){
+    // A stalled media provider must not make closing the preview or the
+    // recording wait for the full timeout. All sessions share one budget.
+    if(operation.Status()==AsyncStatus::Started){
+        auto ready=std::make_shared<winrt::handle>(CreateEventW(nullptr,TRUE,FALSE,nullptr));
+        if(!*ready)winrt::throw_last_error();
+        // WinRT permits a single completion handler. The provider may finish
+        // after cancellation, so the handler keeps only the event alive.
+        operation.Completed([ready](auto&&,auto&&){SetEvent(ready->get());});
+        std::stop_callback interrupt(stop,[ready]{SetEvent(ready->get());});
+        DWORD timeout=DWORD(std::max<Tick>(0,(deadline-clockNow()+ms-1)/ms));
+        if(WaitForSingleObject(ready->get(),timeout)!=WAIT_OBJECT_0 || stop.stop_requested()){
+            operation.Cancel();
+            throw winrt::hresult_canceled();
+        }
+    }
     return operation.GetResults();
 }
-NowPlaying inspect(const Session& session,int player,unsigned& inactive){
+int sessionPlayer(const Session& s)try{
+    return s?musicClient(wstring(s.SourceAppUserModelId())):MusicAuto;
+}catch(const winrt::hresult_error&){return MusicAuto;}
+bool allowed(int source,int id){
+    return source==SystemMusic || (id!=MusicAuto && (source==MusicAuto || source==id));
+}
+NowPlaying inspect(const Session& session,int id,unsigned& inactive,Tick deadline,std::stop_token stop)try{
     if(!session)return {};
-    int id=musicClient(wstring(session.SourceAppUserModelId()));
-    if(player!=SystemMusic && (!id || (player && player!=id)))return {};
     auto info=session.GetPlaybackInfo();
     if(!info || info.PlaybackStatus()!=media::GlobalSystemMediaTransportControlsSessionPlaybackStatus::Playing){
         if(id)inactive|=1u<<id;
         return {};
     }
-    auto properties=bounded(session.TryGetMediaPropertiesAsync());
+    if(stop.stop_requested() || clockNow()>=deadline)return {};
+    auto properties=bounded(session.TryGetMediaPropertiesAsync(),deadline,stop);
     if(!properties)return {};
     return {plainLine(properties.Title(),96),plainLine(properties.Artist(),64)};
+}catch(const winrt::hresult_error&){
+    // A single session can disappear between enumeration and metadata read.
+    return {};
 }
 // Optional Widdit/now-playing-service API. The built-in and automatic
 // modes never probe a port. No player name, API key or user content is sent.
@@ -74,27 +93,52 @@ NowPlaying localSong(INTERNET_PORT port){
     }catch(...){}
     return {};
 }
-// Fallback only for an audio-producing, known music client. Never infer
-// track names from other programs, web pages or the focused document.
-NowPlaying windowSong(int player,unsigned inactive){
-    struct Search {std::map<DWORD,int> permitted;NowPlaying song;} search;
-    for(auto pid:activeAudioPids()){
-        auto name=lower(processName(pid));
-        if(name!=L"kugou.exe" && name!=L"cloudmusic.exe" && name!=L"qqmusic.exe")continue;
-        auto id=musicClient(name);
-        if(id && !(inactive&(1u<<id)) && (!player || player==id))search.permitted.emplace(pid,id);
-    }
-    if(search.permitted.empty())return {};
+NowPlaying readCaptions(const vector<AppSource>& sources){
+    if(sources.empty())return {};
+    struct Lookup {
+        const vector<AppSource>& sources;
+        NowPlaying song;
+    } search{sources,{}};
     EnumWindows([](HWND h,LPARAM data)->BOOL{
-        auto& match=*reinterpret_cast<Search*>(data);
+        auto& match=*reinterpret_cast<Lookup*>(data);
         DWORD pid{};
         GetWindowThreadProcessId(h,&pid);
-        if(!match.permitted.contains(pid) || GetWindow(h,GW_OWNER))return TRUE;
+        auto owner=std::find_if(match.sources.begin(),match.sources.end(),[&](auto& app){return app.pid==pid;});
+        if(owner==match.sources.end() || GetWindow(h,GW_OWNER))return TRUE;
+        if(audioIdentity(pid).born!=owner->born)return TRUE;
         wchar_t buffer[300]{};GetWindowTextW(h,buffer,int(std::size(buffer)));
-        match.song=windowMetadata(match.permitted.at(pid),buffer);
+        match.song=windowMetadata(musicClient(sourceName(*owner)),buffer);
         return match.song?FALSE:TRUE;
     },LPARAM(&search));
     return search.song;
+}
+// Some clients render audio in a child while keeping the caption on the
+// parent. Do not enumerate other windows by name, even for a known player.
+struct CaptionCache {
+    vector<AppSource> last,parents;
+    Tick retry{};
+    const vector<AppSource>& forChildren(vector<AppSource> active){
+        auto same=[](const AppSource& a,const AppSource& b){return a.pid==b.pid && a.born==b.born && a.path==b.path;};
+        if(clockNow()>=retry || !std::equal(active.begin(),active.end(),last.begin(),last.end(),same)){
+            parents=audioWindowParents(active);
+            last=std::move(active);
+            retry=clockNow()+10*sec;
+        }
+        return parents;
+    }
+};
+NowPlaying windowSong(int player,unsigned inactive,CaptionCache& cache,const vector<DWORD>& pids){
+    vector<AppSource> active;
+    for(auto pid:pids){
+        auto app=audioIdentity(pid);
+        auto name=lower(sourceName(app));
+        if(name!=L"kugou.exe" && name!=L"cloudmusic.exe" && name!=L"qqmusic.exe")continue;
+        auto id=musicClient(name);
+        if(id && !(inactive&(1u<<id)) && (!player || player==id))active.push_back(std::move(app));
+    }
+    if(active.empty())return {};
+    if(auto song=readCaptions(active))return song;
+    return readCaptions(cache.forChildren(std::move(active)));
 }
 // Event subscriptions belong to the reader thread. Their handlers only wake
 // the reader, never call back into WinRT or touch the recorder or its UI.
@@ -123,12 +167,9 @@ struct MediaEvents {
         watched.clear();
         auto add=[&](const Session& session){
             if(!session)return;
-            if(player!=SystemMusic){
-                int id=musicClient(wstring(session.SourceAppUserModelId()));
-                if(!id || (player && id!=player))return;
-            }
-            auto changed=[wake](auto&&,auto&&){wake();};
             try{
+                if(player!=SystemMusic && !allowed(player,sessionPlayer(session)))return;
+                auto changed=[wake](auto&&,auto&&){wake();};
                 watched.push_back({session,session.MediaPropertiesChanged(winrt::auto_revoke,changed),
                     session.PlaybackInfoChanged(winrt::auto_revoke,changed)});
             }catch(...){}
@@ -137,26 +178,63 @@ struct MediaEvents {
         else for(auto const& s:sessions.GetSessions())add(s);
     }
 };
-NowPlaying querySong(Sessions& sessions,int player,MediaEvents& events,const std::function<void()>& wake){
+struct SongReader {
+    Sessions sessions{nullptr};
+    MediaEvents events;
+    CaptionCache captions;
+    int preferred{MusicAuto};
+    NowPlaying query(int player,const std::function<void()>& wake,std::stop_token stop);
+};
+NowPlaying SongReader::query(int player,const std::function<void()>& wake,std::stop_token stop){
     unsigned inactive=0;
+    auto deadline=clockNow()+850*ms;
+    auto read=[&](const Session& s,int id){
+        auto song=inspect(s,id,inactive,deadline,stop);
+        if(song)preferred=id;
+        return song;
+    };
     try{
-        if(!sessions)sessions=bounded(Sessions::RequestAsync());
+        if(!sessions)sessions=bounded(Sessions::RequestAsync(),deadline,stop);
         if(sessions){
             events.subscribe(sessions,player,wake);
-            if(player==SystemMusic)return inspect(sessions.GetCurrentSession(),player,inactive);
+            // Prefer the session selected by Windows, but keep the source
+            // filter. A browser is eligible only in explicit System mode.
+            auto current=sessions.GetCurrentSession();
+            if(player==SystemMusic)return read(current,MusicAuto);
+            auto id=sessionPlayer(current);
+            if(allowed(player,id)){
+                if(auto song=read(current,id))return song;
+            }
+            // A browser can become current while two music clients are
+            // playing. Prefer the last client, not the enumeration order.
+            // Re-read its live status each time and never retain a title.
+            vector<std::pair<int,Session>> others;
             for(auto const& session:sessions.GetSessions()){
-                if(auto item=inspect(session,player,inactive))return item;
+                if(stop.stop_requested())return {};
+                if(session==current)continue;
+                auto source=sessionPlayer(session);
+                if(!allowed(player,source))continue;
+                if(preferred && preferred!=source)others.emplace_back(source,session);
+                else if(auto song=read(session,source))return song;
+            }
+            for(auto& [source,session]:others){
+                if(stop.stop_requested())return {};
+                if(auto song=read(session,source))return song;
             }
         }
     }catch(...){sessions=nullptr;}
     // A paused player can keep both its title and its WASAPI stream alive.
     // Its explicit playback state takes precedence over window-title guesses.
-    if(player==SystemMusic || (player && (inactive&(1u<<player))))return {};
-    return windowSong(player,inactive);
+    if(stop.stop_requested() || player==SystemMusic || (player && (inactive&(1u<<player))))return {};
+    return windowSong(player,inactive,captions,activeAudioPids());
 }
 } // namespace
 #ifdef QF_TEST
 NowPlaying testServiceSong(unsigned short port){return localSong(port);}
+NowPlaying testWindowSong(DWORD pid,int source,unsigned paused){
+    static thread_local CaptionCache cache;
+    return windowSong(source,paused,cache,{pid});
+}
 #endif
 NowPlaying windowMetadata(int player,wstring title){
     if((player!=KuGou && player!=QQMusic && player!=CloudMusic) ||
@@ -177,7 +255,9 @@ NowPlaying windowMetadata(int player,wstring title){
         auto suffix=title.rfind(L" - ");
         if(suffix!=wstring::npos && musicClient(title.substr(suffix+3))==player)title.resize(suffix);
     }
-    auto split=title.find(L" - ");
+    // Keep the separator inside "Title - Live - Artist". KuGou puts the
+    // artist first, so the rest of its caption belongs to the track.
+    auto split=player==KuGou?title.find(L" - "):title.rfind(L" - ");
     if(split==wstring::npos)return {};
     auto left=title.substr(0,split),right=title.substr(split+3);
     if(player==KuGou)std::swap(left,right);
@@ -186,10 +266,22 @@ NowPlaying windowMetadata(int player,wstring title){
     return {song,artist};
 }
 int musicClient(wstring app){
-    app=lower(app);
-    if(app.find(L"kugou")!=wstring::npos || app.find(L"酷狗")!=wstring::npos)return KuGou;
-    if(app.find(L"cloudmusic")!=wstring::npos || app.find(L"neteasemusic")!=wstring::npos || app.find(L"网易云音乐")!=wstring::npos)return CloudMusic;
-    if(app.find(L"qqmusic")!=wstring::npos || app.find(L"qq音乐")!=wstring::npos)return QQMusic;
+    app=lower(std::move(app));
+    std::wstring_view id=app;
+    // Desktop AUMIDs may contain a known folder GUID and a relative path.
+    // A folder name or a substring in an unrelated executable is not an ID.
+    auto slash=id.find_last_of(L"\\/");
+    if(slash!=id.npos)id.remove_prefix(slash+1);
+    if(id.ends_with(L".exe"))id.remove_suffix(4);
+    else if(slash!=id.npos)return MusicAuto;
+    else if(auto bang=id.find(L'!');bang!=id.npos){
+        id=id.substr(0,bang);
+        if(auto publisher=id.rfind(L'_');publisher!=id.npos)id=id.substr(0,publisher);
+    }
+    if(id==L"kugou" || id==L"kugoumusic" || id==L"kugou.kugoumusic" || id==L"酷狗" || id==L"酷狗音乐")return KuGou;
+    if(id==L"cloudmusic" || id==L"neteasemusic" || id==L"netease.cloudmusic" ||
+       id==L"com.netease.cloudmusic" || id==L"网易云音乐")return CloudMusic;
+    if(id==L"qqmusic" || id==L"tencent.qqmusic" || id==L"com.tencent.qqmusic" || id==L"qq音乐")return QQMusic;
     return MusicAuto;
 }
 struct SongWatcher::Signal {
@@ -205,8 +297,7 @@ SongWatcher::SongWatcher(int player,unsigned short servicePort):signal(std::make
         try{
             winrt::init_apartment(winrt::apartment_type::multi_threaded);
             Finally release([]{winrt::uninit_apartment();});
-            Sessions sessions{nullptr};
-            MediaEvents events;
+            SongReader music;
             auto notify=[weak=std::weak_ptr<Signal>(state)]{
                 if(auto s=weak.lock()){
                     {std::lock_guard lock(s->guard);++s->activity;}
@@ -218,12 +309,12 @@ SongWatcher::SongWatcher(int player,unsigned short servicePort):signal(std::make
             while(wake.wait(waiting,stop,[&]{return !state->suspended;}) && !stop.stop_requested()){
                 const auto start=state->revision,change=state->activity;
                 waiting.unlock();
-                auto now=player==ServiceMusic?localSong(servicePort):querySong(sessions,player,events,notify);
+                auto now=player==ServiceMusic?localSong(servicePort):music.query(player,notify,stop);
                 waiting.lock();
                 // Discard an in-flight reply if the recording was paused
                 // between sending the query and receiving its result.
                 if(start!=state->revision)continue;
-                state->playing=std::move(now);
+                if(change==state->activity)state->playing=std::move(now);
                 bool event=wake.wait_for(waiting,stop,std::chrono::milliseconds(900),[&]{
                     return start!=state->revision || change!=state->activity;
                 });

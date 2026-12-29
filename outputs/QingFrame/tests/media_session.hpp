@@ -55,5 +55,20 @@ void sessionCheck(){
     until(watcher,{},L"pause hides title");
     publish(L"Test Fixture 3",L"");
     until(watcher,{L"Test Fixture 3",L""},L"resume");
+    watcher.suspend(true);
+    expect(!watcher.current(),L"pausing capture immediately clears the displayed song");
+    publish(L"Hidden A",L"Tester");
+    publish(L"Hidden B",L"Tester");
+    auto hold=clockNow()+260*ms;
+    while(clockNow()<hold){
+        MSG m{};
+        while(PeekMessageW(&m,nullptr,0,0,PM_REMOVE)){TranslateMessage(&m);DispatchMessageW(&m);}
+        expect(!watcher.current(),L"no notification may restore a song while capture is paused");
+        MsgWaitForMultipleObjects(0,nullptr,FALSE,15,QS_ALLINPUT);
+    }
+    watcher.suspend(false);
+    until(watcher,{L"Hidden B",L"Tester"},L"resume capture reads the newest metadata");
+    controls.PlaybackStatus(Playback::Stopped);
+    until(watcher,{},L"stopped session clears title");
     logLine(L"PASS Windows media sessions");
 }

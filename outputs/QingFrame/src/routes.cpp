@@ -49,20 +49,18 @@ AppSource audioIdentity(DWORD pid){
 }
 wstring sourceName(const AppSource& app) {return fs::path(app.path).filename().wstring();}
 wstring processName(DWORD pid){return sourceName(audioIdentity(pid));}
-vector<SoundProgram> soundPrograms(){
+namespace {
+struct ProcessTree {
     std::map<DWORD,DWORD> parents;
-    winrt::handle snap(CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS,0));
-    PROCESSENTRY32W pe{};pe.dwSize=sizeof pe;
-    if(snap && Process32FirstW(snap.get(),&pe))do {
-        parents[pe.th32ProcessID]=pe.th32ParentProcessID;
-    }while(Process32NextW(snap.get(),&pe));
-    auto active=activeAudioPids();
-    vector<DWORD> candidates=active;
-    for(auto& t:windows())candidates.push_back(t.pid);
-    vector<SoundProgram> result;
-    std::set<DWORD> seen;
     std::map<DWORD,AppSource> inspected;
-    auto parentOf=[&](const AppSource& child)->const AppSource*{
+    ProcessTree(){
+        winrt::handle snap(CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS,0));
+        PROCESSENTRY32W pe{};pe.dwSize=sizeof pe;
+        if(snap && Process32FirstW(snap.get(),&pe))do {
+            parents[pe.th32ProcessID]=pe.th32ParentProcessID;
+        }while(Process32NextW(snap.get(),&pe));
+    }
+    const AppSource* parentOf(const AppSource& child){
         auto it=parents.find(child.pid);
         if(it==parents.end() || !it->second || it->second==child.pid)return nullptr;
         auto [entry,fresh]=inspected.try_emplace(it->second);
@@ -70,7 +68,36 @@ vector<SoundProgram> soundPrograms(){
         auto& root=entry->second;
         if(!root.pid || root.born>child.born)return nullptr;
         return &root;
-    };
+    }
+    const AppSource* sameParent(const AppSource& child){
+        auto p=parentOf(child);
+        return p && sameFile(p->path,child.path)?p:nullptr;
+    }
+};
+}
+vector<AppSource> audioWindowParents(const vector<AppSource>& children){
+    if(children.empty())return {};
+    ProcessTree tree;
+    vector<AppSource> result;
+    std::set<DWORD> seen;
+    for(auto& child:children){
+        auto active=audioIdentity(child.pid);
+        if(!active.pid || active.born!=child.born || !sameFile(active.path,child.path))continue;
+        auto p=tree.sameParent(active);
+        for(int depth=0;p && depth<15 && seen.insert(p->pid).second;++depth){
+            result.push_back(*p);
+            p=tree.sameParent(*p);
+        }
+    }
+    return result;
+}
+vector<SoundProgram> soundPrograms(){
+    ProcessTree tree;
+    auto active=activeAudioPids();
+    vector<DWORD> candidates=active;
+    for(auto& t:windows())candidates.push_back(t.pid);
+    vector<SoundProgram> result;
+    std::set<DWORD> seen;
     for(DWORD pid:candidates){
         if(!pid || pid==GetCurrentProcessId())continue;
         auto app=audioIdentity(pid);
@@ -78,8 +105,8 @@ vector<SoundProgram> soundPrograms(){
         // Unify browser renderers under their own executable, never under
         // a shell, service host or a launcher with a different image.
         for(int i=0;i<15;++i){
-            auto root=parentOf(app);
-            if(!root || !sameFile(root->path,app.path))break;
+            auto root=tree.sameParent(app);
+            if(!root)break;
             app=*root;
         }
         if(app.pid==GetCurrentProcessId() || !seen.insert(app.pid).second)continue;
@@ -87,7 +114,7 @@ vector<SoundProgram> soundPrograms(){
         // Windows includes the entire process tree. A launcher and the
         // game it started would otherwise capture the game twice.
         vector<DWORD> lineage;
-        for(auto p=parentOf(app);p && lineage.size()<64;p=parentOf(*p)){
+        for(auto p=tree.parentOf(app);p && lineage.size()<64;p=tree.parentOf(*p)){
             if(std::find(lineage.begin(),lineage.end(),p->pid)!=lineage.end())break;
             lineage.push_back(p->pid);
         }
