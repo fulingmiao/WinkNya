@@ -14,7 +14,7 @@ body:
     attributes:
       label: 软件和版本 · App and version
       description: 从软件打开时会自动填写。The app fills this in when you choose Feedback.
-      placeholder: WinkNya 1.11.0 / WinkNya Live 1.4.0
+      placeholder: WinkNya 1.12.0 / WinkNya Live 1.4.0
   - type: textarea
     id: details
     attributes:

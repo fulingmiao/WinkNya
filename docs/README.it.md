@@ -3,22 +3,22 @@
 </p>
 
 <p align="center">
-  <a href="../README.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a>&nbsp;·&nbsp;<a href="README.fr.md">Français</a><br>
-  <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="README.ru.md">Русский</a> · <strong>Italiano</strong> · <a href="README.id.md">Bahasa&nbsp;Indonesia</a>
+  <a href="../README.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a><br>
+  <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="README.ru.md">Русский</a> · <strong>Italiano</strong> · <a href="README.id.md">Bahasa&nbsp;Indonesia</a>
 </p>
 
 <p align="center">
   <strong>Registrazione dello schermo e interpolazione dei fotogrammi in due app leggere per Windows</strong><br>
-  Una scorciatoia per avviare e fermare · Installazioni separate · Elaborazione sul tuo PC
+  Una scorciatoia per avviare e fermare · Installazioni separate · Video elaborato sul tuo PC
 </p>
 
 <p align="center">
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.msi"><img src="../.github/assets/i18n/it/download-recorder.svg" width="328" alt="Scarica WinkNya · WinkNya 1.11.0 · 3.95 MiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi"><img src="../.github/assets/i18n/it/download-recorder.svg" width="328" alt="Scarica WinkNya · WinkNya 1.12.0 · 4.04 MiB"></a>
   <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi"><img src="../.github/assets/i18n/it/download-live.svg" width="328" alt="Scarica Live · WinkNya Live 1.4.0 · 624 KiB"></a>
 </p>
 
 <p align="center">
-  Windows 10/11 x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.11.0">Note di rilascio</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Invia un commento</a>
+  Windows 10/11 x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-preview.mp4">Demo di 26 s · interfaccia in cinese</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0">Note di rilascio</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Invia un commento</a>
 </p>
 
 **Interfaccia in 12 lingue**
@@ -40,6 +40,20 @@ Seleziona uno schermo, una finestra o un’area. Premi <kbd>Ctrl</kbd>&nbsp;+&nb
 - Apri la lavagna per annotare immagini, PDF, presentazioni PowerPoint o documenti Word. Per impostazione predefinita viene registrata solo la lavagna.
 - Registra a 30 fps e seleziona **60 fps → Interpola ed esporta** per salvare una copia più fluida. L’originale resta intatto. Per un MP4 esistente scegli **Più FPS** nella schermata iniziale.
 
+### 1.12 · Registra il gioco e la chat vocale e mostra il titolo del brano
+
+In **Mixer audio → Sorgenti audio → Solo app scelte** aggiungi solo il gioco e la chat vocale. Attiva **Extra → In ascolto**. Puoi continuare ad ascoltare la musica mentre nel video compare solo il titolo del brano.
+
+<p align="center">
+  <a href="../.github/assets/i18n/it/mixDesk.png"><img src="../.github/assets/i18n/it/mixDesk.png" width="32%" alt="Mixer audio"></a>
+  <a href="../.github/assets/i18n/it/extras.png"><img src="../.github/assets/i18n/it/extras.png" width="32%" alt="Extra"></a>
+  <a href="../.github/assets/i18n/it/pet.png"><img src="../.github/assets/i18n/it/pet.png" width="32%" alt="Gatto alla tastiera"></a>
+</p>
+
+- **Mixer audio** Regola il volume di un massimo di quattro app separatamente oppure escludine una. La cattura per app richiede Windows build 20348 o successiva. Il mix viene salvato in una traccia stereo.
+- **Gatto alla tastiera** Scegli il gatto integrato o una finestra aperta di BongoCat. Personalizza otto tasti e le relative etichette.
+- **Titoli IA** La funzione è disattivata per impostazione predefinita. Quando generi il titolo, il servizio scelto riceve solo il testo che digiti. Il video, i titoli dei brani e i tasti premuti restano sul PC.
+
 ## <img src="../.github/assets/live.svg" width="28" align="absmiddle" alt=""> WinkNya Live · Giochi e video più fluidi in tempo reale
 
 Se il gioco gira a 30 fps su un monitor a 60 Hz, prova **Fattore fisso → 2× → Auto**. Torna al gioco in finestra o senza bordi e premi <kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Alt</kbd>&nbsp;+&nbsp;<kbd>G</kbd> per attivare o disattivare Live. I fotogrammi aggiuntivi compaiono sullo schermo senza salvare un video.
@@ -53,7 +67,7 @@ Se il gioco gira a 30 fps su un monitor a 60 Hz, prova **Fattore fisso → 2× �
 
 | Windows x64 · MSI | Note di rilascio · Verifica |
 | --- | --- |
-| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.msi) · 3.95 MiB | [1.11.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.11.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.sha256) |
+| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi) · 4.04 MiB | [1.12.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
 I pacchetti non sono firmati. Prima di installarli confronta l’hash SHA-256 con quello indicato nel file di verifica.
@@ -78,9 +92,9 @@ Il programma di installazione è in cinese semplificato. Seleziona **安装** (I
 
 L’archivio completo include i sorgenti di cinque dipendenze multimediali. Le guide alla compilazione e i resoconti dettagliati dei test sono in cinese.
 
-[WinkNya-1.11.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-source.sha256)
+[WinkNya-1.12.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.sha256)
 
-- **WinkNya 1.11.0** · [Compilazione](../outputs/QingFrame/README.md#编译和打包) · [Test](../outputs/QingFrame/docs/测试记录.md)
+- **WinkNya 1.12.0** · [Compilazione](../outputs/QingFrame/README.md#编译和打包) · [Test](../outputs/QingFrame/docs/测试记录.md)
 - **WinkNya Live 1.4.0** · [Compilazione](../outputs/FrayvuLive/README.md#构建与测试) · [Test](../outputs/FrayvuLive/docs/验证记录.md)
 
 [Guida all’uso (简体中文)](../outputs/使用说明.md) · [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases)
@@ -89,7 +103,7 @@ L’archivio completo include i sorgenti di cinque dipendenze multimediali. Le g
 
 ## Invia un commento
 
-[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.11.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [Leggi le segnalazioni](https://github.com/fulingmiao/WinkNya/issues)
+[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.12.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [Leggi le segnalazioni](https://github.com/fulingmiao/WinkNya/issues)
 
 Scegli **Feedback** in una delle app per aprire GitHub con il nome del prodotto e la versione già compilati. **Le segnalazioni sono pubbliche.** Nascondi i dati privati nelle schermate che condividi. WinkNya non allega automaticamente registrazioni, log, progetti o informazioni sul dispositivo.
 

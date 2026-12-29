@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="../README.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <strong>한국어</strong>&nbsp;·&nbsp;<a href="README.fr.md">Français</a><br>
-  <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.it.md">Italiano</a> · <a href="README.id.md">Bahasa&nbsp;Indonesia</a>
+  <a href="../README.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a><br>
+  <strong>한국어</strong> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.it.md">Italiano</a> · <a href="README.id.md">Bahasa&nbsp;Indonesia</a>
 </p>
 
 <p align="center">
@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.msi"><img src="../.github/assets/i18n/ko/download-recorder.svg" width="328" alt="녹화 앱 다운로드 · WinkNya 1.11.0 · 3.95 MiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi"><img src="../.github/assets/i18n/ko/download-recorder.svg" width="328" alt="녹화 앱 다운로드 · WinkNya 1.12.0 · 4.04 MiB"></a>
   <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi"><img src="../.github/assets/i18n/ko/download-live.svg" width="328" alt="Live 다운로드 · WinkNya Live 1.4.0 · 624 KiB"></a>
 </p>
 
 <p align="center">
-  Windows 10/11 x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.11.0">변경 내용</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">의견 보내기</a>
+  Windows 10/11 x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-preview.mp4">26초 시연 · 중국어 UI</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0">변경 내용</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">의견 보내기</a>
 </p>
 
 **12개 언어 지원**
@@ -40,6 +40,20 @@
 - 화이트보드에 이미지, PDF, PowerPoint, Word 문서를 가져와 페이지별로 필기하세요. 기본 설정에서는 화이트보드만 녹화됩니다.
 - 30fps로 녹화한 뒤 **60fps → 보간 후 내보내기**를 선택하면 원본을 유지하면서 부드러운 사본을 저장합니다. 기존 MP4는 홈의 **프레임 보간**에서 열 수 있습니다.
 
+### 1.12 · 게임 소리와 음성 채팅을 녹음하고 음악은 곡명만 표시하기
+
+**녹음 믹서 → 녹음 범위 → 선택한 앱만** 에서 게임과 음성 채팅 앱만 추가한 뒤 **추가 기능 → 지금 재생 중** 을 켜세요. 음악을 들으면서 녹화해도 영상에는 노래 소리 없이 곡명만 나옵니다.
+
+<p align="center">
+  <a href="../.github/assets/i18n/ko/mixDesk.png"><img src="../.github/assets/i18n/ko/mixDesk.png" width="32%" alt="녹음 믹서"></a>
+  <a href="../.github/assets/i18n/ko/extras.png"><img src="../.github/assets/i18n/ko/extras.png" width="32%" alt="추가 기능"></a>
+  <a href="../.github/assets/i18n/ko/pet.png"><img src="../.github/assets/i18n/ko/pet.png" width="32%" alt="키보드 고양이"></a>
+</p>
+
+- **녹음 믹서** 앱을 최대 4개까지 골라 각각 음량을 조절하거나 앱 하나를 제외할 수 있습니다. 앱별 녹음에는 Windows 빌드 20348 이상이 필요하며 소리는 하나의 스테레오 트랙으로 저장됩니다.
+- **키보드 고양이** 내장 고양이나 실행 중인 BongoCat 창을 선택하고 키 8개와 표시 이름을 지정하세요.
+- **AI 제목** 기본값은 꺼짐입니다. 생성 버튼을 누르면 직접 입력한 글만 선택한 서비스로 보냅니다. 녹화 영상, 곡명, 키 입력은 전송하지 않습니다.
+
 ## <img src="../.github/assets/live.svg" width="28" align="absmiddle" alt=""> WinkNya Live · 게임과 동영상을 실시간으로 부드럽게
 
 60Hz 모니터에서 게임이 30fps로 실행된다면 **고정 배율 → 2× → 자동**을 선택해 보세요. 창 모드 또는 테두리 없는 창 모드의 게임으로 돌아간 뒤 <kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Alt</kbd>&nbsp;+&nbsp;<kbd>G</kbd>로 시작하거나 중지하세요. Live는 보간한 화면을 표시하며 동영상을 저장하지 않습니다.
@@ -53,7 +67,7 @@ Windows 10 버전 2004 이상 또는 Windows 11 x64, Windows Graphics Capture �
 
 | Windows x64 · MSI | 변경 내용 · 체크섬 |
 | --- | --- |
-| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.msi) · 3.95 MiB | [1.11.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.11.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.sha256) |
+| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi) · 4.04 MiB | [1.12.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
 설치 파일은 디지털 서명이 없습니다. 설치 전에 SHA-256 값을 아래 체크섬과 비교하세요.
@@ -78,9 +92,9 @@ Windows 10 버전 2004 이상 또는 Windows 11 x64, Windows Graphics Capture �
 
 전체 소스에는 미디어 관련 의존성 5개의 소스 코드가 포함됩니다. 빌드 안내와 세부 테스트 기록은 중국어로 제공됩니다.
 
-[WinkNya-1.11.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-source.sha256)
+[WinkNya-1.12.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.sha256)
 
-- **WinkNya 1.11.0** · [빌드](../outputs/QingFrame/README.md#编译和打包) · [테스트](../outputs/QingFrame/docs/测试记录.md)
+- **WinkNya 1.12.0** · [빌드](../outputs/QingFrame/README.md#编译和打包) · [테스트](../outputs/QingFrame/docs/测试记录.md)
 - **WinkNya Live 1.4.0** · [빌드](../outputs/FrayvuLive/README.md#构建与测试) · [테스트](../outputs/FrayvuLive/docs/验证记录.md)
 
 [사용 설명서 (简体中文)](../outputs/使用说明.md) · [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases)
@@ -89,7 +103,7 @@ Windows 10 버전 2004 이상 또는 Windows 11 x64, Windows Graphics Capture �
 
 ## 의견 보내기
 
-[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.11.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [기존 이슈](https://github.com/fulingmiao/WinkNya/issues)
+[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.12.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [기존 이슈](https://github.com/fulingmiao/WinkNya/issues)
 
 두 앱의 **의견 보내기** 버튼으로 제품명과 버전이 입력된 GitHub 양식을 엽니다. **등록한 내용은 공개됩니다.** 스크린샷을 올리기 전 개인 정보를 가려 주세요. 녹화, 로그, 프로젝트, 장치 정보는 자동으로 첨부되지 않습니다.
 

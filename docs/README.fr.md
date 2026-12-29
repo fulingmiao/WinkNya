@@ -3,22 +3,22 @@
 </p>
 
 <p align="center">
-  <a href="../README.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a>&nbsp;·&nbsp;<strong>Français</strong><br>
-  <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.it.md">Italiano</a> · <a href="README.id.md">Bahasa&nbsp;Indonesia</a>
+  <a href="../README.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a><br>
+  <a href="README.ko.md">한국어</a> · <strong>Français</strong> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.it.md">Italiano</a> · <a href="README.id.md">Bahasa&nbsp;Indonesia</a>
 </p>
 
 <p align="center">
   <strong>Deux outils légers pour enregistrer son écran et fluidifier ses vidéos sous Windows</strong><br>
-  Un raccourci pour démarrer ou arrêter · Installation à la carte · Traitement sur votre PC
+  Un raccourci pour démarrer ou arrêter · Installation à la carte · Traitement vidéo sur votre PC
 </p>
 
 <p align="center">
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.msi"><img src="../.github/assets/i18n/fr/download-recorder.svg" width="328" alt="Obtenir WinkNya · WinkNya 1.11.0 · 3.95 MiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi"><img src="../.github/assets/i18n/fr/download-recorder.svg" width="328" alt="Obtenir WinkNya · WinkNya 1.12.0 · 4.04 MiB"></a>
   <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi"><img src="../.github/assets/i18n/fr/download-live.svg" width="328" alt="Télécharger Live · WinkNya Live 1.4.0 · 624 KiB"></a>
 </p>
 
 <p align="center">
-  Windows 10/11 x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.11.0">Notes de version</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Donner votre avis</a>
+  Windows 10/11 x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-preview.mp4">Démo de 26 s · interface en chinois</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0">Notes de version</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Donner votre avis</a>
 </p>
 
 **12 langues d’interface**
@@ -40,6 +40,20 @@ Sélectionnez un écran, une fenêtre ou une zone. Appuyez sur <kbd>Ctrl</kbd>&n
 - Importez des images, PDF ou documents PowerPoint et Word sur le tableau blanc pour les annoter page par page. Par défaut, seul le tableau est enregistré.
 - Enregistrez à 30 i/s puis choisissez **60 i/s → Interpoler et exporter**. L’original est conservé. Pour un MP4 existant, ouvrez **Fluidifier** depuis l’accueil.
 
+### 1.12 · Enregistrer le jeu et le chat vocal en affichant le titre du morceau
+
+Dans **Mixeur audio → Sources audio → Applis choisies**, ajoutez uniquement le jeu et le chat vocal. Activez **Extras → En lecture**. Vous continuez à écouter la musique et seul le titre apparaît dans la vidéo.
+
+<p align="center">
+  <a href="../.github/assets/i18n/fr/mixDesk.png"><img src="../.github/assets/i18n/fr/mixDesk.png" width="32%" alt="Mixeur audio"></a>
+  <a href="../.github/assets/i18n/fr/extras.png"><img src="../.github/assets/i18n/fr/extras.png" width="32%" alt="Extras"></a>
+  <a href="../.github/assets/i18n/fr/pet.png"><img src="../.github/assets/i18n/fr/pet.png" width="32%" alt="Chat au clavier"></a>
+</p>
+
+- **Mixeur audio** Réglez séparément le volume de quatre applications au maximum ou excluez-en une. La capture par application exige Windows build 20348 ou ultérieur. Le mixage produit une piste stéréo.
+- **Chat au clavier** Choisissez le chat intégré ou une fenêtre BongoCat ouverte. Personnalisez huit touches et leurs libellés.
+- **Titres IA** Option désactivée par défaut. À votre demande, seul le texte saisi est envoyé au service choisi. La vidéo, le titre du morceau et les touches restent sur votre PC.
+
 ## <img src="../.github/assets/live.svg" width="28" align="absmiddle" alt=""> WinkNya Live · Jeux et vidéos plus fluides en temps réel
 
 Pour un jeu à 30 i/s sur un écran de 60 Hz, essayez **Facteur fixe → 2× → Auto**. Revenez au jeu en mode fenêtré ou sans bordure et appuyez sur <kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Alt</kbd>&nbsp;+&nbsp;<kbd>G</kbd> pour activer ou arrêter Live. Les images intermédiaires sont affichées sans enregistrer de vidéo.
@@ -53,7 +67,7 @@ Windows 10 version 2004 ou ultérieure ou Windows 11 en x64, Windows Graphics Ca
 
 | Windows x64 · MSI | Notes de version · Empreinte |
 | --- | --- |
-| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.msi) · 3.95 MiB | [1.11.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.11.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.sha256) |
+| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi) · 4.04 MiB | [1.12.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
 Les fichiers MSI ne sont pas signés. Comparez leur empreinte SHA-256 à celle indiquée avant l’installation.
@@ -78,9 +92,9 @@ L’assistant est en chinois simplifié. Cliquez sur **安装** (Installer), pui
 
 L’archive complète contient aussi le code des cinq dépendances multimédias. Les guides de compilation et les rapports détaillés sont en chinois.
 
-[WinkNya-1.11.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-source.sha256)
+[WinkNya-1.12.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.sha256)
 
-- **WinkNya 1.11.0** · [Compilation](../outputs/QingFrame/README.md#编译和打包) · [Tests](../outputs/QingFrame/docs/测试记录.md)
+- **WinkNya 1.12.0** · [Compilation](../outputs/QingFrame/README.md#编译和打包) · [Tests](../outputs/QingFrame/docs/测试记录.md)
 - **WinkNya Live 1.4.0** · [Compilation](../outputs/FrayvuLive/README.md#构建与测试) · [Tests](../outputs/FrayvuLive/docs/验证记录.md)
 
 [Guide (简体中文)](../outputs/使用说明.md) · [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases)
@@ -89,7 +103,7 @@ L’archive complète contient aussi le code des cinq dépendances multimédias.
 
 ## Donner votre avis
 
-[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.11.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [Voir les tickets](https://github.com/fulingmiao/WinkNya/issues)
+[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.12.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [Voir les tickets](https://github.com/fulingmiao/WinkNya/issues)
 
 Cliquez sur **Vos avis** pour ouvrir GitHub avec le produit et sa version déjà renseignés. **Les publications sont publiques.** Masquez les informations privées sur vos captures. Aucun enregistrement, journal, projet ou détail matériel n’est joint automatiquement.
 

@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="../README.md">简体中文</a> · <strong>繁體中文</strong> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a>&nbsp;·&nbsp;<a href="README.fr.md">Français</a><br>
-  <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.it.md">Italiano</a> · <a href="README.id.md">Bahasa&nbsp;Indonesia</a>
+  <a href="../README.md">简体中文</a> · <strong>繁體中文</strong> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a><br>
+  <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.it.md">Italiano</a> · <a href="README.id.md">Bahasa&nbsp;Indonesia</a>
 </p>
 
 <p align="center">
@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.msi"><img src="../.github/assets/i18n/zh-TW/download-recorder.svg" width="328" alt="下載錄影版 · WinkNya 1.11.0 · 3.95 MiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi"><img src="../.github/assets/i18n/zh-TW/download-recorder.svg" width="328" alt="下載錄影版 · WinkNya 1.12.0 · 4.04 MiB"></a>
   <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi"><img src="../.github/assets/i18n/zh-TW/download-live.svg" width="328" alt="下載即時補幀版 · WinkNya Live 1.4.0 · 624 KiB"></a>
 </p>
 
 <p align="center">
-  Windows 10/11 x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.11.0">更新說明</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">提供意見</a>
+  Windows 10/11 x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-preview.mp4">26 秒操作示範</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0">更新說明</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">提供意見</a>
 </p>
 
 **12 種介面語言**
@@ -40,6 +40,20 @@
 - 白板可以匯入圖片、PDF、PowerPoint 或 Word，逐頁書寫及註解。預設只錄白板，其他視窗不會入鏡。
 - 先用 30 fps 錄影，再選 **60 fps → 補幀並匯出** 另存副本，原始影片會保留。也可以從首頁的「補幀」匯入已有的 MP4。
 
+### 1.12 · 錄下遊戲和語音，畫面上只顯示歌名
+
+在 **錄製混音台 → 錄製範圍 → 只錄選取的應用程式** 加入遊戲和語音聊天程式，接著開啟 **更多功能 → 正在播放**。你可以一邊聽歌一邊錄影，成品只會收錄所選程式和已開啟的麥克風。
+
+<p align="center">
+  <a href="../.github/assets/i18n/zh-TW/mixDesk.png"><img src="../.github/assets/i18n/zh-TW/mixDesk.png" width="32%" alt="錄製混音台"></a>
+  <a href="../.github/assets/i18n/zh-TW/extras.png"><img src="../.github/assets/i18n/zh-TW/extras.png" width="32%" alt="更多功能"></a>
+  <a href="../.github/assets/i18n/zh-TW/pet.png"><img src="../.github/assets/i18n/zh-TW/pet.png" width="32%" alt="鍵盤小貓"></a>
+</p>
+
+- **錄製混音台**　可分別調整最多 4 個程式的錄音音量，或排除 1 個程式。依程式錄音需 Windows 組建 20348 以上，輸出為一條立體聲音軌。
+- **鍵盤小貓**　可用內建小貓或已開啟的 BongoCat 視窗，自訂 8 個按鍵和標籤。
+- **AI 標題**　預設關閉。按下產生標題時，只有手動輸入的文字會傳送給你指定的服務。影片、歌名和按鍵都不會傳送。
+
 ## <img src="../.github/assets/live.svg" width="28" align="absmiddle" alt=""> WinkNya Live · 遊戲與影片即時補幀
 
 遊戲穩定在 30 fps，螢幕更新率是 60 Hz？試試 **固定倍數 → 2× → 自動**。切回視窗化或無邊框遊戲，按 <kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Alt</kbd>&nbsp;+&nbsp;<kbd>G</kbd> 啟停。Live 只在螢幕上顯示補幀結果，不會儲存影片。
@@ -53,7 +67,7 @@
 
 | Windows x64 · MSI | 更新說明 · 檔案驗證 |
 | --- | --- |
-| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.msi) · 3.95 MiB | [1.11.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.11.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.sha256) |
+| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi) · 4.04 MiB | [1.12.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
 安裝程式尚未加上數位簽章，安裝前可比對下方的 SHA-256 雜湊值。
@@ -78,9 +92,9 @@
 
 完整原始碼封裝包含五份媒體相依套件的原始碼。編譯指南和詳細測試紀錄以簡體中文撰寫。
 
-[WinkNya-1.11.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-source.sha256)
+[WinkNya-1.12.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.sha256)
 
-- **WinkNya 1.11.0** · [編譯](../outputs/QingFrame/README.md#编译和打包) · [測試](../outputs/QingFrame/docs/测试记录.md)
+- **WinkNya 1.12.0** · [編譯](../outputs/QingFrame/README.md#编译和打包) · [測試](../outputs/QingFrame/docs/测试记录.md)
 - **WinkNya Live 1.4.0** · [編譯](../outputs/FrayvuLive/README.md#构建与测试) · [測試](../outputs/FrayvuLive/docs/验证记录.md)
 
 [使用指南 (简体中文)](../outputs/使用说明.md) · [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases)
@@ -89,7 +103,7 @@
 
 ## 提供意見
 
-[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.11.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [查看已有問題](https://github.com/fulingmiao/WinkNya/issues)
+[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.12.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [查看已有問題](https://github.com/fulingmiao/WinkNya/issues)
 
 在程式中選「意見回饋」，即可開啟已填入產品名稱與版本的 GitHub 表單。**送出後內容會公開。** 分享截圖前請先遮住私人資訊。程式不會自動上傳錄影檔、記錄檔、專案或裝置資訊。
 

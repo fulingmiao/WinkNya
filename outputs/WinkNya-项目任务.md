@@ -4,14 +4,14 @@
 
 ## 从哪里接着做
 
-录屏版 1.12.0 已在本地构建，安装包为 `WinkNya-1.12.0-x64.msi`，交互预览为 `WinkNya-1.12.0-交互预览.mp4`。下表列出已公开发布的版本。发布新版时同步调整 [feedback.hpp](FrayvuLive/src/feedback.hpp) 中的下载版本、各语言首页和下载链接。Live 版本不变。
+录屏版已更新至 [1.12.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0)，新增应用混音、歌名、键盘小猫、自定义按键和可选 AI 标题。可下载[交互预览](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-preview.mp4)。Live 仍为 1.4.0。
 
 | 工具 | 公开版本 | 开发与验证 | Windows x64 安装包 |
 | --- | --- | --- | --- |
-| WinkNya 录屏和剪辑 | `v1.11.0` | [构建方法](QingFrame/README.md) · [测试记录](QingFrame/docs/测试记录.md) | [WinkNya-1.11.0-x64.msi](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.msi) |
+| WinkNya 录屏和剪辑 | `v1.12.0` | [构建方法](QingFrame/README.md) · [测试记录](QingFrame/docs/测试记录.md) | [WinkNya-1.12.0-x64.msi](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi) |
 | WinkNya Live 实时补帧 | `live-v1.4.0` | [构建方法](FrayvuLive/README.md) · [测试记录](FrayvuLive/docs/验证记录.md) | [WinkNyaLive-1.4.0-x64.msi](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) |
 
-多语言版的源码与界面更新见 [GitHub 主分支](https://github.com/fulingmiao/WinkNya/tree/main)。仓库和反馈均为公开。发布目录的 `WinkNya-版本历史-v1.11.0.bundle` 可还原 Git 历史，[WinkNya-1.11.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-source.zip) 包含编解码依赖源码。两个安装包和对应的校验文件已通过 [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases) 发布。原始录屏、工程和 Git 备份仅保存在本机。
+最新版的源码与界面更新见 [GitHub 主分支](https://github.com/fulingmiao/WinkNya/tree/main)。仓库和反馈均为公开。发布目录的 `WinkNya-版本历史-v1.12.0.bundle` 可还原 Git 历史，[WinkNya-1.12.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.zip) 包含编解码依赖源码。两个安装包和对应的校验文件已通过 [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases) 发布。原始录屏、工程和 Git 备份仅保存在本机。
 
 ## 用户确认的方向
 
@@ -38,7 +38,7 @@
 
 1. **画面边缘与彩色细节**　复查快速甩镜片段 `syn_snap` 与游戏实录 `mi00` 约 3.67 秒。后者紫色细节在横纵各 5 像素容差下覆盖率达到 86.7%，仍有偏移和多余色块。保留真实中间帧作为参考。
 2. **动画与游戏回归**　录屏版 1.8 已完成 15 组功能测试和 4,758 个时刻的画质对照。动画组平均亮度误差从 5.322 升至 5.332，部分高运动游戏画面也有退步。使用[逐片段结果](QingFrame/docs/补帧回归-1.8.0.csv)定位样本，分开比较 2 倍与 4 倍。两款软件各有验证记录，分别对照。
-3. **兼容性**　录屏版在本机已验证安装包解包和启动、编码回读及跨编码导出。第二台实体电脑上的安装与升级、AV1 硬件编码、真实麦克风与摄像头仍需验证。当前 MSI 未签名。
+3. **兼容性**　录屏版在本机已验证从 1.11.0 升级、启动、编码回读及跨编码导出。第二台实体电脑上的安装与升级、AV1 硬件编码、真实麦克风与摄像头仍需验证。当前 MSI 未签名。
 4. **第三方联测**　已通过 Windows 真实媒体会话和本机模拟 HTTP 测试。酷狗、网易云、QQ 音乐、Now Playing Service、BongoCat 实际客户端及用户指定的远程 AI 服务仍需分别验证。
 
 原始私人录屏和动画素材保留在本机。此清单只记录测试代号与结果。

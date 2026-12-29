@@ -3,22 +3,22 @@
 </p>
 
 <p align="center">
-  <a href="../README.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a>&nbsp;·&nbsp;<a href="README.fr.md">Français</a><br>
-  <strong>Deutsch</strong> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.it.md">Italiano</a> · <a href="README.id.md">Bahasa&nbsp;Indonesia</a>
+  <a href="../README.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a><br>
+  <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <strong>Deutsch</strong> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.it.md">Italiano</a> · <a href="README.id.md">Bahasa&nbsp;Indonesia</a>
 </p>
 
 <p align="center">
   <strong>Schlanke Windows-Apps für Bildschirmaufnahmen und Zwischenbildberechnung</strong><br>
-  Start und Stopp per Tastenkürzel · Einzeln installierbar · Verarbeitung auf dem eigenen PC
+  Start und Stopp per Tastenkürzel · Einzeln installierbar · Videoverarbeitung auf dem eigenen PC
 </p>
 
 <p align="center">
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.msi"><img src="../.github/assets/i18n/de/download-recorder.svg" width="328" alt="Rekorder laden · WinkNya 1.11.0 · 3.95 MiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi"><img src="../.github/assets/i18n/de/download-recorder.svg" width="328" alt="Rekorder laden · WinkNya 1.12.0 · 4.04 MiB"></a>
   <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi"><img src="../.github/assets/i18n/de/download-live.svg" width="328" alt="Live laden · WinkNya Live 1.4.0 · 624 KiB"></a>
 </p>
 
 <p align="center">
-  Windows 10/11 x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.11.0">Änderungen</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Rückmeldung geben</a>
+  Windows 10/11 x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-preview.mp4">26 s Demo · chinesische Oberfläche</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0">Änderungen</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Rückmeldung geben</a>
 </p>
 
 **12 Sprachen zur Auswahl**
@@ -40,6 +40,20 @@ Bildschirm, Fenster oder Bereich auswählen und mit <kbd>Ctrl</kbd>&nbsp;+&nbsp;
 - Bilder, PDF-, PowerPoint- und Word-Dateien ins Whiteboard laden und Seite für Seite kommentieren. Standardmäßig wird nur das Whiteboard aufgenommen.
 - Mit 30 fps aufnehmen und über **60 fps → Interpolieren & exportieren** eine flüssigere Kopie speichern. Das Original bleibt erhalten. Vorhandene MP4-Dateien lassen sich im Hauptfenster über **FPS erhöhen** öffnen.
 
+### 1.12 · Spiel und Sprachchat aufnehmen, Musiktitel einblenden
+
+Füge unter **Aufnahmemixer → Tonquellen → Nur Auswahl** nur das Spiel und den Sprachchat hinzu. Aktiviere dann **Extras → Aktueller Titel**. Du hörst weiter Musik, im Video erscheint nur der Titel.
+
+<p align="center">
+  <a href="../.github/assets/i18n/de/mixDesk.png"><img src="../.github/assets/i18n/de/mixDesk.png" width="32%" alt="Aufnahmemixer"></a>
+  <a href="../.github/assets/i18n/de/extras.png"><img src="../.github/assets/i18n/de/extras.png" width="32%" alt="Extras"></a>
+  <a href="../.github/assets/i18n/de/pet.png"><img src="../.github/assets/i18n/de/pet.png" width="32%" alt="Tastaturkatze"></a>
+</p>
+
+- **Aufnahmemixer** Regle die Lautstärke von bis zu vier Apps einzeln oder schließe eine App aus. Die Aufnahme pro App erfordert Windows ab Build 20348. Alle Tonquellen werden zu einer Stereospur gemischt.
+- **Tastaturkatze** Wähle die integrierte Katze oder ein geöffnetes BongoCat-Fenster. Acht Tasten und ihre Beschriftungen lassen sich anpassen.
+- **KI-Titel** Standardmäßig deaktiviert. Erst beim Generieren wird der eingegebene Text an den gewählten Dienst gesendet. Video, Musiktitel und Tasten bleiben auf deinem PC.
+
 ## <img src="../.github/assets/live.svg" width="28" align="absmiddle" alt=""> WinkNya Live · Flüssigere Spiele und Videos in Echtzeit
 
 Bei 30 fps auf einem 60-Hz-Monitor empfiehlt sich **Fester Faktor → 2× → Auto**. Zum Spiel im Fenster- oder randlosen Modus zurückkehren und Live mit <kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Alt</kbd>&nbsp;+&nbsp;<kbd>G</kbd> ein- oder ausschalten. Live zeigt die Zwischenbilder an, ohne ein Video zu speichern.
@@ -53,7 +67,7 @@ Erforderlich sind Windows 10 ab Version 2004 oder Windows 11 (x64), Windows Grap
 
 | Windows x64 · MSI | Änderungen · Prüfsumme |
 | --- | --- |
-| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.msi) · 3.95 MiB | [1.11.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.11.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.sha256) |
+| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi) · 4.04 MiB | [1.12.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
 Die Installationsdateien haben keine digitale Signatur. Vor der Installation den SHA-256-Wert mit der verlinkten Prüfsumme vergleichen.
@@ -78,9 +92,9 @@ Die Installationshilfe ist auf vereinfachtem Chinesisch. Erst **安装** (Instal
 
 Das vollständige Archiv enthält den Quellcode der fünf Medienabhängigkeiten. Die Anleitungen zum Kompilieren und die ausführlichen Testberichte sind auf Chinesisch.
 
-[WinkNya-1.11.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-source.sha256)
+[WinkNya-1.12.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.sha256)
 
-- **WinkNya 1.11.0** · [Kompilieren](../outputs/QingFrame/README.md#编译和打包) · [Tests](../outputs/QingFrame/docs/测试记录.md)
+- **WinkNya 1.12.0** · [Kompilieren](../outputs/QingFrame/README.md#编译和打包) · [Tests](../outputs/QingFrame/docs/测试记录.md)
 - **WinkNya Live 1.4.0** · [Kompilieren](../outputs/FrayvuLive/README.md#构建与测试) · [Tests](../outputs/FrayvuLive/docs/验证记录.md)
 
 [Anleitung (简体中文)](../outputs/使用说明.md) · [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases)
@@ -89,7 +103,7 @@ Das vollständige Archiv enthält den Quellcode der fünf Medienabhängigkeiten.
 
 ## Rückmeldung geben
 
-[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.11.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [Bisherige Meldungen](https://github.com/fulingmiao/WinkNya/issues)
+[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.12.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [Bisherige Meldungen](https://github.com/fulingmiao/WinkNya/issues)
 
 **Feedback** öffnet GitHub mit vorausgefülltem Produkt und Versionsstand. **Beiträge sind öffentlich.** Private Details vor dem Hochladen unkenntlich machen. Aufnahmen, Protokolle, Projekte oder Geräteinformationen werden nicht automatisch angehängt.
 

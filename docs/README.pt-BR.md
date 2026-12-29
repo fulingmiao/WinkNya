@@ -3,22 +3,22 @@
 </p>
 
 <p align="center">
-  <a href="../README.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a>&nbsp;·&nbsp;<a href="README.fr.md">Français</a><br>
-  <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <strong>Português&nbsp;(Brasil)</strong> · <a href="README.ru.md">Русский</a> · <a href="README.it.md">Italiano</a> · <a href="README.id.md">Bahasa&nbsp;Indonesia</a>
+  <a href="../README.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a><br>
+  <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <strong>Português&nbsp;(Brasil)</strong> · <a href="README.ru.md">Русский</a> · <a href="README.it.md">Italiano</a> · <a href="README.id.md">Bahasa&nbsp;Indonesia</a>
 </p>
 
 <p align="center">
   <strong>Gravação de tela e interpolação de quadros em dois aplicativos leves para Windows</strong><br>
-  Um atalho para iniciar e parar · Instale só o que precisar · Processamento no seu PC
+  Um atalho para iniciar e parar · Instale só o que precisar · Vídeo processado no seu PC
 </p>
 
 <p align="center">
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.msi"><img src="../.github/assets/i18n/pt-BR/download-recorder.svg" width="328" alt="Baixar gravador · WinkNya 1.11.0 · 3.95 MiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi"><img src="../.github/assets/i18n/pt-BR/download-recorder.svg" width="328" alt="Baixar gravador · WinkNya 1.12.0 · 4.04 MiB"></a>
   <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi"><img src="../.github/assets/i18n/pt-BR/download-live.svg" width="328" alt="Baixar Live · WinkNya Live 1.4.0 · 624 KiB"></a>
 </p>
 
 <p align="center">
-  Windows 10/11 x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.11.0">Novidades</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Enviar comentários</a>
+  Windows 10/11 x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-preview.mp4">Demonstração de 26 s · interface em chinês</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0">Novidades</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Enviar comentários</a>
 </p>
 
 **Interface em 12 idiomas**
@@ -40,6 +40,20 @@ Escolha uma tela, janela ou área e use <kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Alt</kb
 - Importe imagens, PDF e arquivos do PowerPoint ou Word no quadro branco para fazer anotações página por página. Por padrão, só o quadro é gravado.
 - Grave a 30 fps e selecione **60 fps → Interpolar e exportar** para salvar uma cópia mais fluida sem alterar o original. Para abrir um MP4 existente, use **Mais FPS** na tela inicial.
 
+### 1.12 · Grave o jogo e o chat de voz e exiba o nome da música
+
+Em **Mesa de som → Fontes de áudio → Só apps escolhidos**, adicione apenas o jogo e o chat de voz. Ative **Extras → Tocando agora**. Você continua ouvindo música e só o nome da faixa aparece no vídeo.
+
+<p align="center">
+  <a href="../.github/assets/i18n/pt-BR/mixDesk.png"><img src="../.github/assets/i18n/pt-BR/mixDesk.png" width="32%" alt="Mesa de som"></a>
+  <a href="../.github/assets/i18n/pt-BR/extras.png"><img src="../.github/assets/i18n/pt-BR/extras.png" width="32%" alt="Extras"></a>
+  <a href="../.github/assets/i18n/pt-BR/pet.png"><img src="../.github/assets/i18n/pt-BR/pet.png" width="32%" alt="Gato tecladista"></a>
+</p>
+
+- **Mesa de som** Ajuste o volume de até quatro apps individualmente ou exclua um app. A captura por aplicativo exige Windows com compilação 20348 ou superior. A mixagem gera uma faixa estéreo.
+- **Gato tecladista** Use o gato integrado ou uma janela aberta do BongoCat. Personalize oito teclas e seus rótulos.
+- **Títulos com IA** A opção vem desativada. Ao gerar um título, apenas o texto digitado é enviado ao serviço escolhido. O vídeo, o nome da música e as teclas ficam no seu PC.
+
 ## <img src="../.github/assets/live.svg" width="28" align="absmiddle" alt=""> WinkNya Live · Jogos e vídeos mais fluidos em tempo real
 
 Para um jogo a 30 fps em um monitor de 60 Hz, experimente **Fator fixo → 2× → Auto**. Volte ao jogo no modo janela ou sem bordas e pressione <kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Alt</kbd>&nbsp;+&nbsp;<kbd>G</kbd> para iniciar ou parar o Live. Ele exibe os quadros extras sem salvar o vídeo.
@@ -53,7 +67,7 @@ Requer Windows 10 versão 2004 ou posterior ou Windows 11 de 64 bits, Windows Gr
 
 | Windows x64 · MSI | Novidades · Verificação |
 | --- | --- |
-| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.msi) · 3.95 MiB | [1.11.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.11.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-x64.sha256) |
+| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.msi) · 4.04 MiB | [1.12.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.12.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
 Os instaladores não têm assinatura digital. Antes de instalar, compare o valor SHA-256 com a soma de verificação disponível abaixo.
@@ -78,9 +92,9 @@ O instalador está em chinês simplificado. Clique em **安装** (Instalar) e de
 
 O pacote completo inclui o código das cinco dependências de mídia. Os guias de compilação e os relatórios detalhados de testes estão em chinês.
 
-[WinkNya-1.11.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.11.0/WinkNya-1.11.0-source.sha256)
+[WinkNya-1.12.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.12.0/WinkNya-1.12.0-source.sha256)
 
-- **WinkNya 1.11.0** · [Compilação](../outputs/QingFrame/README.md#编译和打包) · [Testes](../outputs/QingFrame/docs/测试记录.md)
+- **WinkNya 1.12.0** · [Compilação](../outputs/QingFrame/README.md#编译和打包) · [Testes](../outputs/QingFrame/docs/测试记录.md)
 - **WinkNya Live 1.4.0** · [Compilação](../outputs/FrayvuLive/README.md#构建与测试) · [Testes](../outputs/FrayvuLive/docs/验证记录.md)
 
 [Guia de uso (简体中文)](../outputs/使用说明.md) · [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases)
@@ -89,7 +103,7 @@ O pacote completo inclui o código das cinco dependências de mídia. Os guias d
 
 ## Enviar comentários
 
-[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.11.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [Ver relatos](https://github.com/fulingmiao/WinkNya/issues)
+[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.12.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [Ver relatos](https://github.com/fulingmiao/WinkNya/issues)
 
 Clique em **Feedback** para abrir o GitHub com o produto e a versão preenchidos. **O conteúdo enviado é público.** Oculte dados privados antes de compartilhar imagens. Gravações, logs, projetos e dados do dispositivo não são anexados automaticamente.
 

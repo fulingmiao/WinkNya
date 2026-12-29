@@ -79,12 +79,31 @@ def local_link(page, href):
     require(target.is_file() and ROOT in target.resolve().parents, f"{page} invalid path {href}")
 
 
+def check_versions(versions):
+    # A development build can be newer than the download and issue template.
+    for src, symbol in ((REC, "recorderBuildVersion"), (LIVE, "liveVersion")):
+        build = re.search(symbol + r'\[\]=L"([\d.]+)"', versions)[1]
+        manifest = ElementTree.parse(src / "app.manifest")
+        app = manifest.find("{urn:schemas-microsoft-com:asm.v1}assemblyIdentity")
+        require(app is not None and app.get("version") == build + ".0",
+                f"{src}/app.manifest must match {symbol} {build}")
+        resources = (src / "app.rc").read_text("utf-8")
+        for field in ("FileVersion", "ProductVersion"):
+            require(f'VALUE "{field}", "{build}\\0"' in resources,
+                    f"{src}/app.rc {field} must match {build}")
+    template = (ROOT / ".github/ISSUE_TEMPLATE/feedback.yml").read_text("utf-8")
+    for product, symbol in (("WinkNya", "recorderVersion"), ("WinkNya Live", "liveVersion")):
+        published = re.search(symbol + r'\[\]=L"([\d.]+)"', versions)[1]
+        require(f"{product} {published}" in template, f"Stale feedback example for {product}")
+
+
 def readmes():
     files = {}
     for locale, name in LANGUAGES:
         suffix = locale if locale in ("zh-TW", "pt-BR") else locale[:2]
         files[name] = ROOT / ("README.md" if locale == "zh-CN" else f"docs/README.{suffix}.md")
     versions = (LIVE / "feedback.hpp").read_text("utf-8")
+    check_versions(versions)
     downloads = {}
     for app, product, prefix in [("recorder", "WinkNya", "v"), ("live", "WinkNyaLive", "live-v")]:
         version = re.search(app + r'Version\[\]=L"([\d.]+)"', versions)[1]
