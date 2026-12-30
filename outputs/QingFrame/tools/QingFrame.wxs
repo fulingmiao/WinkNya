@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-  <Product Id="{C0F90BE3-2FCC-4C58-BBF6-6C57883208F4}" Name="WinkNya" Language="2052" Codepage="936" Version="$(var.Version)"
+  <Product Id="{8BFA1C68-ED7A-43F3-8575-75D70453ABB8}" Name="WinkNya" Language="2052" Codepage="936" Version="$(var.Version)"
            Manufacturer="WinkNya" UpgradeCode="{9AD1FDE2-F93F-4D55-81F7-167E98E8D51B}">
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited"
              Platform="x64" SummaryCodepage="936" Description="WinkNya Windows x64" />

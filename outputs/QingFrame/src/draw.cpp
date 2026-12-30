@@ -193,8 +193,8 @@ void Canvas::image(const Image& im,Box r,float radius,bool cover,Effects crop) {
     if (radius>0) dc->PopLayer(); else unclip();
 }
 
-void Canvas::appIcon(float size,bool live,bool detail) {
-    winknya::art::Pen{dc.get(),factory.get(),solid.get()}.icon(0,0,size,live,dark,detail);
+void Canvas::appIcon(float size,bool live,float pixels) {
+    winknya::art::Pen{dc.get(),factory.get(),solid.get()}.icon(0,0,size,live,dark,pixels);
 }
 void Canvas::symbol(Mark id,float x,float y,float size,Color c) {
     D2D1_MATRIX_3X2_F old;
@@ -275,7 +275,7 @@ void Canvas::symbol(Mark id,float x,float y,float size,Color c) {
         fill({{12.2f,11.6f},{12.2f,17.1f},{17,14.3f}});break;
     case Mark::ZoomOut:ring(10,10,7.1f,c,s);bar(15.5f,15.5f,21.5f,21.5f);bar(7,10,13,10);break;
     case Mark::Logo:
-        appIcon(24,false,size>=24);
+        appIcon(24,false,size);
         break;
     case Mark::Library:
         wire({{3,5},{3,10},{8,10}});

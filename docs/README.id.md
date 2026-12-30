@@ -13,16 +13,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi"><img src="../.github/assets/i18n/id/download-recorder.svg" width="328" alt="Unduh perekam · WinkNya 1.13.0 · 4.76 MiB"></a>
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi"><img src="../.github/assets/i18n/id/download-live.svg" width="328" alt="Unduh Live · WinkNya Live 1.4.0 · 624 KiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.msi"><img src="../.github/assets/i18n/id/download-recorder.svg" width="328" alt="Unduh perekam · WinkNya 1.13.1 · 4.68 MiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.msi"><img src="../.github/assets/i18n/id/download-live.svg" width="328" alt="Unduh Live · WinkNya Live 1.4.1 · 548 KiB"></a>
 </p>
 
 <p align="center">
-  Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">Demo 26 detik · antarmuka Mandarin</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0">Catatan rilis</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Kirim masukan</a>
+  Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">Demo 26 detik · antarmuka Mandarin</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.1">Catatan rilis</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Kirim masukan</a>
 </p>
 
-- **WinkNya · 4.76 MiB** · Rekam tutorial, pelajaran di papan tulis, atau permainan. Setelah merekam, pilih bagian yang ingin diperbesar saat diklik atau ekspor salinan 60 fps dari rekaman 30 fps.
-- **WinkNya Live · 624 KiB** · Pilih jendela permainan atau video untuk memperhalus gerakan dengan interpolasi frame secara langsung. Live tidak menyimpan rekaman.
+- **WinkNya · 4.68 MiB** · Rekam tutorial, pelajaran di papan tulis, atau permainan. Setelah merekam, pilih bagian yang ingin diperbesar saat diklik atau ekspor salinan 60 fps dari rekaman 30 fps.
+- **WinkNya Live · 548 KiB** · Pilih jendela permainan atau video untuk memperhalus gerakan dengan interpolasi frame secara langsung. Live tidak menyimpan rekaman.
 
 **Antarmuka dalam 12 bahasa**
 
@@ -80,8 +80,8 @@ Mode kompatibilitas ditujukan untuk Windows 7 SP1 x64 atau lebih baru dan telah 
 
 | Windows x64 · MSI | Catatan rilis · Verifikasi |
 | --- | --- |
-| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) · 4.76 MiB | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
-| [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
+| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.msi) · 4.68 MiB | [1.13.1](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.1) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.sha256) |
+| [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.msi) · 548 KiB | [1.4.1](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.1) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.sha256) |
 
 Kedua file MSI di GitHub belum ditandatangani secara digital. Versi uji dengan sertifikat yang ditandatangani sendiri hanya digunakan secara lokal. Periksa nilai SHA-256 sebelum memasang aplikasi.
 
@@ -105,10 +105,10 @@ Panduan pemasangan menggunakan bahasa Mandarin dengan aksara sederhana. Klik **�
 
 Arsip lengkap mencakup kode sumber enam dependensi multimedia. Panduan kompilasi dan laporan pengujian terperinci tersedia dalam bahasa Mandarin.
 
-[WinkNya-1.13.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-source.sha256)
+[WinkNya-1.13.1-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-source.sha256)
 
-- **WinkNya 1.13.0** · [Kompilasi](../outputs/QingFrame/README.md#编译和打包) · [Pengujian](../outputs/QingFrame/docs/测试记录.md)
-- **WinkNya Live 1.4.0** · [Kompilasi](../outputs/FrayvuLive/README.md#构建与测试) · [Pengujian](../outputs/FrayvuLive/docs/验证记录.md)
+- **WinkNya 1.13.1** · [Kompilasi](../outputs/QingFrame/README.md#编译和打包) · [Pengujian](../outputs/QingFrame/docs/测试记录.md)
+- **WinkNya Live 1.4.1** · [Kompilasi](../outputs/FrayvuLive/README.md#构建与测试) · [Pengujian](../outputs/FrayvuLive/docs/验证记录.md)
 
 [Panduan pengguna (简体中文)](../outputs/使用说明.md) · [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases)
 
@@ -116,7 +116,7 @@ Arsip lengkap mencakup kode sumber enam dependensi multimedia. Panduan kompilasi
 
 ## Kirim masukan
 
-[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [Lihat laporan](https://github.com/fulingmiao/WinkNya/issues)
+[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.1&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.1&title=%5BWinkNya%20Live%5D%20) · [Lihat laporan](https://github.com/fulingmiao/WinkNya/issues)
 
 Pilih **Masukan** di salah satu aplikasi untuk membuka GitHub dengan nama produk dan versi yang sudah terisi. **Laporan dapat dilihat publik.** Tutupi informasi pribadi sebelum membagikan tangkapan layar. WinkNya tidak otomatis melampirkan rekaman, log, proyek, atau informasi perangkat.
 

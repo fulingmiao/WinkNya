@@ -13,16 +13,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi"><img src="../.github/assets/i18n/en/download-recorder.svg" width="328" alt="Get the recorder · WinkNya 1.13.0 · 4.76 MiB"></a>
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi"><img src="../.github/assets/i18n/en/download-live.svg" width="328" alt="Get Live · WinkNya Live 1.4.0 · 624 KiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.msi"><img src="../.github/assets/i18n/en/download-recorder.svg" width="328" alt="Get the recorder · WinkNya 1.13.1 · 4.68 MiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.msi"><img src="../.github/assets/i18n/en/download-live.svg" width="328" alt="Get Live · WinkNya Live 1.4.1 · 548 KiB"></a>
 </p>
 
 <p align="center">
-  Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">26 s demo · Chinese UI</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0">Release notes</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Send feedback</a>
+  Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">26 s demo · Chinese UI</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.1">Release notes</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Send feedback</a>
 </p>
 
-- **WinkNya · 4.76 MiB** · Record a tutorial, a whiteboard lesson or a game. Choose which clicks to zoom in on afterwards, or turn a 30 fps recording into a separate 60 fps video.
-- **WinkNya Live · 624 KiB** · Select a game or video window for smoother playback in real time. Live displays the extra frames without saving a recording.
+- **WinkNya · 4.68 MiB** · Record a tutorial, a whiteboard lesson or a game. Choose which clicks to zoom in on afterwards, or turn a 30 fps recording into a separate 60 fps video.
+- **WinkNya Live · 548 KiB** · Select a game or video window for smoother playback in real time. Live displays the extra frames without saving a recording.
 
 **12 interface languages**
 
@@ -80,8 +80,8 @@ Compatibility mode targets x64 Windows 7 SP1 and later. It has been tested on Wi
 
 | Windows x64 · MSI | Release notes · Checksum |
 | --- | --- |
-| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) · 4.76 MiB | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
-| [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
+| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.msi) · 4.68 MiB | [1.13.1](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.1) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.sha256) |
+| [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.msi) · 548 KiB | [1.4.1](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.1) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.sha256) |
 
 Both MSI files on GitHub are unsigned. Self-signed test builds stay local. Check the SHA-256 hash against the linked checksum before installing.
 
@@ -105,10 +105,10 @@ The installer is in Simplified Chinese. Select **安装** (Install), then **完�
 
 The full source archive includes six media dependencies. The build guides and detailed test reports are in Chinese.
 
-[WinkNya-1.13.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-source.sha256)
+[WinkNya-1.13.1-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-source.sha256)
 
-- **WinkNya 1.13.0** · [Build](../outputs/QingFrame/README.md#编译和打包) · [Tests](../outputs/QingFrame/docs/测试记录.md)
-- **WinkNya Live 1.4.0** · [Build](../outputs/FrayvuLive/README.md#构建与测试) · [Tests](../outputs/FrayvuLive/docs/验证记录.md)
+- **WinkNya 1.13.1** · [Build](../outputs/QingFrame/README.md#编译和打包) · [Tests](../outputs/QingFrame/docs/测试记录.md)
+- **WinkNya Live 1.4.1** · [Build](../outputs/FrayvuLive/README.md#构建与测试) · [Tests](../outputs/FrayvuLive/docs/验证记录.md)
 
 [User guide (简体中文)](../outputs/使用说明.md) · [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases)
 
@@ -116,7 +116,7 @@ The full source archive includes six media dependencies. The build guides and de
 
 ## Send feedback
 
-[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.0&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [Browse issues](https://github.com/fulingmiao/WinkNya/issues)
+[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.1&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.1&title=%5BWinkNya%20Live%5D%20) · [Browse issues](https://github.com/fulingmiao/WinkNya/issues)
 
 Choose **Feedback** in either app to open GitHub with the product and version filled in. **Issues are public.** Hide private details before sharing screenshots. WinkNya never attaches recordings, logs, projects or device information automatically.
 

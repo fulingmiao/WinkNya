@@ -7,9 +7,9 @@
 namespace winknya::feedback {
 enum class Product { Recorder, Live };
 // README download links use the published version until the next release.
-inline constexpr wchar_t recorderVersion[]=L"1.13.0";
-inline constexpr wchar_t recorderBuildVersion[]=L"1.13.0";
-inline constexpr wchar_t liveVersion[]=L"1.4.0";
+inline constexpr wchar_t recorderVersion[]=L"1.13.1";
+inline constexpr wchar_t recorderBuildVersion[]=L"1.13.1";
+inline constexpr wchar_t liveVersion[]=L"1.4.1";
 
 // The only inputs are these release constants. Never pass in a window title,
 // filename, device ID or diagnostic data. The browser handles sign-in and submission.

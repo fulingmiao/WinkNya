@@ -32,8 +32,7 @@ struct MonitorInfo {RECT rect;bool primary;};
 struct ImageResource {
     IStream* stream{};
     std::unique_ptr<gp::Bitmap> image;
-    void load(HINSTANCE instance){
-        auto resource=FindResourceW(instance,MAKEINTRESOURCEW(102),RT_RCDATA);
+    void load(HINSTANCE instance,HRSRC resource){
         if(!resource)return;
         auto p=LockResource(LoadResource(instance,resource));
         auto bytes=SizeofResource(instance,resource);
@@ -46,6 +45,15 @@ struct ImageResource {
         if(FAILED(CreateStreamOnHGlobal(memory,TRUE,&stream))){GlobalFree(memory);return;}
         image.reset(gp::Bitmap::FromStream(stream));
         if(image && image->GetLastStatus()!=gp::Ok)image.reset();
+    }
+    void loadIcon(HINSTANCE instance){
+        // Use the same PNG layer as the installer, including its alpha channel.
+        auto group=FindResourceW(instance,MAKEINTRESOURCEW(101),RT_GROUP_ICON);
+        if(!group)return;
+        auto bytes=static_cast<BYTE*>(LockResource(LoadResource(instance,group)));
+        if(!bytes)return;
+        int id=LookupIconIdFromDirectoryEx(bytes,TRUE,64,64,LR_DEFAULTCOLOR);
+        if(id)load(instance,FindResourceW(instance,MAKEINTRESOURCEW(id),RT_ICON));
     }
     ~ImageResource(){image.reset();if(stream)stream->Release();}
 };
@@ -282,7 +290,7 @@ enum class Page { Start,Write,Review };
 struct App {
     HINSTANCE instance{};
     HWND win{};
-    ImageResource art;
+    ImageResource art,logo;
     Preferences pref;
     vector<MonitorInfo> monitors;
     vector<Hit> hits;
@@ -339,11 +347,12 @@ struct App {
     }
 
     void header(Draw& d){
-        d.mark(32,20);
+        if(logo.image)d.g.DrawImage(logo.image.get(),Box{32,20,36,36});
+        else d.mark(32,20);
         d.text(L"WinkNya",{78,10,137,53},25,ink,true);
         d.rect({222,22,153,31},wash,15);
         d.text(tr(L"兼容模式"),{226,22,145,31},14,blue,true,1);
-        d.text(L"1.13.0",{386,22,90,31},13,sub);
+        d.text(L"1.13.1",{386,22,90,31},13,sub);
         button(d,Feedback,{615,20,109,36},tr(L"反馈"));
         button(d,Language,{736,20,171,36},wstring(lang::shortName())+L"  ▾");
     }
@@ -696,7 +705,7 @@ struct App {
             break;
         }
         case Feedback:
-            if(INT_PTR(ShellExecuteW(win,L"open",L"https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.0%20compat&title=%5BWinkNya%5D%20",nullptr,nullptr,SW_SHOWNORMAL))<=32)
+            if(INT_PTR(ShellExecuteW(win,L"open",L"https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.1%20compat&title=%5BWinkNya%5D%20",nullptr,nullptr,SW_SHOWNORMAL))<=32)
                 throw wstring(tr(L"无法打开默认浏览器。请在浏览器中打开下方反馈网址。"))+L"\nhttps://github.com/fulingmiao/WinkNya/issues";
             break;
         case Layout:{
@@ -985,10 +994,13 @@ struct App {
         pref.load();
         sound=pref.systemSound && audioAvailable(false);
         cursor=pref.cursor;fps=pref.fps;resolution=pref.height;codec=pref.codec;
-        art.load(instance);
+        art.load(instance,FindResourceW(instance,MAKEINTRESOURCEW(102),RT_RCDATA));
+        logo.loadIcon(instance);
         WNDCLASSEXW wc{sizeof wc};
         wc.hInstance=instance;wc.lpszClassName=windowClass;wc.lpfnWndProc=proc;
         wc.hCursor=LoadCursorW(nullptr,IDC_ARROW);wc.hIcon=LoadIconW(instance,MAKEINTRESOURCEW(101));
+        wc.hIconSm=static_cast<HICON>(LoadImageW(instance,MAKEINTRESOURCEW(101),IMAGE_ICON,
+            GetSystemMetrics(SM_CXSMICON),GetSystemMetrics(SM_CYSMICON),LR_SHARED));
         if(!RegisterClassExW(&wc))fail(tr(L"无法创建主窗口。"));
         RECT work{};
         SystemParametersInfoW(SPI_GETWORKAREA,0,&work,0);

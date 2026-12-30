@@ -26,7 +26,7 @@ void writeIcon(bool live) {
         auto render=[&](Color base){
             canvas.begin(dc,size,size,96);
             canvas.box({0,0,float(size),float(size)},0,base);
-            canvas.appIcon(float(size),live,edge>=24);
+            canvas.appIcon(float(size),live,float(edge));
             canvas.end();GdiFlush();
             auto bytes=static_cast<const BYTE*>(ptr);
             return vector<BYTE>(bytes,bytes+size_t(size)*size*4);

@@ -1,6 +1,6 @@
-# WinkNya Live 1.4.0
+# WinkNya Live 1.4.1
 
-[下载 Windows x64 安装包](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · [版本说明与校验](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [提交反馈](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.0&title=%5BWinkNya%20Live%5D%20) · [验证记录](docs/验证记录.md) · [源码](src) · [构建与测试](#构建与测试)
+[下载 Windows x64 安装包](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.msi) · [版本说明与校验](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.1) · [提交反馈](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.1&title=%5BWinkNya%20Live%5D%20) · [验证记录](docs/验证记录.md) · [源码](src) · [构建与测试](#构建与测试)
 
 WinkNya Live 是独立的 Windows 窗口补帧工具。用窗口捕获取得相邻的真实画面，在选定的显卡上估计运动、生成中间帧，并把结果覆盖在原窗口的内容区。系统鼠标仍由 Windows 显示，键鼠操作留在原应用。软件不向游戏进程注入代码，不更改游戏设置，也不保存录屏文件。录制、剪辑与导出仍可使用 [WinkNya 录屏版](../QingFrame/README.md)。
 
@@ -17,7 +17,7 @@ WinkNya Live 是独立的 Windows 窗口补帧工具。用窗口捕获取得相�
 - 主面板跟随 Windows 应用主题，支持[深色外观](docs/home-dark.png)。[长窗口名](docs/target.png)最多显示两行，超出时用省略号收尾，保留右侧插画。
 - 顶部的 **反馈** 打开 GitHub 的中英双语表单，预填 WinkNya Live 和当前版本。登录后可以描述问题或给出建议。倒计时和实时补帧期间，先停止再反馈。
 - 提交内容公开可见。程序不会发送窗口标题、显卡信息、日志或视频。若需要说明补帧异常，请自行补充倍率、画质档位和复现条件。
-- 1.4.0 的界面更新沿用 1.3.1 的补帧算法和显示调度。可对照[历史测试记录](docs/验证记录.md)。
+- 1.4.1 采用深蓝底的眨眼白猫图标，蓝色三角标识 Live。补帧算法和显示调度沿用 1.3.1。可对照[历史测试记录](docs/验证记录.md)。
 
 ## 1.1.0 的补帧改进
 
@@ -25,7 +25,7 @@ WinkNya Live 是独立的 Windows 窗口补帧工具。用窗口捕获取得相�
 - 自动画质在负载允许时和精细画质会分别从前后两帧跟踪物体，核对运动方向后再混合。细长的彩色物体可以借用附近同步移动的轮廓来估计加速度。连续三帧都有可靠轨迹时，程序还会检查边缘附近的纹理是否也在同步移动。性能档保留轻量转向保护，跳过这两项额外分析。
 - 仅凭相邻画面无法准确判断所有遮挡。武器与怪物交错、烟雾、快速闪光和动画停格仍可能出现断裂、偏移或残影。更高的倍数也会增加画面等待时间。
 
-已有旧版时先退出程序，再使用同一 Windows 账户运行下载的 `WinkNyaLive-1.4.0-x64.msi`。如需回退，请先卸载新版，再安装先前版本。
+已有旧版时先退出程序，再使用同一 Windows 账户运行下载的 `WinkNyaLive-1.4.1-x64.msi`。如需回退，请先卸载新版，再安装先前版本。
 
 ## 第一次使用
 
@@ -98,7 +98,7 @@ $env:LIVE_OBSERVE='1'
 .\build.cmd "$PWD\build\quality" quality
 .\tools\package.ps1 -CompilerFolder '..\..\work\wix314'
 .\tools\check-package.ps1
-.\tools\check-payload.ps1 -Package .\build\WinkNyaLive-1.4.0-x64.msi -Release .\build\WinkNyaLive.exe -Destination "$PWD\build\verify-$([guid]::NewGuid())"
+.\tools\check-payload.ps1 -Package .\build\WinkNyaLive-1.4.1-x64.msi -Release .\build\WinkNyaLive.exe -Destination "$PWD\build\verify-$([guid]::NewGuid())"
 ```
 
 [图标脚本](tools/icon.ps1)通过同一仓库中的录屏版测试工具生成 10 档尺寸的 Windows 图标。直接编译 Live 可使用仓库内已有的图标，无需先编译录屏版。

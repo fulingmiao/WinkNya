@@ -4,14 +4,14 @@
 
 ## 从哪里接着做
 
-录屏版已更新至 [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0)，合并歌名识别修复，新增[兼容模式](使用说明.md#兼容模式)。可下载[完整模式交互预览](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4)。Live 仍为 1.4.0。
+录屏版已更新至 [1.13.1](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.1)，保留歌名识别修复和[兼容模式](使用说明.md#兼容模式)。可下载[完整模式交互预览](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4)。Live 已更新至 1.4.1。两款应用都用白猫眨眼图标，红色圆点代表录屏，蓝色三角代表实时补帧。
 
 | 工具 | 公开版本 | 开发与验证 | Windows x64 安装包 |
 | --- | --- | --- | --- |
-| WinkNya 录屏和剪辑 | `v1.13.0` | [构建方法](QingFrame/README.md) · [测试记录](QingFrame/docs/测试记录.md) | [WinkNya-1.13.0-x64.msi](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) |
-| WinkNya Live 实时补帧 | `live-v1.4.0` | [构建方法](FrayvuLive/README.md) · [测试记录](FrayvuLive/docs/验证记录.md) | [WinkNyaLive-1.4.0-x64.msi](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) |
+| WinkNya 录屏和剪辑 | `v1.13.1` | [构建方法](QingFrame/README.md) · [测试记录](QingFrame/docs/测试记录.md) | [WinkNya-1.13.1-x64.msi](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.msi) |
+| WinkNya Live 实时补帧 | `live-v1.4.1` | [构建方法](FrayvuLive/README.md) · [测试记录](FrayvuLive/docs/验证记录.md) | [WinkNyaLive-1.4.1-x64.msi](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.msi) |
 
-最新版的源码与界面更新见 [GitHub 主分支](https://github.com/fulingmiao/WinkNya/tree/main)。仓库和反馈均为公开。发布目录的 `WinkNya-版本历史-v1.13.0.bundle` 可还原 Git 历史，[WinkNya-1.13.0-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-source.zip) 包含编解码依赖源码。两个安装包和对应的校验文件已通过 [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases) 发布。原始录屏、工程和 Git 备份仅保存在本机。
+最新版的源码与界面更新见 [GitHub 主分支](https://github.com/fulingmiao/WinkNya/tree/main)。仓库和反馈均为公开。发布目录的 `WinkNya-版本历史-v1.13.1.bundle` 可还原 Git 历史，[WinkNya-1.13.1-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-source.zip) 包含编解码依赖源码。两个安装包和对应的校验文件已通过 [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases) 发布。原始录屏、工程和 Git 备份仅保存在本机。
 
 ## 用户确认的方向
 
@@ -22,7 +22,7 @@
 
 ## 已实现
 
-- 录屏版 1.13.0 在同一个安装包中提供兼容模式。优先在 Windows 7 SP1 x64 和缺媒体组件的 Windows 上复测全屏、区域、声音、白板、剪辑与离线补帧。Live 的系统要求不变。
+- 录屏版从 1.13.0 起在同一个安装包中提供兼容模式。优先在 Windows 7 SP1 x64 和缺媒体组件的 Windows 上复测全屏、区域、声音、白板、剪辑与离线补帧。Live 的系统要求不变。
 
 - 录屏版 1.12.0 增加[录制混音台](使用说明.md#录制混音台)和[更多功能](使用说明.md#更多功能)。混音内置，按应用选录或排除，录制中可调节。歌名、小猫、按键及 AI 标题均为可选功能。播放器识别优先使用 Windows 媒体会话，可选本机 Now Playing Service。AI 只处理用户主动提交的文字。短动画遵循系统偏好。
 
