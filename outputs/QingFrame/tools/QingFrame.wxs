@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-  <Product Id="{8BFA1C68-ED7A-43F3-8575-75D70453ABB8}" Name="WinkNya" Language="2052" Codepage="936" Version="$(var.Version)"
+  <Product Id="{610D7787-6595-4CAF-ABEB-69CE125CFF67}" Name="WinkNya" Language="2052" Codepage="936" Version="$(var.Version)"
            Manufacturer="WinkNya" UpgradeCode="{9AD1FDE2-F93F-4D55-81F7-167E98E8D51B}">
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited"
              Platform="x64" SummaryCodepage="936" Description="WinkNya Windows x64" />
@@ -31,6 +31,7 @@
     <CustomAction Id="OpenRecorder" FileKey="Recorder" ExeCommand="" Execute="immediate"
                   Return="asyncNoWait" Impersonate="yes" />
     <Icon Id="Frame.ico" SourceFile="$(var.Icon)" />
+    <Icon Id="Shortcut.ico" SourceFile="$(var.Shortcut)" />
     <Binary Id="QFLogo" SourceFile="$(var.Logo)" />
     <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" After="CostFinalize" />
 
@@ -51,7 +52,7 @@
       <Directory Id="ProgramMenuFolder">
         <Component Id="StartEntry" Guid="{86EF97B5-0E41-4A56-970A-BE85C7D934AC}" Win64="yes">
           <Shortcut Id="StartShortcut" Name="WinkNya" Target="[INSTALLFOLDER]WinkNya.exe" WorkingDirectory="INSTALLFOLDER"
-                    Description="录制屏幕、画笔标注、白板讲解和补帧" Icon="Frame.ico" />
+                    Description="录制屏幕、画笔标注、白板讲解和补帧" Icon="Shortcut.ico" />
           <RegistryValue Root="HKCU" Key="Software\WinkNya\Installer" Name="Menu" Type="integer" Value="1" KeyPath="yes" />
         </Component>
       </Directory>
@@ -59,7 +60,7 @@
         <Component Id="DeskEntry" Guid="{E2E204AD-34AE-4186-B41D-BF6AD7F0397D}" Win64="yes">
           <Condition>(DESKTOPLINK = "1") OR (?DeskEntry = 3 AND Installed)</Condition>
           <Shortcut Id="DeskShortcut" Name="WinkNya" Target="[INSTALLFOLDER]WinkNya.exe" WorkingDirectory="INSTALLFOLDER"
-                    Description="打开 WinkNya" Icon="Frame.ico" />
+                    Description="打开 WinkNya" Icon="Shortcut.ico" />
           <RegistryValue Root="HKCU" Key="Software\WinkNya\Installer" Name="Desktop" Type="integer" Value="1" KeyPath="yes" />
         </Component>
       </Directory>

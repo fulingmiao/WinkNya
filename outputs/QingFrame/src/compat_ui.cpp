@@ -352,7 +352,7 @@ struct App {
         d.text(L"WinkNya",{78,10,137,53},25,ink,true);
         d.rect({222,22,153,31},wash,15);
         d.text(tr(L"兼容模式"),{226,22,145,31},14,blue,true,1);
-        d.text(L"1.13.1",{386,22,90,31},13,sub);
+        d.text(L"1.13.2",{386,22,90,31},13,sub);
         button(d,Feedback,{615,20,109,36},tr(L"反馈"));
         button(d,Language,{736,20,171,36},wstring(lang::shortName())+L"  ▾");
     }
@@ -705,7 +705,7 @@ struct App {
             break;
         }
         case Feedback:
-            if(INT_PTR(ShellExecuteW(win,L"open",L"https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.1%20compat&title=%5BWinkNya%5D%20",nullptr,nullptr,SW_SHOWNORMAL))<=32)
+            if(INT_PTR(ShellExecuteW(win,L"open",L"https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.2%20compat&title=%5BWinkNya%5D%20",nullptr,nullptr,SW_SHOWNORMAL))<=32)
                 throw wstring(tr(L"无法打开默认浏览器。请在浏览器中打开下方反馈网址。"))+L"\nhttps://github.com/fulingmiao/WinkNya/issues";
             break;
         case Layout:{

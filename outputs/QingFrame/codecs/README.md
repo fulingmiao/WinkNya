@@ -1,4 +1,4 @@
-# WinkNyaMedia 1.13.1
+# WinkNyaMedia 1.13.2
 
 `WinkNyaMedia.dll` 为 WinkNya 提供本地 H.264、HEVC 和 AV1 编解码、AAC 编解码、MP3 解码、音频重采样与 MP4 读写。主程序通过 `api.hpp` 声明的接口按需加载同目录下的库，入口为 `WinkNyaMedia`。主程序和库各自管理内存，视频时间戳采用 100 纳秒单位。完整模式优先使用 Windows H.264 编码器，初始化失败时可切换到内置软件编码器。兼容模式的录制、回放和剪辑直接使用此库。
 
@@ -36,4 +36,4 @@ WinkNyaMedia 按 GNU LGPL 2.1 或更新版本分发。完整许可和版权说�
 | [dav1d 1.5.5](https://code.videolan.org/videolan/dav1d) | AV1 解码 |
 | [nv-codec-headers 13.0.19.0](https://github.com/FFmpeg/nv-codec-headers/tree/n13.0.19.0) | NVIDIA 硬件编码接口声明 |
 
-[WinkNya-1.13.1-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-source.zip) 包含本版应用、媒体库及上述六个依赖的对应源码。可用 [WinkNya-1.13.1-source.sha256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-source.sha256) 核对。应用、库和各第三方依赖的许可范围分别以各自声明为准。
+[WinkNya-1.13.2-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-source.zip) 包含本版应用、媒体库及上述六个依赖的对应源码。可用 [WinkNya-1.13.2-source.sha256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-source.sha256) 核对。应用、库和各第三方依赖的许可范围分别以各自声明为准。

@@ -193,8 +193,8 @@ void Canvas::image(const Image& im,Box r,float radius,bool cover,Effects crop) {
     if (radius>0) dc->PopLayer(); else unclip();
 }
 
-void Canvas::appIcon(float size,bool live,float pixels) {
-    winknya::art::Pen{dc.get(),factory.get(),solid.get()}.icon(0,0,size,live,dark,pixels);
+void Canvas::appIcon(float size,bool live,float pixels,bool shortcut) {
+    winknya::art::Pen{dc.get(),factory.get(),solid.get(),shortcut}.icon(0,0,size,live,dark,pixels);
 }
 void Canvas::symbol(Mark id,float x,float y,float size,Color c) {
     D2D1_MATRIX_3X2_F old;

@@ -1,4 +1,4 @@
-param([string]$Package="$PSScriptRoot\..\build\WinkNyaLive-1.4.1-x64.msi")
+param([string]$Package="$PSScriptRoot\..\build\WinkNyaLive-1.4.2-x64.msi")
 $ErrorActionPreference='Stop'
 Add-Type -TypeDefinition @"
 using System;
@@ -36,7 +36,7 @@ public static class InspectLiveMsi
      Console.Write(" OS "+Read(h,"OSBUILD")+" x64 "+Read(h,"VersionNT64")+"  v"+Read(h,"ProductVersion")+" ");
      if(!Read(h,"INSTALLFOLDER").EndsWith(@"\WinkNya Live\") || Read(h,"INSTALLFOLDER")!=Read(h,"ARPINSTALLLOCATION"))
         throw new Exception("Unexpected install folder");
-     if(Read(h,"ProductVersion")!="1.4.1" || Read(h,"ProductCode")!="{B7CC6277-1B5D-4005-A5E2-1C4A04914D96}")
+     if(Read(h,"ProductVersion")!="1.4.2" || Read(h,"ProductCode")!="{9FE22C21-345F-47DF-9036-AE3BF35D1B16}")
         throw new Exception("Unexpected version or product code");
      if(Read(h,"ProductName")!="WinkNya Live" || Read(h,"UpgradeCode")!="{F0F82099-0765-451A-B44E-B6279E4FC28E}")
         throw new Exception("Unexpected product identity");

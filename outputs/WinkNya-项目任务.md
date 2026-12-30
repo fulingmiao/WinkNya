@@ -4,14 +4,14 @@
 
 ## 从哪里接着做
 
-录屏版已更新至 [1.13.1](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.1)，保留歌名识别修复和[兼容模式](使用说明.md#兼容模式)。可下载[完整模式交互预览](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4)。Live 已更新至 1.4.1。两款应用都用白猫眨眼图标，红色圆点代表录屏，蓝色三角代表实时补帧。
+录屏版已更新至 [1.13.2](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.2)，保留歌名识别修复和[兼容模式](使用说明.md#兼容模式)。可下载[完整模式交互预览](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4)。Live 已更新至 1.4.2。两款应用使用猫耳光圈图标，橙红色代表录屏，蓝青色代表实时补帧。
 
 | 工具 | 公开版本 | 开发与验证 | Windows x64 安装包 |
 | --- | --- | --- | --- |
-| WinkNya 录屏和剪辑 | `v1.13.1` | [构建方法](QingFrame/README.md) · [测试记录](QingFrame/docs/测试记录.md) | [WinkNya-1.13.1-x64.msi](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.msi) |
-| WinkNya Live 实时补帧 | `live-v1.4.1` | [构建方法](FrayvuLive/README.md) · [测试记录](FrayvuLive/docs/验证记录.md) | [WinkNyaLive-1.4.1-x64.msi](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.msi) |
+| WinkNya 录屏和剪辑 | `v1.13.2` | [构建方法](QingFrame/README.md) · [测试记录](QingFrame/docs/测试记录.md) | [WinkNya-1.13.2-x64.msi](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-x64.msi) |
+| WinkNya Live 实时补帧 | `live-v1.4.2` | [构建方法](FrayvuLive/README.md) · [测试记录](FrayvuLive/docs/验证记录.md) | [WinkNyaLive-1.4.2-x64.msi](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.2/WinkNyaLive-1.4.2-x64.msi) |
 
-最新版的源码与界面更新见 [GitHub 主分支](https://github.com/fulingmiao/WinkNya/tree/main)。仓库和反馈均为公开。发布目录的 `WinkNya-版本历史-v1.13.1.bundle` 可还原 Git 历史，[WinkNya-1.13.1-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-source.zip) 包含编解码依赖源码。两个安装包和对应的校验文件已通过 [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases) 发布。原始录屏、工程和 Git 备份仅保存在本机。
+最新版的源码与界面更新见 [GitHub 主分支](https://github.com/fulingmiao/WinkNya/tree/main)。仓库和反馈均为公开。发布目录的 `WinkNya-版本历史-v1.13.2.bundle` 可还原 Git 历史，[WinkNya-1.13.2-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-source.zip) 包含编解码依赖源码。两个安装包和对应的校验文件已通过 [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases) 发布。原始录屏、工程和 Git 备份仅保存在本机。
 
 ## 用户确认的方向
 
@@ -28,7 +28,7 @@
 
 - 录屏版和 Live 默认跟随系统语言，可在设置顶部选择 12 种语言，分别记忆，离线可用。[GitHub 首页](../README.md)提供相同的语言选项、对应界面和下载入口。语言表在两款应用各自的 src 目录中，共享[加载代码](FrayvuLive/src/language.hpp)。修改后可在仓库根目录运行 <code>py -3.12 outputs/FrayvuLive/tests/check_languages.py</code>。
 
-- 原 Frayvu 现名 **WinkNya**。两款程序共用[眨眼猫图标](FrayvuLive/src/brand.hpp)。录屏版沿用原有偏好、保存位置和旧版工程，Live 沿用既有应用配置。
+- 原 Frayvu 现名 **WinkNya**。两款程序共用[猫耳光圈图标](FrayvuLive/src/icon_art.hpp)。录屏版沿用原有偏好、保存位置和旧版工程，Live 沿用既有应用配置。
 
 - 全屏、窗口、区域录制，独立白板与屏幕画笔，白板可导入图片、PPT、Word 和 PDF。开始与停止键可分别调整。
 - 录后选择放大时间、鼠标图案、点击效果和背景，支持自定义指针和画面布局。具体入口见[使用说明](使用说明.md)。

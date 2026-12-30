@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory=$true)][string]$CompilerFolder,
     [string]$Exe,
     [string]$Output,
-    [string]$Version='1.13.1'
+    [string]$Version='1.13.2'
 )
 $ErrorActionPreference='Stop'
 $project=Split-Path -Parent $PSScriptRoot
@@ -36,6 +36,7 @@ $staging=Join-Path $folder ('.wix-'+[guid]::NewGuid().ToString('N'))
 $object=Join-Path $staging 'setup.wixobj'
 $payload=Join-Path $staging 'setup.msi'
 $icon=Join-Path $project 'src\app.ico'
+$shortcut=Join-Path $project 'src\shortcut.ico'
 $logo=Join-Path $staging 'setup.ico'
 try {
     # Windows Installer takes an icon by position in the ICO directory. Give
@@ -57,7 +58,7 @@ try {
         break
     }
     if(!(Test-Path -LiteralPath $logo -PathType Leaf)){throw 'Missing the 64-pixel application icon.'}
-    & (Join-Path $tools 'candle.exe') -nologo -arch x64 "-dExe=$exePath" "-dStudio=$studio" "-dMedia=$media" "-dLicenses=$licenses" "-dIcon=$icon" "-dLogo=$logo" "-dVersion=$Version" -out $object (Join-Path $PSScriptRoot 'QingFrame.wxs')
+    & (Join-Path $tools 'candle.exe') -nologo -arch x64 "-dExe=$exePath" "-dStudio=$studio" "-dMedia=$media" "-dLicenses=$licenses" "-dIcon=$icon" "-dShortcut=$shortcut" "-dLogo=$logo" "-dVersion=$Version" -out $object (Join-Path $PSScriptRoot 'QingFrame.wxs')
     if ($LASTEXITCODE -ne 0) {throw 'candle failed'}
     & (Join-Path $tools 'light.exe') -nologo -spdb -cultures:zh-CN -ext (Join-Path $tools 'WixUIExtension.dll') -out $payload $object
     if ($LASTEXITCODE -ne 0) {throw 'light failed'}

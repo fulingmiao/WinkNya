@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-  <Product Id="{B7CC6277-1B5D-4005-A5E2-1C4A04914D96}" Name="WinkNya Live" Language="2052" Codepage="936" Version="$(var.Version)"
+  <Product Id="{9FE22C21-345F-47DF-9036-AE3BF35D1B16}" Name="WinkNya Live" Language="2052" Codepage="936" Version="$(var.Version)"
            Manufacturer="WinkNya" UpgradeCode="{F0F82099-0765-451A-B44E-B6279E4FC28E}">
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited"
              Platform="x64" SummaryCodepage="936" Description="WinkNya Live Windows x64" />
@@ -29,6 +29,7 @@
     <CustomAction Id="OpenLiveApp" FileKey="LiveApp" ExeCommand="" Execute="immediate"
                   Return="asyncNoWait" Impersonate="yes" />
     <Icon Id="Frame.ico" SourceFile="$(var.Icon)" />
+    <Icon Id="Shortcut.ico" SourceFile="$(var.Shortcut)" />
     <Binary Id="QFLogo" SourceFile="$(var.Logo)" />
     <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" After="CostFinalize" />
 
@@ -46,7 +47,7 @@
       <Directory Id="ProgramMenuFolder">
         <Component Id="StartEntry" Guid="{83B581F3-74B1-4FC8-8016-033C13FB2884}" Win64="yes">
           <Shortcut Id="StartShortcut" Name="WinkNya Live" Target="[INSTALLFOLDER]WinkNyaLive.exe" WorkingDirectory="INSTALLFOLDER"
-                    Description="为窗口化游戏和视频实时生成中间帧" Icon="Frame.ico" />
+                    Description="为窗口化游戏和视频实时生成中间帧" Icon="Shortcut.ico" />
           <RegistryValue Root="HKCU" Key="Software\WinkNyaLive\Installer" Name="Menu" Type="integer" Value="1" KeyPath="yes" />
         </Component>
       </Directory>
@@ -54,7 +55,7 @@
         <Component Id="DeskEntry" Guid="{85385E0E-774B-4A63-9A3A-3390D56EBE46}" Win64="yes">
           <Condition>(DESKTOPLINK = "1") OR (?DeskEntry = 3 AND Installed)</Condition>
           <Shortcut Id="DeskShortcut" Name="WinkNya Live" Target="[INSTALLFOLDER]WinkNyaLive.exe" WorkingDirectory="INSTALLFOLDER"
-                    Description="打开 WinkNya Live" Icon="Frame.ico" />
+                    Description="打开 WinkNya Live" Icon="Shortcut.ico" />
           <RegistryValue Root="HKCU" Key="Software\WinkNyaLive\Installer" Name="Desktop" Type="integer" Value="1" KeyPath="yes" />
         </Component>
       </Directory>

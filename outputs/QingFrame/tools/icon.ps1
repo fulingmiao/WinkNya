@@ -3,13 +3,15 @@
 param(
     [string]$TestBinary,
     [string]$Output,
-    [switch]$Live
+    [switch]$Live,
+    [switch]$Shortcut
 )
 $ErrorActionPreference = 'Stop'
 $project = Split-Path -Parent $PSScriptRoot
 if (!$Output) {
     $folder = if ($Live) { '..\FrayvuLive' } else { '.' }
-    $Output = Join-Path $project "$folder\src\app.ico"
+    $name = if ($Shortcut) { 'shortcut.ico' } else { 'app.ico' }
+    $Output = Join-Path $project "$folder\src\$name"
 }
 $Output = [IO.Path]::GetFullPath($Output)
 if (!$TestBinary) {
@@ -23,7 +25,8 @@ $path = Join-Path (Split-Path -Parent $binary) 'icon-output'
 $working = New-Item -ItemType Directory -Force -Path $path
 $process = Start-Process -FilePath $binary -ArgumentList 'icon' -WindowStyle Hidden -WorkingDirectory $working.FullName -Wait -PassThru
 if ($process.ExitCode) { throw "Icon renderer failed ($($process.ExitCode))" }
-$kind = if ($Live) { 'live-icon' } else { 'icon' }
+$kind = if ($Shortcut) { 'shortcut' } else { 'icon' }
+if ($Live) { $kind = 'live-' + $kind }
 $generated = Join-Path $path "test-clips\$kind\app.ico"
 $sourceHash = (Get-FileHash -LiteralPath $generated).Hash
 if (!(Test-Path -LiteralPath $Output) -or (Get-FileHash -LiteralPath $Output).Hash -ne $sourceHash) {

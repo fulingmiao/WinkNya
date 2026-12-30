@@ -41,7 +41,7 @@ public static class InspectQfMsi
      Console.Write(" OS "+Read(h,"OSBUILD")+" x64 "+Read(h,"VersionNT64")+"  v"+Read(h,"ProductVersion")+" ");
      if(Read(h,"ProductName")!="WinkNya" || Read(h,"Manufacturer")!="WinkNya")throw new Exception("Product branding mismatch");
      if(Read(h,"UpgradeCode").ToUpperInvariant()!="{9AD1FDE2-F93F-4D55-81F7-167E98E8D51B}")throw new Exception("Broken legacy upgrade chain");
-     if(Read(h,"ProductVersion")!="1.13.1" || Read(h,"ProductCode")!="{8BFA1C68-ED7A-43F3-8575-75D70453ABB8}")throw new Exception("Product version mismatch");
+     if(Read(h,"ProductVersion")!="1.13.2" || Read(h,"ProductCode")!="{610D7787-6595-4CAF-ABEB-69CE125CFF67}")throw new Exception("Product version mismatch");
      if(!Read(h,"INSTALLFOLDER").EndsWith(@"\WinkNya\") || Read(h,"INSTALLFOLDER")!=Read(h,"ARPINSTALLLOCATION"))throw new Exception("Unexpected path");
      if(!String.IsNullOrEmpty(Read(h,"ALLUSERS")))throw new Exception("User scope expected");
      foreach(var key in new[]{"App","StartEntry","DeskEntry"}) {

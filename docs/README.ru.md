@@ -13,16 +13,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.msi"><img src="../.github/assets/i18n/ru/download-recorder.svg" width="328" alt="Скачать рекордер · WinkNya 1.13.1 · 4.68 MiB"></a>
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.msi"><img src="../.github/assets/i18n/ru/download-live.svg" width="328" alt="Скачать Live · WinkNya Live 1.4.1 · 548 KiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-x64.msi"><img src="../.github/assets/i18n/ru/download-recorder.svg" width="328" alt="Скачать рекордер · WinkNya 1.13.2 · 4.77 MiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.2/WinkNyaLive-1.4.2-x64.msi"><img src="../.github/assets/i18n/ru/download-live.svg" width="328" alt="Скачать Live · WinkNya Live 1.4.2 · 628 KiB"></a>
 </p>
 
 <p align="center">
-  Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">Демо 26 с · интерфейс на китайском</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.1">Изменения</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Отправить отзыв</a>
+  Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">Демо 26 с · интерфейс на китайском</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.2">Изменения</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Отправить отзыв</a>
 </p>
 
-- **WinkNya · 4.68 MiB** · Запишите инструкцию, урок на доске или игру. После записи выберите, какие щелчки показать крупным планом, или сохраните копию с частотой 60 кадров/с из видео с частотой 30 кадров/с.
-- **WinkNya Live · 548 KiB** · Выберите окно игры или видео. Live добавит промежуточные кадры в реальном времени и не будет сохранять запись.
+- **WinkNya · 4.77 MiB** · Запишите инструкцию, урок на доске или игру. После записи выберите, какие щелчки показать крупным планом, или сохраните копию с частотой 60 кадров/с из видео с частотой 30 кадров/с.
+- **WinkNya Live · 628 KiB** · Выберите окно игры или видео. Live добавит промежуточные кадры в реальном времени и не будет сохранять запись.
 
 **12 языков интерфейса**
 
@@ -80,8 +80,8 @@
 
 | Windows x64 · MSI | Изменения · Контрольная сумма |
 | --- | --- |
-| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.msi) · 4.68 MiB | [1.13.1](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.1) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.sha256) |
-| [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.msi) · 548 KiB | [1.4.1](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.1) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.sha256) |
+| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-x64.msi) · 4.77 MiB | [1.13.2](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.2) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-x64.sha256) |
+| [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.2/WinkNyaLive-1.4.2-x64.msi) · 628 KiB | [1.4.2](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.2) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.2/WinkNyaLive-1.4.2-x64.sha256) |
 
 Оба MSI-файла на GitHub без цифровой подписи. Тестовые сборки с самоподписанным сертификатом используются только локально. Перед установкой сверьте контрольную сумму SHA-256.
 
@@ -105,10 +105,10 @@
 
 Полный архив включает исходный код шести зависимостей для работы с мультимедиа. Инструкции по сборке и подробные отчёты о тестах доступны на китайском языке.
 
-[WinkNya-1.13.1-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-source.sha256)
+[WinkNya-1.13.2-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-source.sha256)
 
-- **WinkNya 1.13.1** · [Сборка](../outputs/QingFrame/README.md#编译和打包) · [Тесты](../outputs/QingFrame/docs/测试记录.md)
-- **WinkNya Live 1.4.1** · [Сборка](../outputs/FrayvuLive/README.md#构建与测试) · [Тесты](../outputs/FrayvuLive/docs/验证记录.md)
+- **WinkNya 1.13.2** · [Сборка](../outputs/QingFrame/README.md#编译和打包) · [Тесты](../outputs/QingFrame/docs/测试记录.md)
+- **WinkNya Live 1.4.2** · [Сборка](../outputs/FrayvuLive/README.md#构建与测试) · [Тесты](../outputs/FrayvuLive/docs/验证记录.md)
 
 [Руководство (简体中文)](../outputs/使用说明.md) · [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases)
 
@@ -116,7 +116,7 @@
 
 ## Отправить отзыв
 
-[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.1&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.1&title=%5BWinkNya%20Live%5D%20) · [Все обращения](https://github.com/fulingmiao/WinkNya/issues)
+[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.2&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.2&title=%5BWinkNya%20Live%5D%20) · [Все обращения](https://github.com/fulingmiao/WinkNya/issues)
 
 Нажмите **Отзыв** в любом из приложений. На GitHub откроется форма с названием и версией приложения. **Обращения видны всем.** Скройте личные данные на скриншотах. WinkNya не прикрепляет записи, журналы, проекты или сведения об устройстве автоматически.
 

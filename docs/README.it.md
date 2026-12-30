@@ -13,16 +13,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.msi"><img src="../.github/assets/i18n/it/download-recorder.svg" width="328" alt="Scarica WinkNya · WinkNya 1.13.1 · 4.68 MiB"></a>
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.msi"><img src="../.github/assets/i18n/it/download-live.svg" width="328" alt="Scarica Live · WinkNya Live 1.4.1 · 548 KiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-x64.msi"><img src="../.github/assets/i18n/it/download-recorder.svg" width="328" alt="Scarica WinkNya · WinkNya 1.13.2 · 4.77 MiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.2/WinkNyaLive-1.4.2-x64.msi"><img src="../.github/assets/i18n/it/download-live.svg" width="328" alt="Scarica Live · WinkNya Live 1.4.2 · 628 KiB"></a>
 </p>
 
 <p align="center">
-  Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">Demo di 26 s · interfaccia in cinese</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.1">Note di rilascio</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Invia un commento</a>
+  Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">Demo di 26 s · interfaccia in cinese</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.2">Note di rilascio</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Invia un commento</a>
 </p>
 
-- **WinkNya · 4.68 MiB** · Registra un tutorial, una lezione alla lavagna o una partita. Poi scegli quali clic ingrandire o esporta una copia a 60 fps da una registrazione a 30 fps.
-- **WinkNya Live · 548 KiB** · Seleziona la finestra di un gioco o di un video per interpolare i fotogrammi in tempo reale. Live non salva registrazioni.
+- **WinkNya · 4.77 MiB** · Registra un tutorial, una lezione alla lavagna o una partita. Poi scegli quali clic ingrandire o esporta una copia a 60 fps da una registrazione a 30 fps.
+- **WinkNya Live · 628 KiB** · Seleziona la finestra di un gioco o di un video per interpolare i fotogrammi in tempo reale. Live non salva registrazioni.
 
 **Interfaccia in 12 lingue**
 
@@ -80,8 +80,8 @@ La modalità compatibilità è pensata per Windows 7 SP1 x64 e versioni successi
 
 | Windows x64 · MSI | Note di rilascio · Verifica |
 | --- | --- |
-| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.msi) · 4.68 MiB | [1.13.1](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.1) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.sha256) |
-| [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.msi) · 548 KiB | [1.4.1](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.1) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.sha256) |
+| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-x64.msi) · 4.77 MiB | [1.13.2](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.2) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-x64.sha256) |
+| [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.2/WinkNyaLive-1.4.2-x64.msi) · 628 KiB | [1.4.2](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.2) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.2/WinkNyaLive-1.4.2-x64.sha256) |
 
 Entrambi i file MSI su GitHub sono privi di firma digitale. Le versioni di prova con certificato autofirmato restano in locale. Verifica il valore SHA-256 prima di installare.
 
@@ -105,10 +105,10 @@ Il programma di installazione è in cinese semplificato. Seleziona **安装** (I
 
 L’archivio completo include i sorgenti di sei dipendenze multimediali. Le guide alla compilazione e i resoconti dettagliati dei test sono in cinese.
 
-[WinkNya-1.13.1-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-source.sha256)
+[WinkNya-1.13.2-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-source.sha256)
 
-- **WinkNya 1.13.1** · [Compilazione](../outputs/QingFrame/README.md#编译和打包) · [Test](../outputs/QingFrame/docs/测试记录.md)
-- **WinkNya Live 1.4.1** · [Compilazione](../outputs/FrayvuLive/README.md#构建与测试) · [Test](../outputs/FrayvuLive/docs/验证记录.md)
+- **WinkNya 1.13.2** · [Compilazione](../outputs/QingFrame/README.md#编译和打包) · [Test](../outputs/QingFrame/docs/测试记录.md)
+- **WinkNya Live 1.4.2** · [Compilazione](../outputs/FrayvuLive/README.md#构建与测试) · [Test](../outputs/FrayvuLive/docs/验证记录.md)
 
 [Guida all’uso (简体中文)](../outputs/使用说明.md) · [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases)
 
@@ -116,7 +116,7 @@ L’archivio completo include i sorgenti di sei dipendenze multimediali. Le guid
 
 ## Invia un commento
 
-[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.1&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.1&title=%5BWinkNya%20Live%5D%20) · [Leggi le segnalazioni](https://github.com/fulingmiao/WinkNya/issues)
+[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.2&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.2&title=%5BWinkNya%20Live%5D%20) · [Leggi le segnalazioni](https://github.com/fulingmiao/WinkNya/issues)
 
 Scegli **Feedback** in una delle app per aprire GitHub con il nome del prodotto e la versione già compilati. **Le segnalazioni sono pubbliche.** Nascondi i dati privati nelle schermate che condividi. WinkNya non allega automaticamente registrazioni, log, progetti o informazioni sul dispositivo.
 

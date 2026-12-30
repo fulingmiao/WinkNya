@@ -1,35 +1,65 @@
 #pragma once
+#include <d2d1.h>
 #include <cstdint>
-#include <initializer_list>
 
-// Normalized artwork, shared by the app windows, Windows icons and web badges.
+// Three aperture blades share a transparent, rounded play cutout. The upper
+// pair includes the ears, so the colour continues all the way to the tips.
 namespace winknya::art {
-struct Point { float x,y; };
-struct Curve { float x1,y1,x2,y2,x,y; };
 using Ink=std::uint32_t;
+struct Palette {
+    Ink base,ear;
+    Ink blades[3][3];
+};
+inline constexpr Palette recorder{
+    0xff4558,0xffbd85,
+    {{0xff4165,0xff8a45,0xffdb83},{0x9b124d,0xed2152,0xff9454},{0xad1355,0xe9236a,0xff6467}}
+};
+inline constexpr Palette realtime{
+    0x056bea,0xa0fbff,
+    {{0x013de0,0x2389ff,0x8dfaff},{0x042fda,0x137aff,0x7ff8ff},{0x2926c9,0x333cff,0x338dff}}
+};
 
-template<class Surface>
-void drawMark(Surface& s,bool live,bool dark,float pixels) {
-    const bool compact=pixels<24;
-    // Each eye is also a product cue: the recording dot or the play triangle.
-    constexpr Ink white=0xffffff,blue=0x175bf2,night=0x102b59;
-    s.tile(live?night:blue,dark);
-    s.shape({50,29},{{46,29,42,29.4f,38,30.3f},
-        {33.5f,26.5f,26,20,22.3f,20},{18.5f,20,18,26.8f,18,42.4f},
-        {15.1f,47,13.5f,51.5f,13.5f,57},{13.5f,73.5f,28,81,50,81},
-        {72,81,86.5f,73.5f,86.5f,57},{86.5f,51.5f,84.9f,47,82,42.4f},
-        {82,26.8f,81.5f,20,77.7f,20},{74,20,66.5f,26.5f,62,30.3f},
-        {58,29.4f,54,29,50,29}},white);
-    if(live) {
-        s.shape({27.5f,46},{{27.5f,43,30.1f,41.9f,32.8f,43.5f},
-            {35,44.8f,44.5f,50.4f,46.6f,51.8f},{49.1f,53.5f,49.1f,56.5f,46.6f,58.2f},
-            {44.5f,59.6f,35,65.2f,32.8f,66.5f},{30.1f,68.1f,27.5f,67,27.5f,64}},0x0879fa);
+// Coordinates are in the same 100-unit space as the SVG artwork.
+inline void blade(ID2D1GeometrySink* path,int index) {
+    constexpr D2D1_POINT_2F left{10.163f,73},right{89.837f,73},top{50,4};
+    constexpr D2D1_POINT_2F a{41,65.588f},b{41,34.412f},c{68,50};
+    if(index==0) {
+        path->BeginFigure(right,D2D1_FIGURE_BEGIN_FILLED);
+        path->AddArc({left,{46,46},0,D2D1_SWEEP_DIRECTION_CLOCKWISE,D2D1_ARC_SIZE_SMALL});
+        path->AddBezier({{34.66f,96.569f},{46.16f,76.651f},a});
+        path->AddBezier({{46.196f,68.588f},{68,56},c});
+        path->AddBezier({{75,40},{98,40},right});
+    } else if(index==1) {
+        path->BeginFigure(left,D2D1_FIGURE_BEGIN_FILLED);
+        path->AddBezier({{4.5f,63},{1,48},{6.7f,34.5f}});
+        path->AddBezier({{7.9f,30},{7,4},{11,-2.6f}});
+        path->AddBezier({{13,-6.3f},{18,-4.8f},{30,7.1f}});
+        path->AddBezier({{31.4f,8.4f},{32.2f,7.4f},{35.3f,6.4f}});
+        path->AddBezier({{40,4.8f},{45,4},top});
+        path->AddBezier({{17.34f,13.431f},{28.84f,33.349f},b});
+        path->AddBezier({{35.804f,37.412f},{35.804f,62.588f},a});
+        path->AddBezier({{46.16f,76.651f},{34.66f,96.569f},left});
     } else {
-        s.dot(36,55,compact?10.5f:9.3f,0xff3457);
+        path->BeginFigure(top,D2D1_FIGURE_BEGIN_FILLED);
+        path->AddBezier({{55,4},{60,4.8f},{64.7f,6.4f}});
+        path->AddBezier({{67.8f,7.4f},{68.6f,8.4f},{70,7.1f}});
+        path->AddBezier({{82,-4.8f},{87,-6.3f},{89,-2.6f}});
+        path->AddBezier({{93,4},{92.1f,30},{93.3f,34.5f}});
+        path->AddBezier({{99,48},{95.5f,63},right});
+        path->AddBezier({{98,40},{75,40},c});
+        path->AddBezier({{68,44},{46.196f,31.412f},b});
+        path->AddBezier({{28.84f,33.349f},{17.34f,13.431f},top});
     }
-    // At tray size the two strokes meet at a wider angle and carry extra weight.
-    const float w=compact?7.8f:6.7f;
-    s.segment({57,56},{70,48},w,night);
-    s.segment({57,56},{71,59},w,night);
+    path->EndFigure(D2D1_FIGURE_END_CLOSED);
+}
+inline void earHighlights(ID2D1GeometrySink* path) {
+    for(int side=0;side<2;++side) {
+        auto at=[side](float x,float y){return D2D1_POINT_2F{side?100-x:x,y};};
+        path->BeginFigure(at(12,21),D2D1_FIGURE_BEGIN_FILLED);
+        path->AddBezier({at(12,12),at(12,4),at(14,4)});
+        path->AddBezier({at(16,4),at(21,8),at(24,11)});
+        path->AddBezier({at(18.5f,14),at(15,17.5f),at(12,21)});
+        path->EndFigure(D2D1_FIGURE_END_CLOSED);
+    }
 }
 } // namespace winknya::art

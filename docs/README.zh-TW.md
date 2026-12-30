@@ -13,16 +13,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.msi"><img src="../.github/assets/i18n/zh-TW/download-recorder.svg" width="328" alt="下載錄影版 · WinkNya 1.13.1 · 4.68 MiB"></a>
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.msi"><img src="../.github/assets/i18n/zh-TW/download-live.svg" width="328" alt="下載即時補幀版 · WinkNya Live 1.4.1 · 548 KiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-x64.msi"><img src="../.github/assets/i18n/zh-TW/download-recorder.svg" width="328" alt="下載錄影版 · WinkNya 1.13.2 · 4.77 MiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.2/WinkNyaLive-1.4.2-x64.msi"><img src="../.github/assets/i18n/zh-TW/download-live.svg" width="328" alt="下載即時補幀版 · WinkNya Live 1.4.2 · 628 KiB"></a>
 </p>
 
 <p align="center">
-  Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">26 秒操作示範</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.1">更新說明</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">提供意見</a>
+  Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">26 秒操作示範</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.2">更新說明</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">提供意見</a>
 </p>
 
-- **WinkNya · 4.68 MiB**　錄製教學、白板講解或遊戲畫面。錄完再選擇要放大的點擊位置，也能把 30 fps 的影片補到 60 fps，另存新檔。
-- **WinkNya Live · 548 KiB**　選擇遊戲或影片視窗，即時補幀讓畫面更流暢。Live 不會儲存錄影檔。
+- **WinkNya · 4.77 MiB**　錄製教學、白板講解或遊戲畫面。錄完再選擇要放大的點擊位置，也能把 30 fps 的影片補到 60 fps，另存新檔。
+- **WinkNya Live · 628 KiB**　選擇遊戲或影片視窗，即時補幀讓畫面更流暢。Live 不會儲存錄影檔。
 
 **12 種介面語言**
 
@@ -80,8 +80,8 @@
 
 | Windows x64 · MSI | 更新說明 · 檔案驗證 |
 | --- | --- |
-| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.msi) · 4.68 MiB | [1.13.1](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.1) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.sha256) |
-| [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.msi) · 548 KiB | [1.4.1](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.1) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.sha256) |
+| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-x64.msi) · 4.77 MiB | [1.13.2](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.2) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-x64.sha256) |
+| [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.2/WinkNyaLive-1.4.2-x64.msi) · 628 KiB | [1.4.2](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.2) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.2/WinkNyaLive-1.4.2-x64.sha256) |
 
 GitHub 上的兩個 MSI 安裝檔均未簽署。自我簽署的測試版僅在本機使用。安裝前請比對 SHA-256 雜湊值。
 
@@ -105,10 +105,10 @@ GitHub 上的兩個 MSI 安裝檔均未簽署。自我簽署的測試版僅在�
 
 完整原始碼封裝包含六份媒體相依套件的原始碼。編譯指南和詳細測試紀錄以簡體中文撰寫。
 
-[WinkNya-1.13.1-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-source.sha256)
+[WinkNya-1.13.2-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-source.sha256)
 
-- **WinkNya 1.13.1** · [編譯](../outputs/QingFrame/README.md#编译和打包) · [測試](../outputs/QingFrame/docs/测试记录.md)
-- **WinkNya Live 1.4.1** · [編譯](../outputs/FrayvuLive/README.md#构建与测试) · [測試](../outputs/FrayvuLive/docs/验证记录.md)
+- **WinkNya 1.13.2** · [編譯](../outputs/QingFrame/README.md#编译和打包) · [測試](../outputs/QingFrame/docs/测试记录.md)
+- **WinkNya Live 1.4.2** · [編譯](../outputs/FrayvuLive/README.md#构建与测试) · [測試](../outputs/FrayvuLive/docs/验证记录.md)
 
 [使用指南 (简体中文)](../outputs/使用说明.md) · [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases)
 
@@ -116,7 +116,7 @@ GitHub 上的兩個 MSI 安裝檔均未簽署。自我簽署的測試版僅在�
 
 ## 提供意見
 
-[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.1&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.1&title=%5BWinkNya%20Live%5D%20) · [查看已有問題](https://github.com/fulingmiao/WinkNya/issues)
+[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.2&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.2&title=%5BWinkNya%20Live%5D%20) · [查看已有問題](https://github.com/fulingmiao/WinkNya/issues)
 
 在程式中選「意見回饋」，即可開啟已填入產品名稱與版本的 GitHub 表單。**送出後內容會公開。** 分享截圖前請先遮住私人資訊。程式不會自動上傳錄影檔、記錄檔、專案或裝置資訊。
 

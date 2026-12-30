@@ -13,16 +13,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.msi"><img src="../.github/assets/i18n/ja/download-recorder.svg" width="328" alt="録画版をダウンロード · WinkNya 1.13.1 · 4.68 MiB"></a>
-  <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.msi"><img src="../.github/assets/i18n/ja/download-live.svg" width="328" alt="Live をダウンロード · WinkNya Live 1.4.1 · 548 KiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-x64.msi"><img src="../.github/assets/i18n/ja/download-recorder.svg" width="328" alt="録画版をダウンロード · WinkNya 1.13.2 · 4.77 MiB"></a>
+  <a href="https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.2/WinkNyaLive-1.4.2-x64.msi"><img src="../.github/assets/i18n/ja/download-live.svg" width="328" alt="Live をダウンロード · WinkNya Live 1.4.2 · 628 KiB"></a>
 </p>
 
 <p align="center">
-  Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">26 秒のデモ · 中国語 UI</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.1">更新内容</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">フィードバック</a>
+  Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">26 秒のデモ · 中国語 UI</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.2">更新内容</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">フィードバック</a>
 </p>
 
-- **WinkNya · 4.68 MiB**　操作説明やホワイトボード授業、ゲームを録画。録画後にクリックした箇所を選んで拡大したり、30 fps の動画を 60 fps に補間して別のファイルに保存したりできます。
-- **WinkNya Live · 548 KiB**　ゲームや動画のウィンドウを選ぶと、リアルタイムでフレームを補間します。録画ファイルは作成しません。
+- **WinkNya · 4.77 MiB**　操作説明やホワイトボード授業、ゲームを録画。録画後にクリックした箇所を選んで拡大したり、30 fps の動画を 60 fps に補間して別のファイルに保存したりできます。
+- **WinkNya Live · 628 KiB**　ゲームや動画のウィンドウを選ぶと、リアルタイムでフレームを補間します。録画ファイルは作成しません。
 
 **12 言語から選択**
 
@@ -80,8 +80,8 @@
 
 | Windows x64 · MSI | 更新内容 · チェックサム |
 | --- | --- |
-| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.msi) · 4.68 MiB | [1.13.1](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.1) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-x64.sha256) |
-| [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.msi) · 548 KiB | [1.4.1](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.1) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.1/WinkNyaLive-1.4.1-x64.sha256) |
+| [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-x64.msi) · 4.77 MiB | [1.13.2](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.2) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-x64.sha256) |
+| [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.2/WinkNyaLive-1.4.2-x64.msi) · 628 KiB | [1.4.2](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.2) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.2/WinkNyaLive-1.4.2-x64.sha256) |
 
 GitHub で公開中の MSI はどちらも未署名です。自己署名したテスト版はローカル検証専用です。インストール前に SHA-256 の値を照合してください。
 
@@ -105,10 +105,10 @@ GitHub で公開中の MSI はどちらも未署名です。自己署名した�
 
 完全版のソースには 6 つのメディア関連ライブラリのソースが含まれます。ビルド手順と詳細なテスト記録は中国語です。
 
-[WinkNya-1.13.1-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.1/WinkNya-1.13.1-source.sha256)
+[WinkNya-1.13.2-source.zip](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-source.zip) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.2/WinkNya-1.13.2-source.sha256)
 
-- **WinkNya 1.13.1** · [ビルド](../outputs/QingFrame/README.md#编译和打包) · [テスト](../outputs/QingFrame/docs/测试记录.md)
-- **WinkNya Live 1.4.1** · [ビルド](../outputs/FrayvuLive/README.md#构建与测试) · [テスト](../outputs/FrayvuLive/docs/验证记录.md)
+- **WinkNya 1.13.2** · [ビルド](../outputs/QingFrame/README.md#编译和打包) · [テスト](../outputs/QingFrame/docs/测试记录.md)
+- **WinkNya Live 1.4.2** · [ビルド](../outputs/FrayvuLive/README.md#构建与测试) · [テスト](../outputs/FrayvuLive/docs/验证记录.md)
 
 [使い方 (简体中文)](../outputs/使用说明.md) · [GitHub Releases](https://github.com/fulingmiao/WinkNya/releases)
 
@@ -116,7 +116,7 @@ GitHub で公開中の MSI はどちらも未署名です。自己署名した�
 
 ## フィードバック
 
-[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.1&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.1&title=%5BWinkNya%20Live%5D%20) · [既存の Issue](https://github.com/fulingmiao/WinkNya/issues)
+[WinkNya](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%201.13.2&title=%5BWinkNya%5D%20) · [WinkNya Live](https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml&build=WinkNya%20Live%201.4.2&title=%5BWinkNya%20Live%5D%20) · [既存の Issue](https://github.com/fulingmiao/WinkNya/issues)
 
 アプリの「ご意見」から製品名とバージョンを入力済みの GitHub フォームを開けます。**投稿内容は公開されます。** 画像の個人情報を隠してから送信してください。録画、ログ、プロジェクトや機器情報が自動で送信されることはありません。
 
