@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <strong>Registrazione dello schermo e interpolazione dei fotogrammi in due app leggere per Windows</strong><br>
-  Una scorciatoia per avviare e fermare · Installazioni separate · Video elaborato sul tuo PC
+  <strong>Due app leggere per registrare lo schermo e rendere più fluidi i video su Windows</strong><br>
+  Installazione indipendente · 12 lingue · Video elaborati sul tuo PC
 </p>
 
 <p align="center">
@@ -20,6 +20,9 @@
 <p align="center">
   Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">Demo di 26 s · interfaccia in cinese</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0">Note di rilascio</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Invia un commento</a>
 </p>
+
+- **WinkNya · 4.76 MiB** · Registra un tutorial, una lezione alla lavagna o una partita. Poi scegli quali clic ingrandire o esporta una copia a 60 fps da una registrazione a 30 fps.
+- **WinkNya Live · 624 KiB** · Seleziona la finestra di un gioco o di un video per interpolare i fotogrammi in tempo reale. Live non salva registrazioni.
 
 **Interfaccia in 12 lingue**
 
@@ -80,7 +83,7 @@ La modalità compatibilità è pensata per Windows 7 SP1 x64 e versioni successi
 | [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) · 4.76 MiB | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
-I pacchetti non sono firmati. Prima di installarli confronta l’hash SHA-256 con quello indicato nel file di verifica.
+Entrambi i file MSI su GitHub sono privi di firma digitale. Le versioni di prova con certificato autofirmato restano in locale. Verifica il valore SHA-256 prima di installare.
 
 Chiudi la versione precedente ed esegui il file MSI con lo stesso account Windows. Le registrazioni, i progetti, le scorciatoie e i profili di Live vengono conservati.
 

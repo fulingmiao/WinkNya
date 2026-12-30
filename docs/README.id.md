@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <strong>Perekam layar dan interpolasi frame yang ringan untuk Windows</strong><br>
-  Satu pintasan untuk mulai dan berhenti · Pasang tiap aplikasi secara terpisah · Video diproses di PC Anda
+  <strong>Dua aplikasi ringan untuk merekam layar dan memperhalus video di Windows</strong><br>
+  Pasang sesuai kebutuhan · 12 bahasa · Video diproses di PC Anda
 </p>
 
 <p align="center">
@@ -20,6 +20,9 @@
 <p align="center">
   Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">Demo 26 detik · antarmuka Mandarin</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0">Catatan rilis</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Kirim masukan</a>
 </p>
+
+- **WinkNya · 4.76 MiB** · Rekam tutorial, pelajaran di papan tulis, atau permainan. Setelah merekam, pilih bagian yang ingin diperbesar saat diklik atau ekspor salinan 60 fps dari rekaman 30 fps.
+- **WinkNya Live · 624 KiB** · Pilih jendela permainan atau video untuk memperhalus gerakan dengan interpolasi frame secara langsung. Live tidak menyimpan rekaman.
 
 **Antarmuka dalam 12 bahasa**
 
@@ -80,7 +83,7 @@ Mode kompatibilitas ditujukan untuk Windows 7 SP1 x64 atau lebih baru dan telah 
 | [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) · 4.76 MiB | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
-Paket pemasangan belum ditandatangani secara digital. Sebelum memasang, cocokkan hash SHA-256 dengan nilai pada tautan verifikasi.
+Kedua file MSI di GitHub belum ditandatangani secara digital. Versi uji dengan sertifikat yang ditandatangani sendiri hanya digunakan secara lokal. Periksa nilai SHA-256 sebelum memasang aplikasi.
 
 Tutup versi lama dan jalankan berkas MSI dengan akun Windows yang sama. Rekaman, proyek, pintasan, dan profil Live akan tetap tersimpan.
 

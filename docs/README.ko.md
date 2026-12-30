@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <strong>가볍고 간편한 Windows 화면 녹화 및 프레임 보간 도구</strong><br>
-  단축키 하나로 시작과 중지 · 필요한 앱만 설치 · 내 PC에서 영상 처리
+  <strong>가벼운 Windows 화면 녹화 및 프레임 보간 도구</strong><br>
+  필요한 앱만 설치 · 12개 언어 지원 · 내 PC에서 영상 처리
 </p>
 
 <p align="center">
@@ -20,6 +20,9 @@
 <p align="center">
   Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">26초 시연 · 중국어 UI</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0">변경 내용</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">의견 보내기</a>
 </p>
+
+- **WinkNya · 4.76 MiB** · 사용법 설명, 화이트보드 수업, 게임을 녹화하세요. 녹화 후 확대할 클릭 지점을 고르거나 30 fps 영상을 60 fps로 보간해 별도 파일로 저장할 수 있습니다.
+- **WinkNya Live · 624 KiB** · 게임이나 동영상 창을 선택하면 실시간 프레임 보간으로 화면이 더 부드러워집니다. 녹화 파일은 저장하지 않습니다.
 
 **12개 언어 지원**
 
@@ -80,7 +83,7 @@ Windows 미디어 또는 캡처 구성 요소가 없으면 같은 설치 파일�
 | [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) · 4.76 MiB | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
-설치 파일은 디지털 서명이 없습니다. 설치 전에 SHA-256 값을 아래 체크섬과 비교하세요.
+GitHub에 공개된 두 MSI 파일에는 디지털 서명이 없습니다. 자체 서명한 테스트 빌드는 로컬 검증에만 사용합니다. 설치 전에 SHA-256 값을 확인하세요.
 
 기존 버전을 종료하고 같은 Windows 계정에서 MSI를 실행하세요. 녹화 파일, 프로젝트, 단축키 및 Live 앱별 설정이 유지됩니다.
 

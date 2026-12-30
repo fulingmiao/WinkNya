@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <strong>Schlanke Windows-Apps für Bildschirmaufnahmen und Zwischenbildberechnung</strong><br>
-  Start und Stopp per Tastenkürzel · Einzeln installierbar · Videoverarbeitung auf dem eigenen PC
+  <strong>Zwei schlanke Windows-Apps für Bildschirmaufnahmen und flüssigere Videos</strong><br>
+  Einzeln installierbar · 12 Sprachen · Videoverarbeitung auf dem eigenen PC
 </p>
 
 <p align="center">
@@ -20,6 +20,9 @@
 <p align="center">
   Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">26 s Demo · chinesische Oberfläche</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0">Änderungen</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Rückmeldung geben</a>
 </p>
+
+- **WinkNya · 4.76 MiB** · Nimm ein Tutorial, eine Whiteboard-Lektion oder ein Spiel auf. Wähle danach die Klicks aus, die du vergrößern möchtest, oder speichere ein Video mit 30 fps als Kopie mit 60 fps.
+- **WinkNya Live · 624 KiB** · Wähle ein Spiel- oder Videofenster aus. Live berechnet Zwischenbilder in Echtzeit und speichert keine Aufnahme.
 
 **12 Sprachen zur Auswahl**
 
@@ -80,7 +83,7 @@ Der Kompatibilitätsmodus ist für Windows 7 SP1 x64 und neuer ausgelegt und wur
 | [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) · 4.76 MiB | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
-Die Installationsdateien haben keine digitale Signatur. Vor der Installation den SHA-256-Wert mit der verlinkten Prüfsumme vergleichen.
+Beide MSI-Dateien auf GitHub sind unsigniert. Selbstsignierte Testversionen bleiben lokal. Prüfe vor der Installation die SHA-256-Prüfsumme.
 
 Vor dem Update die alte Version schließen und die MSI-Datei mit demselben Windows-Konto ausführen. Aufnahmen, Projekte, Tastenkürzel und Live-Profile bleiben erhalten.
 

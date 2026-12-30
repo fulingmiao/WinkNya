@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <strong>Лёгкие приложения для записи экрана и интерполяции кадров в Windows</strong><br>
-  Запуск и остановка одной комбинацией клавиш · Раздельная установка · Видео обрабатывается на вашем ПК
+  <strong>Два лёгких приложения для записи экрана и повышения плавности видео в Windows</strong><br>
+  Устанавливаются отдельно · 12 языков · Обработка видео на вашем ПК
 </p>
 
 <p align="center">
@@ -20,6 +20,9 @@
 <p align="center">
   Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">Демо 26 с · интерфейс на китайском</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0">Изменения</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Отправить отзыв</a>
 </p>
+
+- **WinkNya · 4.76 MiB** · Запишите инструкцию, урок на доске или игру. После записи выберите, какие щелчки показать крупным планом, или сохраните копию с частотой 60 кадров/с из видео с частотой 30 кадров/с.
+- **WinkNya Live · 624 KiB** · Выберите окно игры или видео. Live добавит промежуточные кадры в реальном времени и не будет сохранять запись.
 
 **12 языков интерфейса**
 
@@ -80,7 +83,7 @@
 | [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) · 4.76 MiB | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
-У установщиков нет цифровой подписи. Перед установкой сравните хеш SHA-256 со значением по ссылке.
+Оба MSI-файла на GitHub без цифровой подписи. Тестовые сборки с самоподписанным сертификатом используются только локально. Перед установкой сверьте контрольную сумму SHA-256.
 
 Закройте предыдущую версию и запустите MSI из той же учётной записи Windows. Записи, проекты, сочетания клавиш и профили Live сохранятся.
 

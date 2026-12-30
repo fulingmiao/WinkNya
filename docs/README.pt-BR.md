@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <strong>Gravação de tela e interpolação de quadros em dois aplicativos leves para Windows</strong><br>
-  Um atalho para iniciar e parar · Instale só o que precisar · Vídeo processado no seu PC
+  <strong>Duas ferramentas leves para gravar a tela e deixar os vídeos mais fluidos no Windows</strong><br>
+  Instalação independente · 12 idiomas · Vídeo processado no seu PC
 </p>
 
 <p align="center">
@@ -20,6 +20,9 @@
 <p align="center">
   Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">Demonstração de 26 s · interface em chinês</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0">Novidades</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Enviar comentários</a>
 </p>
+
+- **WinkNya · 4.76 MiB** · Grave um tutorial, uma aula na lousa ou uma partida. Depois escolha quais cliques ampliar ou exporte uma cópia de 60 fps a partir de um vídeo de 30 fps.
+- **WinkNya Live · 624 KiB** · Escolha a janela de um jogo ou vídeo para interpolar quadros em tempo real. O Live não salva nenhuma gravação.
 
 **Interface em 12 idiomas**
 
@@ -80,7 +83,7 @@ O modo de compatibilidade foi desenvolvido para o Windows 7 SP1 x64 e posteriore
 | [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) · 4.76 MiB | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
-Os instaladores não têm assinatura digital. Antes de instalar, compare o valor SHA-256 com a soma de verificação disponível abaixo.
+Os dois arquivos MSI no GitHub não têm assinatura digital. As versões de teste com assinatura própria são usadas apenas localmente. Confira o hash SHA-256 antes de instalar.
 
 Feche a versão antiga e execute o MSI com a mesma conta do Windows. Suas gravações, projetos, atalhos e perfis do Live serão mantidos.
 

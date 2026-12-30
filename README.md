@@ -9,7 +9,7 @@
 
 <p align="center">
   <strong>简洁轻便的 Windows 录屏与补帧工具</strong><br>
-  一键启停 · 按需安装 · 视频在本机处理
+  独立安装 · 12 种语言 · 本机处理视频
 </p>
 
 <p align="center">
@@ -21,13 +21,14 @@
   Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">26 秒演示</a> · <a href="#获取程序">安装</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">反馈</a>
 </p>
 
-**12 种界面语言**　两款应用默认跟随 Windows 显示语言。点击设置顶部的地球图标，或在兼容模式首页右上角切换语言。录屏版和 Live 分别记住你的选择，选「跟随系统」可恢复默认设置。
+- **WinkNya · 4.76 MiB**　录下操作或白板讲解，回放时再选哪次点击要放大，也能把 30 帧视频补到 60 帧。
+- **WinkNya Live · 624 KiB**　选中游戏或视频窗口，实时补帧。只在屏幕上显示，不保存录像。
 
-[查看录屏版语言菜单](outputs/QingFrame/docs/languages.png) · [查看 Live 设置](outputs/FrayvuLive/docs/settings.png)
+**切换语言**　默认跟随系统。点击[录屏版](outputs/QingFrame/docs/languages.png)或 [Live](outputs/FrayvuLive/docs/settings.png) 设置顶部的地球图标即可切换。兼容模式的语言菜单在首页右上角。
 
 ## <a href="outputs/使用说明.md"><img src=".github/assets/recorder.svg" width="28" align="absmiddle" alt="录屏指南"></a> WinkNya · 录后选重点
 
-只想放大一次点击？开录前保留「录后选择」，回放时选中时间线上的圆点，点 **放大这次点击**。
+录教程时不用边讲边调镜头。开录前保留「录后选择」，回放时选中时间线上的圆点，点 **放大这次点击**。还可以换鼠标、调整点击特效，或给视频加上自己的背景。
 
 <p align="center">
   <picture>
@@ -100,7 +101,7 @@
 | [**WinkNya 录屏版**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) | [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
 | [**WinkNya Live 实时补帧版**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) | [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
-这两个安装包**尚未做数字签名**。可按更新说明核对校验值，再双击 MSI 为当前用户安装。两款应用的安装向导均为简体中文，安装后可在应用设置里切换语言。
+**公开下载的两个 MSI 均未签名。** 本机自签测试包仅用于开发验证，没有发布到 GitHub。安装前请核对上表的 SHA-256。安装向导使用简体中文，程序界面可在设置中切换语言。
 
 **从旧版升级**　先保存工作并退出旧版，用同一 Windows 账户运行对应的安装包。包括 Frayvu 在内的旧版录屏、工程素材和快捷键可继续使用，Live 也会保留各应用的配置。
 

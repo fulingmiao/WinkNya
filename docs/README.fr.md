@@ -9,7 +9,7 @@
 
 <p align="center">
   <strong>Deux outils légers pour enregistrer son écran et fluidifier ses vidéos sous Windows</strong><br>
-  Un raccourci pour démarrer ou arrêter · Installation à la carte · Traitement vidéo sur votre PC
+  Installation séparée · 12 langues · Traitement vidéo sur votre PC
 </p>
 
 <p align="center">
@@ -20,6 +20,9 @@
 <p align="center">
   Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">Démo de 26 s · interface en chinois</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0">Notes de version</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Donner votre avis</a>
 </p>
+
+- **WinkNya · 4.76 MiB** · Enregistrez un tutoriel, un cours au tableau blanc ou une partie. Après la capture, choisissez les clics à agrandir ou exportez une copie à 60 i/s à partir de 30 i/s.
+- **WinkNya Live · 624 KiB** · Sélectionnez la fenêtre d’un jeu ou d’une vidéo pour fluidifier l’affichage en temps réel. Live ne sauvegarde aucun enregistrement.
 
 **12 langues d’interface**
 
@@ -80,7 +83,7 @@ Le mode de compatibilité vise Windows 7 SP1 x64 et les versions suivantes. Il a
 | [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) · 4.76 MiB | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
-Les fichiers MSI ne sont pas signés. Comparez leur empreinte SHA-256 à celle indiquée avant l’installation.
+Les deux fichiers MSI sur GitHub ne sont pas signés. Les versions de test autosignées restent en local. Vérifiez la somme SHA-256 avant l’installation.
 
 Fermez la version précédente et exécutez le MSI avec le même compte Windows. Vos vidéos, projets, raccourcis et profils Live sont conservés.
 

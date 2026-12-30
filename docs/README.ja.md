@@ -9,7 +9,7 @@
 
 <p align="center">
   <strong>Windows 向けの軽量な画面録画・フレーム補間ツール</strong><br>
-  ショートカットで開始・停止 · 必要なアプリだけインストール · 映像は PC 内で処理
+  必要なアプリだけをインストール · 12 言語対応 · 映像は PC 内で処理
 </p>
 
 <p align="center">
@@ -20,6 +20,9 @@
 <p align="center">
   Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">26 秒のデモ · 中国語 UI</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0">更新内容</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">フィードバック</a>
 </p>
+
+- **WinkNya · 4.76 MiB**　操作説明やホワイトボード授業、ゲームを録画。録画後にクリックした箇所を選んで拡大したり、30 fps の動画を 60 fps に補間して別のファイルに保存したりできます。
+- **WinkNya Live · 624 KiB**　ゲームや動画のウィンドウを選ぶと、リアルタイムでフレームを補間します。録画ファイルは作成しません。
 
 **12 言語から選択**
 
@@ -80,7 +83,7 @@
 | [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) · 4.76 MiB | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
-インストーラーは未署名です。インストール前に SHA-256 を下のチェックサムと照合してください。
+GitHub で公開中の MSI はどちらも未署名です。自己署名したテスト版はローカル検証専用です。インストール前に SHA-256 の値を照合してください。
 
 旧版を終了し、同じ Windows アカウントで MSI を実行します。録画、プロジェクト、ショートカット、Live のアプリ別設定は引き継がれます。
 

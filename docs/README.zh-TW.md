@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <strong>簡潔輕巧的 Windows 螢幕錄影與補幀工具</strong><br>
-  快速鍵一鍵啟停 · 兩款程式可分別安裝 · 影像在本機處理
+  <strong>輕巧的 Windows 螢幕錄影與補幀工具</strong><br>
+  兩款應用程式可分開安裝 · 支援 12 種語言 · 影片在本機處理
 </p>
 
 <p align="center">
@@ -20,6 +20,9 @@
 <p align="center">
   Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">26 秒操作示範</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0">更新說明</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">提供意見</a>
 </p>
+
+- **WinkNya · 4.76 MiB**　錄製教學、白板講解或遊戲畫面。錄完再選擇要放大的點擊位置，也能把 30 fps 的影片補到 60 fps，另存新檔。
+- **WinkNya Live · 624 KiB**　選擇遊戲或影片視窗，即時補幀讓畫面更流暢。Live 不會儲存錄影檔。
 
 **12 種介面語言**
 
@@ -80,7 +83,7 @@
 | [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) · 4.76 MiB | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
-安裝程式尚未加上數位簽章，安裝前可比對下方的 SHA-256 雜湊值。
+GitHub 上的兩個 MSI 安裝檔均未簽署。自我簽署的測試版僅在本機使用。安裝前請比對 SHA-256 雜湊值。
 
 先關閉舊版，再使用同一個 Windows 帳戶執行 MSI。原有的錄影檔、專案、快速鍵與 Live 應用程式設定都會保留。
 

@@ -9,7 +9,7 @@
 
 <p align="center">
   <strong>Lightweight screen recording and frame interpolation for Windows</strong><br>
-  One shortcut to start or stop · Install each app separately · Video stays on your PC
+  Install either app on its own · 12 languages · Video stays on your PC
 </p>
 
 <p align="center">
@@ -20,6 +20,9 @@
 <p align="center">
   Windows x64 · <a href="https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-preview.mp4">26 s demo · Chinese UI</a> · <a href="https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0">Release notes</a> · <a href="https://github.com/fulingmiao/WinkNya/issues/new?template=feedback.yml">Send feedback</a>
 </p>
+
+- **WinkNya · 4.76 MiB** · Record a tutorial, a whiteboard lesson or a game. Choose which clicks to zoom in on afterwards, or turn a 30 fps recording into a separate 60 fps video.
+- **WinkNya Live · 624 KiB** · Select a game or video window for smoother playback in real time. Live displays the extra frames without saving a recording.
 
 **12 interface languages**
 
@@ -80,7 +83,7 @@ Compatibility mode targets x64 Windows 7 SP1 and later. It has been tested on Wi
 | [**WinkNya**](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.msi) · 4.76 MiB | [1.13.0](https://github.com/fulingmiao/WinkNya/releases/tag/v1.13.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/v1.13.0/WinkNya-1.13.0-x64.sha256) |
 | [**WinkNya Live**](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.msi) · 624 KiB | [1.4.0](https://github.com/fulingmiao/WinkNya/releases/tag/live-v1.4.0) · [SHA-256](https://github.com/fulingmiao/WinkNya/releases/download/live-v1.4.0/WinkNyaLive-1.4.0-x64.sha256) |
 
-These installers are unsigned. Compare the SHA-256 hash with the linked checksum before installing.
+Both MSI files on GitHub are unsigned. Self-signed test builds stay local. Check the SHA-256 hash against the linked checksum before installing.
 
 Close the previous version and run the MSI with the same Windows account. Your recordings, projects, shortcuts and Live profiles stay in place.
 
